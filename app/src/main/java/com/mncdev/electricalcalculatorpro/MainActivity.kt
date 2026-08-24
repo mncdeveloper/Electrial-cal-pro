@@ -1,0 +1,545 @@
+package com.mncdev.electricalcalculatorpro
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.EaseInOutCubic
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.Canvas
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Bolt
+import androidx.compose.material.icons.automirrored.outlined.Article
+import androidx.compose.material.icons.filled.Menu
+import androidx.compose.material.icons.outlined.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.draw.blur
+import androidx.compose.ui.graphics.drawscope.withTransform
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import com.google.android.play.core.review.ReviewManagerFactory
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdge()
+        super.onCreate(savedInstanceState)
+        setContent {
+            val themeManager = remember { ThemeManager(applicationContext) }
+            val themeMode by themeManager.themeFlow.collectAsState(initial = ThemeMode.LIGHT)
+            ElectricalCalculatorTheme(themeMode) {
+                val prefs = UserPreferences(applicationContext)
+                val vm: CalculatorViewModel = viewModel()
+                var showSplash by remember { mutableStateOf(true) }
+
+                LaunchedEffect(Unit) {
+                    delay(3200)
+                    showSplash = false
+                }
+
+                Box(Modifier.fillMaxSize()) {
+                    VoltCalcNavHost(themeManager, prefs, vm)
+                    AnimatedVisibility(
+                        visible = showSplash,
+                        exit = fadeOut(animationSpec = tween(300, easing = EaseInOutCubic))
+                    ) {
+                        PremiumSplash()
+                    }
+                }
+            }
+        }
+    }
+}
+
+// ─── Premium Animated Splash Screen (Blueprint to Reality) ──────────────────
+
+private val BlueprintColor = Color(0xFF2563EB)
+private val SecondaryCyan = Color(0xFF38BDF8)
+private val PrimaryTextColor = Color(0xFF111827)
+private val SecondaryTextColor = Color(0xFF6B7280)
+private val AccentColor = Color(0xFFE0F2FE)
+
+@Composable
+private fun PremiumSplash() {
+    val screen = rememberScreenInfo()
+
+    // Animation States
+    val bgAlpha = remember { Animatable(0f) }                    // Stage 1: background
+    val gridAlpha = remember { Animatable(0f) }                  // Stage 2: grid
+    val drawProgress = remember { Animatable(0f) }               // Stage 3: symbols
+    val traceProgress = remember { Animatable(0f) }              // Stage 4: traces + pulse
+    val transformAlpha = remember { Animatable(1f) }             // Stage 5: dissolve (1→0)
+    val titleReveal = remember { Animatable(0f) }                // Stage 6: title
+    val subtitleAlpha = remember { Animatable(0f) }              // Stage 7: subtitle
+
+    // All stages launch in parallel with spec-aligned delays
+    LaunchedEffect(Unit) {
+        launch {
+            // Stage 1 (0ms): Background fade in, 300ms
+            bgAlpha.animateTo(1f, tween(300))
+            // Stage 2 (300ms): Blueprint grid fades in, 400ms
+            gridAlpha.animateTo(1f, tween(400))
+        }
+        launch {
+            // Stage 3 (800ms): Engineering symbols draw, 800ms
+            delay(800)
+            drawProgress.animateTo(1f, tween(800, easing = LinearEasing))
+        }
+        launch {
+            // Stage 4 (1600ms): Circuit connections form, 400ms
+            delay(1600)
+            traceProgress.animateTo(1f, tween(400, easing = LinearEasing))
+        }
+        launch {
+            // Stage 5 (2000ms): Blueprint dissolves, 400ms
+            delay(2000)
+            transformAlpha.animateTo(0f, tween(400, easing = EaseInOutCubic))
+        }
+        launch {
+            // Stage 6 (2200ms): App name reveals with fade+scale+blur, 600ms
+            delay(2200)
+            titleReveal.animateTo(1f, tween(600, easing = FastOutSlowInEasing))
+        }
+        launch {
+            // Stage 7 (2700ms): Subtitle fades in, 400ms
+            delay(2700)
+            subtitleAlpha.animateTo(1f, tween(400, easing = EaseInOutCubic))
+        }
+    }
+
+    // Stage 8: Ambient glow — slow breathing, persists after dissolve
+    val infiniteTransition = rememberInfiniteTransition()
+    val ambientGlow by infiniteTransition.animateFloat(
+        initialValue = 0.12f, targetValue = 0.25f,
+        animationSpec = infiniteRepeatable(animation = tween(5000, easing = EaseInOutCubic), repeatMode = RepeatMode.Reverse)
+    )
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color.White.copy(alpha = bgAlpha.value)),
+        contentAlignment = Alignment.Center
+    ) {
+        // Stage 1: Very light blue background (always on, behind everything)
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(AccentColor.copy(alpha = 0.3f * bgAlpha.value))
+        )
+
+        // Stage 2: Drafting Grid with Tiny Dots
+        Canvas(Modifier.fillMaxSize()) {
+            val w = size.width; val h = size.height
+            val baseAlpha = gridAlpha.value
+            val dissolve = transformAlpha.value
+            // After dissolve, leave 10% residual for "ambient blueprint"
+            val alpha = baseAlpha * (0.1f + 0.9f * dissolve) * 0.4f
+            if (alpha < 0.01f) return@Canvas
+
+            val spacing = 24.dp.toPx()
+            val gridColor = BlueprintColor.copy(alpha = alpha * 0.25f)
+            for (x in 0..(w / spacing).toInt()) {
+                drawLine(gridColor, Offset(x * spacing, 0f), Offset(x * spacing, h), 0.5.dp.toPx())
+            }
+            for (y in 0..(h / spacing).toInt()) {
+                drawLine(gridColor, Offset(0f, y * spacing), Offset(w, y * spacing), 0.5.dp.toPx())
+            }
+
+            val dotColor = BlueprintColor.copy(alpha = alpha * 0.12f)
+            val dotSpacing = 8.dp.toPx()
+            for (x in 0..(w / dotSpacing).toInt()) {
+                for (y in 0..(h / dotSpacing).toInt()) {
+                    if (x % 3 == 0 && y % 3 == 0) {
+                        drawCircle(dotColor, 0.4.dp.toPx(), Offset(x * dotSpacing, y * dotSpacing))
+                    }
+                }
+            }
+        }
+
+        // Stage 3 & 4: Blueprint Symbols, PCB Traces, and Electric Pulse
+        Canvas(Modifier.fillMaxSize()) {
+            val w = size.width; val h = size.height
+            val cx = w / 2; val cy = h * 0.42f
+            val dissolve = transformAlpha.value
+            val prog = drawProgress.value
+            val tProg = traceProgress.value
+
+            val symAlpha = dissolve * 0.8f
+            val symBase = BlueprintColor.copy(alpha = symAlpha * 0.3f)
+
+            // --- Resistor (zigzag) — Top Left ---
+            val resistorPath = Path().apply {
+                moveTo(-30f, 0f); lineTo(-20f, -10f); lineTo(-10f, 10f)
+                lineTo(0f, -10f); lineTo(10f, 10f); lineTo(20f, -10f); lineTo(30f, 0f)
+            }
+            // --- Capacitor (parallel lines) — Top Right ---
+            val capacitorPath = Path().apply {
+                moveTo(-5f, -15f); lineTo(-5f, 15f); moveTo(5f, -15f); lineTo(5f, 15f)
+            }
+            // --- Ground symbol — Bottom Left ---
+            val groundPath = Path().apply {
+                moveTo(-15f, 0f); lineTo(15f, 0f); moveTo(-10f, 8f)
+                lineTo(10f, 8f); moveTo(-5f, 16f); lineTo(5f, 16f)
+            }
+            // --- Switch symbol — Bottom Right ---
+            val switchPath = Path().apply {
+                moveTo(-30f, 0f); lineTo(0f, -20f); moveTo(10f, 0f); lineTo(40f, 0f)
+            }
+
+            val symbolEntries = listOf(
+                Offset(-120.dp.toPx(), -80.dp.toPx()) to resistorPath,
+                Offset(120.dp.toPx(), -60.dp.toPx()) to capacitorPath,
+                Offset(-100.dp.toPx(), 80.dp.toPx()) to groundPath,
+                Offset(100.dp.toPx(), 60.dp.toPx()) to switchPath,
+            )
+
+            val bgStyle = Stroke(1.5.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
+            // Static faint background of all symbols
+            symbolEntries.forEach { (pos, path) ->
+                withTransform({ translate(cx + pos.x, cy + pos.y) }) {
+                    drawPath(path, symBase, style = bgStyle)
+                }
+            }
+
+            // Animated stroke overlay (stage 3)
+            if (prog > 0) {
+                val dashOn = 1600f * prog
+                val animStyle = Stroke(2.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round,
+                    pathEffect = PathEffect.dashPathEffect(floatArrayOf(dashOn, 1600f), 0f))
+                symbolEntries.forEach { (pos, path) ->
+                    withTransform({ translate(cx + pos.x, cy + pos.y) }) {
+                        drawPath(path, BlueprintColor.copy(alpha = symAlpha), style = animStyle)
+                    }
+                }
+            }
+
+            // Stage 4: PCB Traces connecting symbols toward center
+            if (tProg > 0) {
+                val tracePaths = listOf(
+                    Pair(Offset(-90.dp.toPx(), -80.dp.toPx()), Offset(-20.dp.toPx(), -40.dp.toPx())),
+                    Pair(Offset(115.dp.toPx(), -60.dp.toPx()), Offset(20.dp.toPx(), -40.dp.toPx())),
+                    Pair(Offset(-100.dp.toPx(), 80.dp.toPx()), Offset(-20.dp.toPx(), 40.dp.toPx())),
+                    Pair(Offset(140.dp.toPx(), 60.dp.toPx()), Offset(20.dp.toPx(), 30.dp.toPx())),
+                )
+
+                tracePaths.forEach { (start, end) ->
+                    val path = Path().apply { moveTo(cx + start.x, cy + start.y); lineTo(cx + end.x, cy + end.y) }
+                    val dashOn = 300f * tProg
+                    val traceDash = PathEffect.dashPathEffect(floatArrayOf(dashOn, 300f), 0f)
+                    drawPath(path, BlueprintColor.copy(alpha = dissolve * 0.5f * tProg),
+                        style = Stroke(1.5.dp.toPx(), cap = StrokeCap.Round, pathEffect = traceDash))
+                }
+
+                // Electric Pulse — one tiny cyan dot travels along the top-left trace
+                val pulsePos = tProg
+                val pulseX = cx + (-90.dp.toPx() + 70.dp.toPx() * pulsePos)
+                val pulseY = cy + (-80.dp.toPx() + 40.dp.toPx() * pulsePos)
+                val pulseColor = SecondaryCyan.copy(alpha = dissolve * 0.9f)
+                drawCircle(pulseColor, 3.dp.toPx(), Offset(pulseX, pulseY))
+                drawCircle(pulseColor.copy(alpha = 0.3f), 7.dp.toPx(), Offset(pulseX, pulseY))
+            }
+        }
+
+        // Stage 8: Ambient Glow — slow breathing behind center
+        Box(
+            modifier = Modifier
+                .size(400.dp)
+                .graphicsLayer { alpha = ambientGlow * (0.1f + 0.9f * transformAlpha.value) }
+                .background(Brush.radialGradient(colors = listOf(AccentColor.copy(alpha = 0.3f), Color.Transparent)))
+        )
+
+        // Stage 6 & 7: Typography
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 32.dp)
+        ) {
+            Spacer(Modifier.weight(0.42f))
+
+            // Application Name (Hero)
+            Text(
+                "Electrical Calculator Pro",
+                fontSize = if (screen.isCompact) 36.sp else 40.sp,
+                fontWeight = FontWeight.Bold,
+                color = PrimaryTextColor,
+                textAlign = TextAlign.Center,
+                lineHeight = 46.sp,
+                letterSpacing = (-0.5).sp,
+                modifier = Modifier
+                    .fillMaxWidth(0.9f)
+                    .graphicsLayer {
+                        alpha = titleReveal.value
+                        scaleX = 0.97f + (0.03f * titleReveal.value)
+                        scaleY = 0.97f + (0.03f * titleReveal.value)
+                    }
+                    .blur(if (titleReveal.value < 1f) (8.dp * (1f - titleReveal.value)) else 0.dp)
+            )
+
+            Spacer(Modifier.height(56.dp))
+
+            // Subtitle
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier.graphicsLayer { alpha = subtitleAlpha.value }
+            ) {
+                Text(
+                    "Powered by",
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Medium,
+                    color = SecondaryTextColor,
+                    textAlign = TextAlign.Center,
+                    letterSpacing = 1.5.sp
+                )
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    "MNC Developer",
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = PrimaryTextColor,
+                    textAlign = TextAlign.Center,
+                    letterSpacing = 0.8.sp
+                )
+            }
+
+            Spacer(Modifier.weight(0.58f))
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun VoltCalcNavHost(
+    themeManager: ThemeManager,
+    prefs: UserPreferences,
+    vm: CalculatorViewModel
+) {
+    val navController = rememberNavController()
+    val scope = rememberCoroutineScope()
+    val navBackStackEntry by navController.currentBackStackEntryAsState()
+    val currentDestination = navBackStackEntry?.destination
+    var showExitDialog by remember { mutableStateOf(false) }
+    var drawerOpen by remember { mutableStateOf(false) }
+    val screenInfo = rememberScreenInfo()
+
+    val isRoot = currentDestination?.route == Screen.DASHBOARD.name
+    val currentLabel = currentDestination?.route?.replace("_", " ")?.lowercase()?.replaceFirstChar { it.uppercase() } ?: "Home"
+
+    val drawerItems = listOf(
+        "Essentials" to listOf(
+            Screen.DASHBOARD to Icons.Outlined.Home,
+            Screen.OHMS to Icons.Outlined.Bolt,
+            Screen.VOLTAGE_DROP to Icons.Outlined.ElectricBolt,
+            Screen.POWER to Icons.Outlined.Power,
+            Screen.WIRE_SIZE to Icons.Outlined.Cable,
+            Screen.MOTOR to Icons.Outlined.SettingsInputComponent
+        ),
+        "Distribution" to listOf(
+            Screen.CABLE_TRAY to Icons.Outlined.ViewInAr,
+            Screen.CONDUIT_FILL to Icons.Outlined.Build,
+            Screen.TRANSFORMER to Icons.Outlined.Transform,
+            Screen.GROUNDING to Icons.Outlined.OfflineBolt,
+            Screen.SHORT_CIRCUIT to Icons.Outlined.Warning
+        ),
+        "Loads & Specialty" to listOf(
+            Screen.SERVICE_LOAD to Icons.Outlined.AccountTree,
+            Screen.PFC to Icons.Outlined.BatteryChargingFull,
+            Screen.EV_CHARGER to Icons.Outlined.ElectricCar,
+            Screen.SOLAR_PV to Icons.Outlined.SolarPower
+        ),
+        "Tools & Reference" to listOf(
+            Screen.UNIT_CONVERTER to Icons.Outlined.SwapHoriz,
+            Screen.LED_RESISTOR to Icons.Outlined.Lightbulb,
+            Screen.RESISTOR_COLOR to Icons.Outlined.Palette,
+            Screen.CAPACITOR to Icons.Outlined.DoubleArrow,
+            Screen.FUSE to Icons.Outlined.Shield,
+            Screen.NEC_REFERENCE to Icons.AutoMirrored.Outlined.Article
+        )
+    )
+
+    if (showExitDialog) {
+        AlertDialog(
+            onDismissRequest = { showExitDialog = false },
+            title = { Text("Exit Electrical Calculator Pro?") },
+            text = { Text("Are you sure you want to exit?") },
+            confirmButton = { TextButton(onClick = { scope.launch { delay(100); android.os.Process.killProcess(android.os.Process.myPid()) } }) { Text("Exit") } },
+            dismissButton = { TextButton(onClick = { showExitDialog = false }) { Text("Cancel") } }
+        )
+    }
+
+    ModalNavigationDrawer(
+        drawerState = rememberDrawerState(DrawerValue.Closed).also { d ->
+            LaunchedEffect(drawerOpen) { if (drawerOpen) d.open() else d.close() }
+            LaunchedEffect(d.currentValue) { if (d.currentValue == DrawerValue.Closed) drawerOpen = false }
+        },
+        drawerContent = {
+            ModalDrawerSheet(modifier = Modifier.width(screenInfo.drawerWidth).fillMaxHeight()) {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    Spacer(Modifier.height(24.dp))
+                    Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Icon(painterResource(R.drawable.ic_logo), "Electrical Calculator Pro", tint = Color.Unspecified, modifier = Modifier.size(36.dp))
+                        Spacer(Modifier.width(12.dp))
+                        Column {
+                            Text("Electrical Calculator Pro", fontWeight = FontWeight.Bold, fontSize = 18.sp)
+                            Text("Professional Toolkit", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                    Spacer(Modifier.height(16.dp))
+                    HorizontalDivider()
+                    Spacer(Modifier.height(8.dp))
+
+                    drawerItems.forEach { (group, items) ->
+                        Text(
+                            group,
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.padding(start = 20.dp, top = 16.dp, bottom = 4.dp)
+                        )
+                        items.forEach { (screen, icon) ->
+                            val selected = currentDestination?.route == screen.name
+                            NavigationDrawerItem(
+                                selected = selected,
+                                onClick = {
+                                    if (!selected) {
+                                        navController.navigate(screen.name) {
+                                            popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                                            launchSingleTop = true
+                                            restoreState = true
+                                        }
+                                    }
+                                    drawerOpen = false
+                                },
+                                icon = { Icon(icon, screen.name) },
+                                label = { Text(screen.name.replace("_", " ").lowercase().replaceFirstChar { it.uppercase() }) },
+                                modifier = Modifier.padding(horizontal = 12.dp)
+                            )
+                        }
+                    }
+
+                    Spacer(Modifier.height(16.dp))
+                    HorizontalDivider()
+                    Spacer(Modifier.height(8.dp))
+                    NavigationDrawerItem(
+                        selected = currentDestination?.route == Screen.SETTINGS.name,
+                        onClick = {
+                            navController.navigate(Screen.SETTINGS.name) {
+                                popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                                launchSingleTop = true
+                                restoreState = true
+                            }
+                            drawerOpen = false
+                        },
+                        icon = { Icon(Icons.Outlined.Settings, "Settings") },
+                        label = { Text("Settings") },
+                        modifier = Modifier.padding(horizontal = 12.dp)
+                    )
+                    Spacer(Modifier.height(32.dp))
+                }
+            }
+        }
+    ) {
+        Scaffold(
+            topBar = {
+                TopAppBar(
+                    title = { Text(if (isRoot) "Electrical Calculator Pro" else currentLabel, fontWeight = FontWeight.SemiBold) },
+                    navigationIcon = {
+                        IconButton(onClick = {
+                            if (isRoot) drawerOpen = true
+                            else navController.popBackStack()
+                        }) {
+                            Icon(
+                                if (isRoot) Icons.Default.Menu else Icons.AutoMirrored.Filled.ArrowBack,
+                                if (isRoot) "Menu" else "Back"
+                            )
+                        }
+                    },
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.surface,
+                        titleContentColor = MaterialTheme.colorScheme.onSurface
+                    )
+                )
+            }
+        ) { padding ->
+            BackHandler(enabled = !isRoot) { navController.popBackStack() }
+            BackHandler(enabled = isRoot) { showExitDialog = true }
+
+            NavHost(
+                navController = navController,
+                startDestination = Screen.DASHBOARD.name,
+                modifier = Modifier.padding(padding).fillMaxSize()
+            ) {
+                composable(Screen.DASHBOARD.name) { Dashboard(onOpen = { navController.navigate(it.name) }, vm = vm, prefs = prefs) }
+                composable(Screen.OHMS.name) { OhmsScreen(vm, prefs) }
+                composable(Screen.VOLTAGE_DROP.name) { VoltageDropScreen(vm, prefs) }
+                composable(Screen.POWER.name) { PowerScreen(vm, prefs) }
+                composable(Screen.WIRE_SIZE.name) { WireSizeScreen(vm, prefs) }
+                composable(Screen.MOTOR.name) { MotorScreen(vm, prefs) }
+                composable(Screen.UNIT_CONVERTER.name) { UnitConverterScreen(vm, prefs) }
+                composable(Screen.EV_CHARGER.name) { EvChargerScreen(vm, prefs) }
+                composable(Screen.SOLAR_PV.name) { SolarPvScreen(vm, prefs) }
+                composable(Screen.CABLE_TRAY.name) { CableTrayScreen(vm, prefs) }
+                composable(Screen.CONDUIT_FILL.name) { ConduitFillScreen(vm, prefs) }
+                composable(Screen.TRANSFORMER.name) { TransformerScreen(vm, prefs) }
+                composable(Screen.GROUNDING.name) { GroundingScreen(vm, prefs) }
+                composable(Screen.SHORT_CIRCUIT.name) { ShortCircuitScreen(vm, prefs) }
+                composable(Screen.SERVICE_LOAD.name) { ServiceLoadScreen(vm, prefs) }
+                composable(Screen.PFC.name) { PfcScreen(vm, prefs) }
+                composable(Screen.LED_RESISTOR.name) { LedResistorScreen(vm, prefs) }
+                composable(Screen.RESISTOR_COLOR.name) { ResistorColorScreen(vm, prefs) }
+                composable(Screen.CAPACITOR.name) { CapacitorScreen(vm, prefs) }
+                composable(Screen.FUSE.name) { FuseScreen(vm, prefs) }
+                composable(Screen.NEC_REFERENCE.name) { NecReferenceScreen() }
+                composable(Screen.SETTINGS.name) { SettingsScreen() }
+            }
+        }
+    }
+}

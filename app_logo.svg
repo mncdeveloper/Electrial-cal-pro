@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="192" height="192" viewBox="0 0 192 192" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="96" cy="96" r="96" fill="#1A237E"/>
+  
+  <!-- Calculator body -->
+  <rect x="48" y="32" width="96" height="128" rx="8" fill="white"/>
+  
+  <!-- Calculator screen -->
+  <rect x="56" y="40" width="80" height="40" rx="4" fill="#1A237E"/>
+  
+  <!-- Lightning bolt on screen -->
+  <path d="M96 48 L80 72 L96 72 L88 88 L120 64 L100 64 L112 48 Z" fill="#FFE7A900"/>
+  
+  <!-- Calculator buttons row 1 -->
+  <rect x="56" y="92" width="20" height="16" rx="2" fill="#FFE7A900"/>
+  <rect x="86" y="92" width="20" height="16" rx="2" fill="#FFE7A900"/>
+  <rect x="116" y="92" width="20" height="16" rx="2" fill="#FFE7A900"/>
+  
+  <!-- Calculator buttons row 2 -->
+  <rect x="56" y="116" width="20" height="16" rx="2" fill="#FFE7A900"/>
+  <rect x="86" y="116" width="20" height="16" rx="2" fill="#FFE7A900"/>
+  <rect x="116" y="116" width="20" height="16" rx="2" fill="#FFE7A900"/>
+  
+  <!-- Calculator buttons row 3 -->
+  <rect x="56" y="140" width="20" height="16" rx="2" fill="#FFE7A900"/>
+  <rect x="86" y="140" width="20" height="16" rx="2" fill="#FFE7A900"/>
+  <rect x="116" y="140" width="20" height="16" rx="2" fill="#4CAF50"/>
+</svg>
