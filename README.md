@@ -1,4 +1,4 @@
-# Electrical Calculator Pro 2026 ⚡
+# Electrical Calculator Pro 2026 V2 ⚡
 
 **Professional-Grade Electrical Engineering Toolkit for Android**
 
