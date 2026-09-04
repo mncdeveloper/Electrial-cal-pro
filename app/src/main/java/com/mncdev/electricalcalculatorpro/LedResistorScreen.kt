@@ -8,10 +8,10 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Lightbulb
 import androidx.compose.material3.Button
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,7 +26,6 @@ import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
-private val LedHero = Color(0xFFFF6F00)
 private val standardWattages = listOf(0.25, 0.5, 1.0, 2.0, 5.0)
 
 private fun fmt(v: Double): String = if (v.isFinite()) "%.2f".format(v) else "0"
@@ -88,121 +87,136 @@ fun LedResistorScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
         }
     }
 
-    CalculatorPage(
-        title = "LED Resistor",
-        subtitle = "Calculate resistor value and minimum wattage required for LEDs",
-        heroIcon = Icons.Outlined.Lightbulb,
-        heroColor = LedHero
-    ) {
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Column(Modifier.weight(1f)) {
-                    Input("Supply Voltage", supplyStr, { vm.ledSupplyV = it }, "V", onDone = null)
-                }
-                Column(Modifier.weight(1f)) {
-                    Input("LED Forward V", fwdStr, { vm.ledFwdV = it }, "V", onDone = null)
-                }
-            }
-
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Column(Modifier.weight(1f)) {
-                    Input("Target LED Current", currentStr, { vm.ledCurrent = it }, if (currentUnit == 0) "A" else "mA", onDone = null)
-                }
-                Column(Modifier.weight(1f)) {
-                    Input("LEDs in Series", seriesStr, { vm.ledSeriesCount = it }, "", onDone = null)
-                }
-            }
-
-            UnitSelector(
-                selected = currentUnit,
-                options = listOf(0, 1),
-                label = { if (it == 0) "A (Amps)" else "mA (Milliamps)" },
-                onSelect = { vm.ledCurrentUnit = it }
+    UniversalCalculatorShell(
+        hero = {
+            HeroHeader(
+                icon = Icons.Outlined.Lightbulb,
+                title = "LED Resistor",
+                subtitle = "Calculate resistor value and minimum wattage required for LEDs",
+                color = PremiumBrandColors.ElectricalBlue
             )
+        },
+        inputs = {
+            InputSection(
+                title = "INPUT PARAMETERS",
+                action = { StarButton(Screen.LED_RESISTOR.name, prefs) }
+            ) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(PremiumSpacing.sm)) {
+                    Column(Modifier.weight(1f)) {
+                        PremiumInput("Supply Voltage", supplyStr, { vm.ledSupplyV = it }, "V")
+                    }
+                    Column(Modifier.weight(1f)) {
+                        PremiumInput("LED Forward V", fwdStr, { vm.ledFwdV = it }, "V")
+                    }
+                }
 
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(
-                    onClick = { },
-                    enabled = allValid && !fwdExceedsSupply,
-                    modifier = Modifier.weight(1f)
-                ) { Text("Calculate") }
-                OutlinedButton(
-                    onClick = {
-                        vm.ledSupplyV = ""
-                        vm.ledFwdV = ""
-                        vm.ledCurrent = ""
-                        vm.ledSeriesCount = "1"
-                        vm.ledCurrentUnit = 0
-                    },
-                    modifier = Modifier.weight(1f)
-                ) { Text("Clear") }
-            }
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(PremiumSpacing.sm)) {
+                    Column(Modifier.weight(1f)) {
+                        PremiumInput("Target LED Current", currentStr, { vm.ledCurrent = it }, if (currentUnit == 0) "A" else "mA")
+                    }
+                    Column(Modifier.weight(1f)) {
+                        PremiumInput("LEDs in Series", seriesStr, { vm.ledSeriesCount = it }, "")
+                    }
+                }
 
-            if (warnings.isNotEmpty()) {
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    warnings.forEach { warning ->
-                        Text(
-                            "\u26A0 $warning",
-                            color = MaterialTheme.colorScheme.error,
-                            style = MaterialTheme.typography.bodySmall,
-                            fontWeight = FontWeight.Medium,
-                            modifier = Modifier.fillMaxWidth()
-                        )
+                SegmentSelector(
+                    options = listOf("A (Amps)", "mA (Milliamps)"),
+                    selectedIndex = currentUnit,
+                    onSelect = { vm.ledCurrentUnit = it }
+                )
+
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(PremiumSpacing.md)) {
+                    Button(
+                        onClick = { },
+                        enabled = allValid && !fwdExceedsSupply,
+                        modifier = Modifier.weight(1f),
+                        shape = RoundedCornerShape(PremiumRadius.small)
+                    ) { Text("Calculate", style = PremiumTheme.typography.label) }
+                    OutlinedButton(
+                        onClick = {
+                            vm.ledSupplyV = ""
+                            vm.ledFwdV = ""
+                            vm.ledCurrent = ""
+                            vm.ledSeriesCount = "1"
+                            vm.ledCurrentUnit = 0
+                        },
+                        modifier = Modifier.weight(1f),
+                        shape = RoundedCornerShape(PremiumRadius.small)
+                    ) { Text("Clear", style = PremiumTheme.typography.label) }
+                }
+
+                if (warnings.isNotEmpty()) {
+                    Column(verticalArrangement = Arrangement.spacedBy(PremiumSpacing.xs)) {
+                        warnings.forEach { warning ->
+                            StatusBadge(level = StatusLevel.WARNING, text = warning)
+                        }
                     }
                 }
             }
-
+        },
+        results = {
             if (allValid && !fwdExceedsSupply && requiredResistance != null) {
-                EnhancedResultCard(
-                    title = "Required Resistance",
-                    value = fmt(requiredResistance),
-                    unit = "\u03A9",
-                    recommendation = "Nearest E12: ${
-                        if (nearestStandard != null) UnitConverter.formatResistance(nearestStandard) else "\u2014"
-                    }"
-                )
+                ResultSection(title = "CALCULATED RESULT") {
+                    GlassResult(
+                        title = "Required Resistance",
+                        value = "${fmt(requiredResistance)} Ω",
+                        note = "Nearest E12: ${if (nearestStandard != null) UnitConverter.formatResistance(nearestStandard) else "—"}",
+                        reason = "Minimum calculated resistance to limit LED forward current.",
+                        accent = PremiumBrandColors.ElectricalBlue
+                    )
 
-                EnhancedResultCard(
-                    title = "Power Dissipation",
-                    value = fmt(powerDissipation ?: 0.0),
-                    unit = "W",
-                    recommendation = "Recommended: ${fmt(recommendedWattage ?: 0.0)} W"
-                )
+                    Spacer(Modifier.height(PremiumSpacing.sm))
 
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Column(Modifier.weight(1f)) {
-                        EnhancedResultCard(
-                            title = "Circuit Current",
-                            value = UnitConverter.formatCurrent(circuitCurrent ?: 0.0),
-                            unit = ""
-                        )
+                    GlassResult(
+                        title = "Power Dissipation",
+                        value = "${fmt(powerDissipation ?: 0.0)} W",
+                        note = "Recommended Rating: ${fmt(recommendedWattage ?: 0.0)} W",
+                        reason = "Select a resistor wattage rating higher than actual dissipation.",
+                        accent = PremiumBrandColors.ElectricalBlue
+                    )
+
+                    Spacer(Modifier.height(PremiumSpacing.sm))
+
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(PremiumSpacing.sm)) {
+                        Column(Modifier.weight(1f)) {
+                            GlassResult(
+                                title = "Circuit Current",
+                                value = UnitConverter.formatCurrent(circuitCurrent ?: 0.0),
+                                accent = PremiumBrandColors.ElectricalBlue
+                            )
+                        }
+                        Column(Modifier.weight(1f)) {
+                            GlassResult(
+                                title = "Efficiency",
+                                value = "${fmt(efficiency ?: 0.0)}%",
+                                accent = PremiumBrandColors.ElectricalBlue
+                            )
+                        }
                     }
-                    Column(Modifier.weight(1f)) {
-                        EnhancedResultCard(
-                            title = "Efficiency",
-                            value = fmt(efficiency ?: 0.0),
-                            unit = "%"
-                        )
+
+                    Spacer(Modifier.height(PremiumSpacing.sm))
+
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(PremiumSpacing.sm)) {
+                        Column(Modifier.weight(1f)) {
+                            GlassResult(
+                                title = "Vr (Resistor)",
+                                value = "${fmt(voltageAcrossResistor ?: 0.0)} V",
+                                accent = PremiumBrandColors.ElectricalBlue
+                            )
+                        }
+                        Column(Modifier.weight(1f)) {
+                            GlassResult(
+                                title = "VLEDs (Total)",
+                                value = "${fmt(voltageAcrossLeds ?: 0.0)} V",
+                                accent = PremiumBrandColors.ElectricalBlue
+                            )
+                        }
                     }
                 }
-
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Column(Modifier.weight(1f)) {
-                        EnhancedResultCard(
-                            title = "Voltage Across Resistor",
-                            value = fmt(voltageAcrossResistor ?: 0.0),
-                            unit = "V"
-                        )
-                    }
-                    Column(Modifier.weight(1f)) {
-                        EnhancedResultCard(
-                            title = "Voltage Across LEDs",
-                            value = fmt(voltageAcrossLeds ?: 0.0),
-                            unit = "V"
-                        )
-                    }
-                }
-
+            }
+        },
+        visualization = if (allValid && !fwdExceedsSupply && requiredResistance != null) {
+            {
                 LedCircuitDiagram(
                     supplyV = supplyV ?: 0.0,
                     resistorOhms = nearestStandard ?: 0.0,
@@ -210,9 +224,12 @@ fun LedResistorScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
                     currentA = circuitCurrent ?: 0.0,
                     seriesCount = seriesCount ?: 1
                 )
-
+            }
+        } else null,
+        formula = if (allValid && !fwdExceedsSupply && requiredResistance != null) {
+            {
                 FormulaPanel(
-                    formula = "R = (Vs \u2212 N\u00d7Vf) \u00f7 I",
+                    formula = "R = (Vs − N×Vf) ÷ I",
                     variables = listOf(
                         "Vs" to "Supply voltage (${fmt(supplyV ?: 0.0)} V)",
                         "Vf" to "LED forward voltage (${fmt(fwdV ?: 0.0)} V)",
@@ -223,8 +240,8 @@ fun LedResistorScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
                     explanation = "The resistor limits current through the LED. Always choose the next standard resistor wattage rating above the calculated power dissipation for reliability."
                 )
             }
-        }
-    }
+        } else null
+    )
 }
 
 @Composable
@@ -235,8 +252,8 @@ private fun LedCircuitDiagram(
     currentA: Double,
     seriesCount: Int
 ) {
-    val accent = LedHero
-    Canvas(Modifier.fillMaxWidth().height(130.dp).padding(horizontal = 20.dp)) {
+    val accent = PremiumBrandColors.ElectricalBlue
+    Canvas(Modifier.fillMaxWidth().height(130.dp).padding(horizontal = PremiumSpacing.lg)) {
         val w = size.width
         val h = size.height
         val cx = w / 2f
@@ -252,10 +269,10 @@ private fun LedCircuitDiagram(
 
         drawContext.canvas.nativeCanvas.apply {
             drawText("+", leftX, midY - 40f, android.graphics.Paint().apply {
-                color = 0xFF4CAF50.toInt(); textSize = 24f; isFakeBoldText = true; textAlign = android.graphics.Paint.Align.CENTER
+                color = 0xFF20A464.toInt(); textSize = 24f; isFakeBoldText = true; textAlign = android.graphics.Paint.Align.CENTER
             })
             drawText("−", leftX, midY + 55f, android.graphics.Paint().apply {
-                color = 0xFFF44336.toInt(); textSize = 24f; isFakeBoldText = true; textAlign = android.graphics.Paint.Align.CENTER
+                color = 0xFFDC4C4C.toInt(); textSize = 24f; isFakeBoldText = true; textAlign = android.graphics.Paint.Align.CENTER
             })
             paint.color = 0xFF888888.toInt()
             paint.textSize = 18f
@@ -315,7 +332,7 @@ private fun LedCircuitDiagram(
         drawLine(accent, Offset(ex, midY + 15f), Offset(ex + 6f, midY + 5f), 2f)
 
         drawContext.canvas.nativeCanvas.apply {
-            paint.color = 0xFF4CAF50.toInt()
+            paint.color = 0xFF20A464.toInt()
             paint.textSize = 16f
             drawText("${UnitConverter.formatCurrent(currentA)} →", ex - 20f, midY - 24f, paint)
         }

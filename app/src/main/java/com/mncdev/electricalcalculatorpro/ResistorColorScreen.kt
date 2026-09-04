@@ -25,6 +25,7 @@ import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -45,10 +46,6 @@ import androidx.compose.ui.unit.dp
 
 private fun fmt(v: Double): String = "%.2f".format(v)
 
-private fun bandColorDrop(band: ColorBand): @Composable () -> Unit = {
-    Box(Modifier.size(16.dp).background(Color(band.color), CircleShape))
-}
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun BandDropdown(
@@ -63,22 +60,34 @@ private fun BandDropdown(
             value = bands[selectedIndex].name,
             onValueChange = {},
             readOnly = true,
-            label = { Text(label) },
+            label = { Text(label, style = PremiumTheme.typography.label, color = PremiumTheme.colors.secondaryText) },
             leadingIcon = {
                 Box(Modifier.size(14.dp).background(Color(bands[selectedIndex].color), CircleShape))
             },
             trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded) },
+            textStyle = PremiumTheme.typography.body.copy(fontWeight = FontWeight.SemiBold, color = PremiumTheme.colors.primaryText),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedContainerColor = PremiumTheme.colors.softBlueSurface,
+                unfocusedContainerColor = PremiumTheme.colors.surface,
+                focusedBorderColor = PremiumBrandColors.ElectricalBlue,
+                unfocusedBorderColor = PremiumTheme.colors.border
+            ),
             modifier = Modifier.menuAnchor().fillMaxWidth(),
-            singleLine = true
+            singleLine = true,
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(PremiumRadius.small)
         )
-        ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+        ExposedDropdownMenu(
+            expanded = expanded,
+            onDismissRequest = { expanded = false },
+            modifier = Modifier.background(PremiumTheme.colors.surface)
+        ) {
             bands.forEachIndexed { index, band ->
                 DropdownMenuItem(
                     text = {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Box(Modifier.size(14.dp).background(Color(band.color), CircleShape))
-                            Spacer(Modifier.width(8.dp))
-                            Text(band.name)
+                            Spacer(Modifier.width(PremiumSpacing.sm))
+                            Text(band.name, style = PremiumTheme.typography.body, color = PremiumTheme.colors.primaryText)
                         }
                     },
                     onClick = { onSelect(index); expanded = false }
@@ -145,7 +154,6 @@ private fun ResistorIllustration(
         )
 
         // Band colors and labels
-        val leftCount = if (bandCount >= 5) 4 else 3
         val colors = buildList {
             add(band1Color); add(band2Color)
             if (bandCount >= 5) add(band3Color)
@@ -186,11 +194,9 @@ private fun ResistorIllustration(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ResistorColorScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
     val bandCount = vm.rcBands
-    val paletteColor = Color(0xFFAB47BC)
 
     // Animated band colors
     val animBand1 by animateColorAsState(Color(digitBands[vm.rcBand1].color), tween(300))
@@ -219,7 +225,7 @@ fun ResistorColorScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
         listOf(vm.rcBand1, vm.rcBand2)
     val digitValues = digitIndices.map { digitBands[it].digit }
 
-    // Multiplier exponent (log10 of the multiplier value)
+    // Multiplier exponent
     val mBand = multiplierBands[vm.rcMultiplier]
     val multiplierExp = kotlin.math.log10(mBand.multiplier).toInt()
     val tol = toleranceBands[vm.rcTolerance].tolerance
@@ -255,107 +261,114 @@ fun ResistorColorScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
             "A wider gap between multiplier and tolerance bands indicates the reading direction. " +
             "6-band resistors add a temperature coefficient band."
 
-    CalculatorPage(
-        title = "Resistor Color Code",
-        subtitle = "Decode 4, 5, or 6 band resistors",
-        heroIcon = Icons.Outlined.Palette,
-        heroColor = paletteColor
-    ) {
-        // Band count selector
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf(4, 5, 6).forEach { count ->
-                FilterChip(
-                    selected = bandCount == count,
-                    onClick = { vm.rcBands = count },
-                    label = { Text("${count} Band") }
-                )
-            }
-        }
-
-        // Resistor illustration
-        ResistorIllustration(
-            bandCount = bandCount,
-            band1Color = animBand1,
-            band2Color = animBand2,
-            band3Color = animBand3,
-            multiplierColor = animMult,
-            toleranceColor = animTol,
-            tempCoColor = animTC,
-            band1Label = label1,
-            band2Label = label2,
-            band3Label = label3,
-            multiplierLabel = labelM,
-            toleranceLabel = labelT,
-            tempCoLabel = labelTC
-        )
-
-        // Band selection dropdowns
-        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            BandDropdown("1st Band", vm.rcBand1, digitBands) { vm.rcBand1 = it }
-            BandDropdown("2nd Band", vm.rcBand2, digitBands) { vm.rcBand2 = it }
-            if (bandCount >= 5) {
-                BandDropdown("3rd Band", vm.rcBand3, digitBands) { vm.rcBand3 = it }
-            }
-            BandDropdown("Multiplier", vm.rcMultiplier, multiplierBands) { vm.rcMultiplier = it }
-            BandDropdown("Tolerance", vm.rcTolerance, toleranceBands) { vm.rcTolerance = it }
-            if (bandCount >= 6) {
-                BandDropdown("Temp. Coeff.", vm.rcTempCo, tempCoBands) { vm.rcTempCo = it }
-            }
-        }
-
-        // Results
-        if (hasResult) {
-            Spacer(Modifier.height(4.dp))
-
-            EnhancedResultCard(
-                title = "Resistance",
-                value = UnitConverter.formatResistance(result.resistance),
-                recommendation = "Tolerance: \u00B1${fmt(tol)}%  \u2022  ${UnitConverter.formatResistance(result.min)} \u2013 ${UnitConverter.formatResistance(result.max)}",
-                steps = steps,
-                formula = formula
+    UniversalCalculatorShell(
+        hero = {
+            HeroHeader(
+                icon = Icons.Outlined.Palette,
+                title = "Resistor Color Code",
+                subtitle = "Decode 4, 5, or 6 band resistors",
+                color = PremiumBrandColors.ElectricalBlue
             )
-
-            Spacer(Modifier.height(4.dp))
-
-            GlowCard(accent = paletteColor) {
-                Column(Modifier.padding(16.dp).fillMaxWidth()) {
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text("Min", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            Text(UnitConverter.formatResistance(result.min), fontWeight = FontWeight.Bold)
-                        }
-                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text("Max", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            Text(UnitConverter.formatResistance(result.max), fontWeight = FontWeight.Bold)
-                        }
-                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text("Tolerance", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            Text("\u00B1${fmt(tol)}%", fontWeight = FontWeight.Bold)
-                        }
+        },
+        inputs = {
+            InputSection(
+                title = "SELECT BANDS & COLORS",
+                action = { StarButton(Screen.RESISTOR_COLOR.name, prefs) }
+            ) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(PremiumSpacing.sm)) {
+                    listOf(4, 5, 6).forEach { count ->
+                        FilterChip(
+                            selected = bandCount == count,
+                            onClick = { vm.rcBands = count },
+                            label = { Text("${count} Band") }
+                        )
                     }
+                }
+
+                ResistorIllustration(
+                    bandCount = bandCount,
+                    band1Color = animBand1,
+                    band2Color = animBand2,
+                    band3Color = animBand3,
+                    multiplierColor = animMult,
+                    toleranceColor = animTol,
+                    tempCoColor = animTC,
+                    band1Label = label1,
+                    band2Label = label2,
+                    band3Label = label3,
+                    multiplierLabel = labelM,
+                    toleranceLabel = labelT,
+                    tempCoLabel = labelTC
+                )
+
+                Column(verticalArrangement = Arrangement.spacedBy(PremiumSpacing.sm)) {
+                    BandDropdown("1st Band", vm.rcBand1, digitBands) { vm.rcBand1 = it }
+                    BandDropdown("2nd Band", vm.rcBand2, digitBands) { vm.rcBand2 = it }
+                    if (bandCount >= 5) {
+                        BandDropdown("3rd Band", vm.rcBand3, digitBands) { vm.rcBand3 = it }
+                    }
+                    BandDropdown("Multiplier", vm.rcMultiplier, multiplierBands) { vm.rcMultiplier = it }
+                    BandDropdown("Tolerance", vm.rcTolerance, toleranceBands) { vm.rcTolerance = it }
                     if (bandCount >= 6) {
-                        Spacer(Modifier.height(8.dp))
-                        Text("Temp. Coeff.: $tc ppm/K", fontWeight = FontWeight.Medium)
+                        BandDropdown("Temp. Coeff.", vm.rcTempCo, tempCoBands) { vm.rcTempCo = it }
                     }
-                    Spacer(Modifier.height(6.dp))
-                    Text("Standard Notation: $standardNotation", fontWeight = FontWeight.Medium, style = MaterialTheme.typography.bodySmall)
                 }
             }
+        },
+        results = {
+            if (hasResult) {
+                ResultSection(title = "CALCULATED RESULT") {
+                    GlassResult(
+                        title = "Resistance",
+                        value = UnitConverter.formatResistance(result.resistance),
+                        note = "Tolerance: ±${fmt(tol)}%  •  Range: ${UnitConverter.formatResistance(result.min)} – ${UnitConverter.formatResistance(result.max)}",
+                        reason = "Standard Notation: $standardNotation",
+                        accent = PremiumBrandColors.ElectricalBlue
+                    )
 
-            Spacer(Modifier.height(4.dp))
+                    Spacer(Modifier.height(PremiumSpacing.sm))
 
-            FormulaPanel(
-                formula = formula,
-                variables = buildList {
-                    add("D1" to "1st digit (${digitBands[vm.rcBand1].name} = ${digitValues[0]})")
-                    add("D2" to "2nd digit (${digitBands[vm.rcBand2].name} = ${digitValues[1]})")
-                    if (bandCount >= 5) add("D3" to "3rd digit (${digitBands[vm.rcBand3].name} = ${digitValues[2]})")
-                    add("M" to "Multiplier (${mBand.name} = 10^$multiplierExp)")
-                    add("T" to "Tolerance (\u00B1${fmt(tol)}%)")
-                },
-                steps = steps,
-                explanation = explanation
-            )
-        }
-    }
+                    PremiumCard(
+                        backgroundColor = PremiumTheme.colors.surface,
+                        borderColor = PremiumTheme.colors.border
+                    ) {
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                Text("Min", style = PremiumTheme.typography.label, color = PremiumTheme.colors.secondaryText)
+                                Text(UnitConverter.formatResistance(result.min), style = PremiumTheme.typography.body, fontWeight = FontWeight.Bold, color = PremiumTheme.colors.primaryText)
+                            }
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                Text("Max", style = PremiumTheme.typography.label, color = PremiumTheme.colors.secondaryText)
+                                Text(UnitConverter.formatResistance(result.max), style = PremiumTheme.typography.body, fontWeight = FontWeight.Bold, color = PremiumTheme.colors.primaryText)
+                            }
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                Text("Tolerance", style = PremiumTheme.typography.label, color = PremiumTheme.colors.secondaryText)
+                                Text("±${fmt(tol)}%", style = PremiumTheme.typography.body, fontWeight = FontWeight.Bold, color = PremiumTheme.colors.primaryText)
+                            }
+                        }
+                        if (bandCount >= 6) {
+                            Spacer(Modifier.height(PremiumSpacing.sm))
+                            Text("Temp. Coeff.: $tc ppm/K", style = PremiumTheme.typography.body, fontWeight = FontWeight.Medium, color = PremiumTheme.colors.primaryText)
+                        }
+                    }
+                }
+            }
+        },
+        formula = if (hasResult) {
+            {
+                FormulaPanel(
+                    formula = formula,
+                    variables = buildList {
+                        add("D1" to "1st digit (${digitBands[vm.rcBand1].name} = ${digitValues[0]})")
+                        add("D2" to "2nd digit (${digitBands[vm.rcBand2].name} = ${digitValues[1]})")
+                        if (bandCount >= 5) add("D3" to "3rd digit (${digitBands[vm.rcBand3].name} = ${digitValues[2]})")
+                        add("M" to "Multiplier (${mBand.name} = 10^$multiplierExp)")
+                        add("T" to "Tolerance (±${fmt(tol)}%)")
+                    },
+                    steps = steps,
+                    explanation = explanation
+                )
+            }
+        } else null
+    )
 }

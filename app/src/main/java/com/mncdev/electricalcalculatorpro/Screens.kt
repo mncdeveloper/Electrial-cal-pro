@@ -27,6 +27,7 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.StarBorder
+import androidx.compose.material.icons.automirrored.outlined.Article
 import androidx.compose.material.icons.automirrored.outlined.ListAlt
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
@@ -236,7 +237,7 @@ private fun QuickActionCard(label: String, icon: ImageVector, width: Dp = 140.dp
 }
 
 @Composable
-private fun StarButton(screenName: String, prefs: UserPreferences?) {
+fun StarButton(screenName: String, prefs: UserPreferences?) {
     val scope = rememberCoroutineScope()
     val pinned by prefs?.pinnedFlow?.collectAsState(initial = emptyList()) ?: remember { mutableStateOf(emptyList()) }
     val isPinned = pinned.contains(screenName)
@@ -281,31 +282,92 @@ fun OhmsScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
         else -> ""
     }
 
-    CalculatorPage(
-        title = "Ohm\u2019s Law",
-        subtitle = "Enter any two quantities; VoltCalc solves the rest.",
-        heroIcon = Icons.Outlined.Bolt, heroColor = HeroOhms,
-        info = {
-            InfoCard("Ohm\u2019s Law & Power — Reference") {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text("Ohm\u2019s Law states that the current through a conductor between two points is directly proportional to the voltage. This is true for many materials over a wide range of voltages and currents, and the resistance and conductance of electronic components made from these materials remain constant.", style = MaterialTheme.typography.bodySmall)
-                    Text("Ohm\u2019s Law is true for circuits that contain only resistive elements (no capacitors or inductors), regardless of whether the driving voltage or current is constant (DC) or time-varying (AC).", style = MaterialTheme.typography.bodySmall)
-                    Text("Formula Wheel", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-                    Text("V = I \u00d7 R         R = V \u00f7 I         I = V \u00f7 R", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium)
-                    Text("P = V \u00d7 I         P = V\u00B2 \u00f7 R         P = I\u00B2 \u00d7 R", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium)
-                    Text("In purely resistive circuits, Joule\u2019s Law (P = I\u00B2R) combines with Ohm\u2019s Law to produce these alternative power expressions.", style = MaterialTheme.typography.bodySmall)
+    UniversalCalculatorShell(
+        hero = {
+            HeroHeader(
+                icon = Icons.Outlined.Bolt,
+                title = "Ohm\u2019s Law",
+                subtitle = "Enter any two quantities; VoltCalc solves the rest.",
+                color = PremiumBrandColors.ElectricalBlue
+            )
+        },
+        inputs = {
+            InputSection(
+                title = "INPUT PARAMETERS",
+                action = { StarButton(Screen.OHMS.name, prefs) }
+            ) {
+                PremiumInput("Voltage", vm.ohmV, { vm.ohmV = it }, "V")
+                PremiumInput("Current", vm.ohmI, { vm.ohmI = it }, "A")
+                PremiumInput("Resistance", vm.ohmR, { vm.ohmR = it }, "\u03A9")
+            }
+        },
+        results = {
+            ResultSection(title = "CALCULATED RESULT") {
+                GlassResult(
+                    title = "Calculated result",
+                    value = resultText,
+                    note = "V = I \u00d7 R  \u2022  P = V \u00d7 I",
+                    reason = reason,
+                    accent = PremiumBrandColors.ElectricalBlue
+                )
+            }
+        },
+        formula = if (formula != null) {
+            {
+                FormulaPanel(
+                    formula = "V = I \u00d7 R  |  P = V \u00d7 I",
+                    variables = listOf(
+                        "V" to "Voltage (Volts)",
+                        "I" to "Current (Amperes)",
+                        "R" to "Resistance (Ohms \u03A9)",
+                        "P" to "Power (Watts)"
+                    ),
+                    steps = listOfNotNull(formula, allFormulas),
+                    explanation = "Ohm's Law relates voltage, current, and resistance in electrical circuits."
+                )
+            }
+        } else null,
+        references = {
+            ReferenceSection(title = "TECHNICAL REFERENCE") {
+                InfoCard("Ohm\u2019s Law & Power — Reference") {
+                    Column(verticalArrangement = Arrangement.spacedBy(PremiumSpacing.md)) {
+                        Text(
+                            "Ohm\u2019s Law states that the current through a conductor between two points is directly proportional to the voltage. This is true for many materials over a wide range of voltages and currents, and the resistance and conductance of electronic components made from these materials remain constant.",
+                            style = PremiumTheme.typography.body,
+                            color = PremiumTheme.colors.secondaryText
+                        )
+                        Text(
+                            "Ohm\u2019s Law is true for circuits that contain only resistive elements (no capacitors or inductors), regardless of whether the driving voltage or current is constant (DC) or time-varying (AC).",
+                            style = PremiumTheme.typography.body,
+                            color = PremiumTheme.colors.secondaryText
+                        )
+                        Text(
+                            "Formula Wheel",
+                            style = PremiumTheme.typography.title,
+                            color = PremiumTheme.colors.primaryText,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Surface(
+                            color = PremiumTheme.colors.softBlueSurface,
+                            shape = RoundedCornerShape(PremiumRadius.small),
+                            border = androidx.compose.foundation.BorderStroke(1.dp, PremiumTheme.colors.border),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Column(Modifier.padding(PremiumSpacing.md), verticalArrangement = Arrangement.spacedBy(PremiumSpacing.xs)) {
+                                Text("V = I \u00d7 R         R = V \u00f7 I         I = V \u00f7 R", style = PremiumTheme.typography.body, color = PremiumBrandColors.ElectricalBlue, fontWeight = FontWeight.Bold)
+                                Text("P = V \u00d7 I         P = V\u00B2 \u00f7 R         P = I\u00B2 \u00d7 R", style = PremiumTheme.typography.body, color = PremiumBrandColors.ElectricalBlue, fontWeight = FontWeight.Bold)
+                            }
+                        }
+                        Text(
+                            "In purely resistive circuits, Joule\u2019s Law (P = I\u00B2R) combines with Ohm\u2019s Law to produce these alternative power expressions.",
+                            style = PremiumTheme.typography.body,
+                            color = PremiumTheme.colors.secondaryText
+                        )
+                    }
                 }
             }
         }
-    ) {
-        Row(Modifier.fillMaxWidth()) { StarButton(Screen.OHMS.name, prefs); Spacer(Modifier.weight(1f)) }
-        Input("Voltage", vm.ohmV, { vm.ohmV = it }, "V")
-        Input("Current", vm.ohmI, { vm.ohmI = it }, "A")
-        Input("Resistance", vm.ohmR, { vm.ohmR = it }, "\u03A9")
-        if (formula != null) LiveFormulaView("V = I \u00d7 R  |  P = V \u00d7 I", formula)
-        if (allFormulas != null) LiveFormulaView("Power formulas", allFormulas)
-        Result("Calculated result", resultText, "V = I \u00d7 R \u00b7 P = V \u00d7 I", reason)
-    }
+    )
 }
 
 // ─── Voltage Drop ───────────────────────────────────────────────────────────
@@ -323,8 +385,8 @@ fun VoltageDropScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
     val loss = if (i != null && d != null && a != null && a > 0) i * (rhoOp * k * d / a) else null
     val percent = if (loss != null && v != null && v > 0) loss / v * 100 else null
 
-    val formula = if (loss != null) {
-        "Vd = I \u00d7 \u03C1(75\u00B0C) \u00d7 k \u00d7 L \u00f7 A\nVd = ${format(i!!)} \u00d7 ${format(rhoOp)} \u00d7 ${format(k)} \u00d7 ${format(d!!)} \u00f7 ${format(a!!)} = ${format(loss)} V"
+    val formulaSubstituted = if (loss != null) {
+        "Vd = ${format(i!!)} \u00d7 ${format(rhoOp)} \u00d7 ${format(k)} \u00d7 ${format(d!!)} \u00f7 ${format(a!!)} = ${format(loss)} V"
     } else null
 
     val reason = when {
@@ -334,55 +396,151 @@ fun VoltageDropScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
         else -> "\u26A0 Vd ${format(percent!!)}% exceeds 5% total recommendation. Increase conductor or reduce length."
     }
 
-    CalculatorPage(
-        title = "Voltage Drop",
-        subtitle = "Copper & aluminum, 1\u03C6 & 3\u03C6. Per NEC 210.19(A) inf. note.",
-        heroIcon = Icons.Outlined.ElectricBolt, heroColor = HeroVd,
-        info = {
-            InfoCard("Reference — Voltage Drop & Cable Selection") {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text("When electrical current moves through a wire, it encounters contrary pressure (impedance in AC, resistance in DC). Voltage drop is the electrical potential loss caused by this pressure. Excessive drop can cause lights to flicker, heaters to perform poorly, and motors to overheat.", style = MaterialTheme.typography.bodySmall)
-                    Text("Recommended: voltage drop should be less than 5% under full load. This can be achieved by selecting the right wire size and minimizing extension cord use.", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold)
-                    Text("Four major causes of voltage drop:", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-                    Text("1. Material \u2014 Copper has lower resistivity than aluminum, resulting in less drop for the same size.", style = MaterialTheme.typography.bodySmall)
-                    Text("2. Wire size \u2014 Larger diameter conductors have less resistance. In AWG, every 3-gauge decrease doubles cross-sectional area; every 6-gauge decrease doubles diameter.", style = MaterialTheme.typography.bodySmall)
-                    Text("3. Length \u2014 Shorter wires produce less drop. Drop becomes significant on long runs (outbuildings, well pumps).", style = MaterialTheme.typography.bodySmall)
-                    Text("4. Current \u2014 Higher load current increases drop proportionally (Vd \u221d I).", style = MaterialTheme.typography.bodySmall)
-                    Text("DC / Single-phase: Vd = 2 \u00d7 I \u00d7 R \u00d7 L", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium)
-                    Text("Three-phase: Vd = \u221A3 \u00d7 I \u00d7 R \u00d7 L", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium)
-                    Text("Ampacity factors: Bundling cables increases heat, reducing ampacity and increasing voltage drop. Ambient temperature also affects ampacity (NEC Table 310.15(B)(1)). Cable selection must ensure adequate current-carrying capacity without overheating under worst-case conditions, and provide proper earthing for fault protection per NEC 250.", style = MaterialTheme.typography.bodySmall)
-                    Text("Typical AWG sizes: 18 AWG (0.82 mm\u00B2), 16 (1.3), 14 (2.1), 12 (3.3), 10 (5.3), 8 (8.4), 6 (13.3), 4 (21.2), 3 (26.7), 2 (33.6), 1 (42.4), 1/0 (53.5), 2/0 (67.4), 3/0 (85.0), 4/0 (107.2). Larger AWG numbers = smaller wire.", style = MaterialTheme.typography.bodySmall)
+    val statusLevel = when {
+        percent == null -> null
+        percent <= 3 -> StatusLevel.PASS
+        percent <= 5 -> StatusLevel.WARNING
+        else -> StatusLevel.ERROR
+    }
+
+    val statusText = when {
+        percent == null -> ""
+        percent <= 3 -> "PASS — Within 3% target (NEC)"
+        percent <= 5 -> "WARNING — Within 5% total (NEC)"
+        else -> "ALERT — Exceeds 5% drop limit"
+    }
+
+    UniversalCalculatorShell(
+        hero = {
+            HeroHeader(
+                icon = Icons.Outlined.ElectricBolt,
+                title = "Voltage Drop",
+                subtitle = "Copper & aluminum, 1\u03C6 & 3\u03C6. Per NEC 210.19(A) inf. note.",
+                color = PremiumBrandColors.ElectricalBlue
+            )
+        },
+        inputs = {
+            InputSection(
+                title = "INPUT PARAMETERS",
+                action = { StarButton(Screen.VOLTAGE_DROP.name, prefs) }
+            ) {
+                PremiumInput("System voltage", vm.dropVoltage, { vm.dropVoltage = it }, "V")
+                PremiumInput("Load current", vm.dropCurrent, { vm.dropCurrent = it }, "A")
+                PremiumInput("One-way distance", vm.dropDistance, { vm.dropDistance = it }, "m")
+                PremiumInput("Conductor area", vm.dropArea, { vm.dropArea = it }, "mm\u00B2")
+                PhaseSelector(vm.dropSinglePhase) { vm.dropSinglePhase = it }
+                MaterialSelector(vm.dropCopper) { vm.dropCopper = it }
+            }
+        },
+        results = {
+            ResultSection(title = "CALCULATED RESULT") {
+                if (statusLevel != null) {
+                    StatusBadge(level = statusLevel, text = statusText)
+                    Spacer(Modifier.height(PremiumSpacing.xs))
+                }
+                GlassResult(
+                    title = "Estimated voltage drop (75\u00B0C operating)",
+                    value = if (loss == null) "Enter valid inputs" else "${format(loss)} V (${percent?.let { format(it) } ?: "\u2014"}%)",
+                    note = when {
+                        percent == null -> ""
+                        percent <= 3 -> "Within 3% target (NEC) at 75\u00B0C"
+                        percent <= 5 -> "Within 5% total (NEC) at 75\u00B0C"
+                        else -> "Exceeds 5% — increase conductor size"
+                    },
+                    reason = reason,
+                    accent = when (statusLevel) {
+                        StatusLevel.PASS -> PremiumBrandColors.SuccessGreen
+                        StatusLevel.WARNING -> PremiumBrandColors.WarningAmber
+                        StatusLevel.ERROR -> PremiumBrandColors.ErrorRed
+                        else -> PremiumBrandColors.ElectricalBlue
+                    }
+                )
+            }
+        },
+        formula = if (formulaSubstituted != null) {
+            {
+                FormulaPanel(
+                    formula = "Vd = I \u00d7 \u03C1(75\u00B0C) \u00d7 k \u00d7 L \u00f7 A",
+                    variables = listOf(
+                        "I" to "Load current (${format(i ?: 0.0)} A)",
+                        "\u03C1" to "Resistivity at 75\u00B0C (${format(rhoOp)} \u03A9\u00b7mm\u00B2/m)",
+                        "k" to "Phase constant (${format(k)})",
+                        "L" to "Distance (${format(d ?: 0.0)} m)",
+                        "A" to "Area (${format(a ?: 0.0)} mm\u00B2)"
+                    ),
+                    steps = listOf(formulaSubstituted),
+                    explanation = "Voltage drop calculation based on NEC 210.19(A) at 75\u00B0C conductor operating temperature."
+                )
+            }
+        } else null,
+        visualization = if (loss != null && v != null && v > 0 && d != null) {
+            {
+                val pts = 8; val step = d / pts
+                val distances = (1..pts).map { it * step }
+                val drops = distances.map { i!! * (rhoOp * k * it / a!!) / v * 100 }
+                Column(verticalArrangement = Arrangement.spacedBy(PremiumSpacing.sm)) {
+                    VoltageDropChart(distances.map { it.toFloat() }, drops.map { it.toFloat() }, 3f)
+                    if (percent != null) {
+                        GaugeArc(percent.toFloat(), "Voltage Drop", warn = 3f, danger = 5f)
+                    }
+                }
+            }
+        } else null,
+        references = {
+            ReferenceSection(title = "TECHNICAL REFERENCE") {
+                InfoCard("Reference — Voltage Drop & Cable Selection") {
+                    Column(verticalArrangement = Arrangement.spacedBy(PremiumSpacing.md)) {
+                        Text(
+                            "When electrical current moves through a wire, it encounters contrary pressure (impedance in AC, resistance in DC). Voltage drop is the electrical potential loss caused by this pressure. Excessive drop can cause lights to flicker, heaters to perform poorly, and motors to overheat.",
+                            style = PremiumTheme.typography.body,
+                            color = PremiumTheme.colors.secondaryText
+                        )
+                        Surface(
+                            color = PremiumTheme.colors.softBlueSurface,
+                            shape = RoundedCornerShape(PremiumRadius.small),
+                            border = androidx.compose.foundation.BorderStroke(1.dp, PremiumTheme.colors.border),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text(
+                                "Recommended: Voltage drop should be less than 5% under full load. This can be achieved by selecting the right wire size and minimizing extension cord use.",
+                                modifier = Modifier.padding(PremiumSpacing.md),
+                                style = PremiumTheme.typography.body,
+                                color = PremiumTheme.colors.primaryText,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                        }
+                        Text(
+                            "Four major causes of voltage drop:",
+                            style = PremiumTheme.typography.title,
+                            color = PremiumTheme.colors.primaryText,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Column(verticalArrangement = Arrangement.spacedBy(PremiumSpacing.xs)) {
+                            Text("1. Material — Copper has lower resistivity than aluminum, resulting in less drop for the same size.", style = PremiumTheme.typography.body, color = PremiumTheme.colors.secondaryText)
+                            Text("2. Wire size — Larger diameter conductors have less resistance. In AWG, every 3-gauge decrease doubles cross-sectional area; every 6-gauge decrease doubles diameter.", style = PremiumTheme.typography.body, color = PremiumTheme.colors.secondaryText)
+                            Text("3. Length — Shorter wires produce less drop. Drop becomes significant on long runs (outbuildings, well pumps).", style = PremiumTheme.typography.body, color = PremiumTheme.colors.secondaryText)
+                            Text("4. Current — Higher load current increases drop proportionally (Vd ∝ I).", style = PremiumTheme.typography.body, color = PremiumTheme.colors.secondaryText)
+                        }
+                        Surface(
+                            color = PremiumTheme.colors.softBlueSurface,
+                            shape = RoundedCornerShape(PremiumRadius.small),
+                            border = androidx.compose.foundation.BorderStroke(1.dp, PremiumTheme.colors.border),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Column(Modifier.padding(PremiumSpacing.md), verticalArrangement = Arrangement.spacedBy(PremiumSpacing.xs)) {
+                                Text("DC / Single-phase: Vd = 2 × I × R × L", style = PremiumTheme.typography.body, color = PremiumBrandColors.ElectricalBlue, fontWeight = FontWeight.Bold)
+                                Text("Three-phase: Vd = √3 × I × R × L", style = PremiumTheme.typography.body, color = PremiumBrandColors.ElectricalBlue, fontWeight = FontWeight.Bold)
+                            }
+                        }
+                        Text("Ampacity factors: Bundling cables increases heat, reducing ampacity and increasing voltage drop. Ambient temperature also affects ampacity (NEC Table 310.15(B)(1)). Cable selection must ensure adequate current-carrying capacity without overheating under worst-case conditions, and provide proper earthing for fault protection per NEC 250.", style = PremiumTheme.typography.body, color = PremiumTheme.colors.secondaryText)
+                        Text("Typical AWG sizes: 18 AWG (0.82 mm²), 16 (1.3), 14 (2.1), 12 (3.3), 10 (5.3), 8 (8.4), 6 (13.3), 4 (21.2), 3 (26.7), 2 (33.6), 1 (42.4), 1/0 (53.5), 2/0 (67.4), 3/0 (85.0), 4/0 (107.2). Larger AWG numbers = smaller wire.", style = PremiumTheme.typography.body, color = PremiumTheme.colors.secondaryText)
+                    }
                 }
             }
         }
-    ) {
-        Row(Modifier.fillMaxWidth()) { StarButton(Screen.VOLTAGE_DROP.name, prefs); Spacer(Modifier.weight(1f)) }
-        Input("System voltage", vm.dropVoltage, { vm.dropVoltage = it }, "V")
-        Input("Load current", vm.dropCurrent, { vm.dropCurrent = it }, "A")
-        Input("One-way distance", vm.dropDistance, { vm.dropDistance = it }, "m")
-        Input("Conductor area", vm.dropArea, { vm.dropArea = it }, "mm\u00B2")
-        PhaseSelector(vm.dropSinglePhase) { vm.dropSinglePhase = it }
-        MaterialSelector(vm.dropCopper) { vm.dropCopper = it }
-        if (formula != null) LiveFormulaView("Vd = I \u00d7 \u03C1(75\u00B0C) \u00d7 k \u00d7 L \u00f7 A", formula)
-        if (loss != null && v != null && v > 0 && d != null) {
-            val pts = 8; val step = d / pts
-            val distances = (1..pts).map { it * step }
-            val drops = distances.map { i!! * (rhoOp * k * it / a!!) / v!! * 100 }
-            VoltageDropChart(distances.map { it.toFloat() }, drops.map { it.toFloat() }, 3f)
-        }
-        if (percent != null) GaugeArc(percent.toFloat(), "Voltage Drop", warn = 3f, danger = 5f)
-        Result("Estimated voltage drop (75\u00B0C operating)",
-            if (loss == null) "Enter valid inputs" else "${format(loss)} V (${percent?.let { format(it) } ?: "\u2014"}%)",
-            when {
-                percent == null -> ""
-                percent <= 3 -> "Within 3% target (NEC) at 75\u00B0C"
-                percent <= 5 -> "Within 5% total (NEC) at 75\u00B0C"
-                else -> "Exceeds 5% — increase conductor"
-            },
-            reason
-        )
-    }
+    )
 }
+
 
 // ─── Power Calculator ───────────────────────────────────────────────────────
 
@@ -405,49 +563,101 @@ fun PowerScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
     }
     val hw = w?.takeIf { it > 0 }
 
-    CalculatorPage(
-        title = "Power Calculator",
-        subtitle = "Unity PF, 1\u03C6 & 3\u03C6. Also converts between W, kW, BTU/h, and HP.",
-        heroIcon = Icons.Outlined.Power, heroColor = HeroPower,
-        info = {
-            InfoCard("Reference — Electrical Units & Appliance Power") {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text("Power is the rate of energy transfer. 1 watt = 1 joule per second. Energy (E) and power (P) relate through time: E = P \u00d7 t. Kilowatt-hours (kWh) measure energy used \u2014 the basis for electricity billing.", style = MaterialTheme.typography.bodySmall)
-                    Text("Unit conversions:", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-                    Text("1 kW = 1,000 W     |     1 HP (mech.) = 745.7 W", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium)
-                    Text("1 BTU = 0.2931 Wh  |     1 BTU/h = 0.2931 W", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium)
-                    Text("1 kWh \u2248 3,412 BTU |     1 ton (refrig.) \u2248 3,517 W \u2248 12,000 BTU/h", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium)
-                    HorizontalDivider(Modifier.padding(vertical = 2.dp))
-                    Text("Typical appliance wattages (estimates):", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-                    Text("HVAC A/C: 2,500\u201310,000 W   |   Window A/C: 1,500\u20135,000 W", style = MaterialTheme.typography.bodySmall)
-                    Text("Electric range: 2,000\u20135,000 W  |   Microwave: 750\u20131,500 W", style = MaterialTheme.typography.bodySmall)
-                    Text("Refrigerator: 500\u20131,000 W     |   Dishwasher: 1,200\u20132,000 W", style = MaterialTheme.typography.bodySmall)
-                    Text("Clothes dryer: 1,800\u20135,000 W |   Washing machine: 400\u20131,500 W", style = MaterialTheme.typography.bodySmall)
-                    Text("Coffee maker: 600\u20131,200 W     |   Toaster: 750\u20131,500 W", style = MaterialTheme.typography.bodySmall)
-                    Text("EV charger: 1,500\u201320,000 W   |   Water heater: 3,000\u20136,600 W", style = MaterialTheme.typography.bodySmall)
-                    Text("Water pump: 750\u20132,000 W      |   Hair dryer: 750\u20132,000 W", style = MaterialTheme.typography.bodySmall)
-                    Text("Desktop PC: 100\u2013250 W        |   Laptop: 35\u2013150 W", style = MaterialTheme.typography.bodySmall)
-                    Text("LED bulb: 3\u201325 W            |   Incandescent bulb: 15\u2013200 W", style = MaterialTheme.typography.bodySmall)
-                    Text("TV: 25\u2013500 W               |   Ceiling fan: 15\u2013200 W", style = MaterialTheme.typography.bodySmall)
-                    Text("Portable heater: 750\u20132,000 W |   Clothes iron: 750\u20132,000 W", style = MaterialTheme.typography.bodySmall)
-                    if (hw != null) {
-                        HorizontalDivider(Modifier.padding(vertical = 2.dp))
-                        val kwhDaily = hw * 1 / 1000.0
-                        val kwhMonthly = kwhDaily * 30
-                        Text("Your input: ${format(hw)} W running 1 h/day = ${format(kwhDaily)} kWh/day, ${format(kwhMonthly)} kWh/month.", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold)
+    UniversalCalculatorShell(
+        hero = {
+            HeroHeader(
+                icon = Icons.Outlined.Power,
+                title = "Power Calculator",
+                subtitle = "Unity PF, 1\u03C6 & 3\u03C6. Also converts between W, kW, BTU/h, and HP.",
+                color = PremiumBrandColors.ElectricalBlue
+            )
+        },
+        inputs = {
+            InputSection(
+                title = "INPUT PARAMETERS",
+                action = { StarButton(Screen.POWER.name, prefs) }
+            ) {
+                PremiumInput("Power", vm.watts, { vm.watts = it }, "W")
+                PremiumInput("Voltage", vm.volts, { vm.volts = it }, "V")
+                PremiumInput("Current", vm.amps, { vm.amps = it }, "A")
+                PhaseSelector(vm.powerPhase) { vm.powerPhase = it }
+            }
+        },
+        results = {
+            ResultSection(title = "CALCULATED RESULT") {
+                GlassResult(
+                    title = "Calculated value",
+                    value = result,
+                    note = "P = V \u00d7 I \u00d7 \u221A3 (3\u03C6)",
+                    reason = "Power formula for $phase at unity power factor. For reactive loads, multiply by PF.",
+                    accent = PremiumBrandColors.ElectricalBlue
+                )
+            }
+        },
+        formula = if (formula != null) {
+            {
+                FormulaPanel(
+                    formula = "P = V \u00d7 I \u00d7 k",
+                    variables = listOf(
+                        "P" to "Power (Watts)",
+                        "V" to "Voltage (Volts)",
+                        "I" to "Current (Amperes)",
+                        "k" to "Phase factor (1 for 1\u03C6, \u221A3 for 3\u03C6)"
+                    ),
+                    steps = listOf(formula),
+                    explanation = "Power calculation for $phase circuits at unity power factor."
+                )
+            }
+        } else null,
+        references = {
+            ReferenceSection(title = "TECHNICAL REFERENCE") {
+                InfoCard("Reference — Electrical Units & Appliance Power") {
+                    Column(verticalArrangement = Arrangement.spacedBy(PremiumSpacing.md)) {
+                        Text("Power is the rate of energy transfer. 1 watt = 1 joule per second. Energy (E) and power (P) relate through time: E = P \u00d7 t. Kilowatt-hours (kWh) measure energy used \u2014 the basis for electricity billing.", style = PremiumTheme.typography.body, color = PremiumTheme.colors.secondaryText)
+                        Text("Unit conversions:", style = PremiumTheme.typography.title, color = PremiumTheme.colors.primaryText, fontWeight = FontWeight.Bold)
+                        Surface(
+                            color = PremiumTheme.colors.softBlueSurface,
+                            shape = RoundedCornerShape(PremiumRadius.small),
+                            border = androidx.compose.foundation.BorderStroke(1.dp, PremiumTheme.colors.border),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Column(Modifier.padding(PremiumSpacing.md), verticalArrangement = Arrangement.spacedBy(PremiumSpacing.xs)) {
+                                Text("1 kW = 1,000 W     |     1 HP (mech.) = 745.7 W", style = PremiumTheme.typography.body, color = PremiumBrandColors.ElectricalBlue, fontWeight = FontWeight.Bold)
+                                Text("1 BTU = 0.2931 Wh  |     1 BTU/h = 0.2931 W", style = PremiumTheme.typography.body, color = PremiumBrandColors.ElectricalBlue, fontWeight = FontWeight.Bold)
+                                Text("1 kWh \u2248 3,412 BTU |     1 ton (refrig.) \u2248 3,517 W \u2248 12,000 BTU/h", style = PremiumTheme.typography.body, color = PremiumBrandColors.ElectricalBlue, fontWeight = FontWeight.Bold)
+                            }
+                        }
+                        Text("Typical appliance wattages (estimates):", style = PremiumTheme.typography.title, color = PremiumTheme.colors.primaryText, fontWeight = FontWeight.Bold)
+                        Column(verticalArrangement = Arrangement.spacedBy(PremiumSpacing.xs)) {
+                            Text("HVAC A/C: 2,500\u201310,000 W   |   Window A/C: 1,500\u20135,000 W", style = PremiumTheme.typography.body, color = PremiumTheme.colors.secondaryText)
+                            Text("Electric range: 2,000\u20135,000 W  |   Microwave: 750\u20131,500 W", style = PremiumTheme.typography.body, color = PremiumTheme.colors.secondaryText)
+                            Text("Refrigerator: 500\u20131,000 W     |   Dishwasher: 1,200\u20132,000 W", style = PremiumTheme.typography.body, color = PremiumTheme.colors.secondaryText)
+                            Text("Clothes dryer: 1,800\u20135,000 W |   Washing machine: 400\u20131,500 W", style = PremiumTheme.typography.body, color = PremiumTheme.colors.secondaryText)
+                            Text("Coffee maker: 600\u20131,200 W     |   Toaster: 750\u20131,500 W", style = PremiumTheme.typography.body, color = PremiumTheme.colors.secondaryText)
+                            Text("EV charger: 1,500\u201320,000 W   |   Water heater: 3,000\u20136,600 W", style = PremiumTheme.typography.body, color = PremiumTheme.colors.secondaryText)
+                            Text("Water pump: 750\u20132,000 W      |   Hair dryer: 750\u20132,000 W", style = PremiumTheme.typography.body, color = PremiumTheme.colors.secondaryText)
+                            Text("Desktop PC: 100\u2013250 W        |   Laptop: 35\u2013150 W", style = PremiumTheme.typography.body, color = PremiumTheme.colors.secondaryText)
+                            Text("LED bulb: 3\u201325 W            |   Incandescent bulb: 15\u2013200 W", style = PremiumTheme.typography.body, color = PremiumTheme.colors.secondaryText)
+                            Text("TV: 25\u2013500 W               |   Ceiling fan: 15\u2013200 W", style = PremiumTheme.typography.body, color = PremiumTheme.colors.secondaryText)
+                            Text("Portable heater: 750\u20132,000 W |   Clothes iron: 750\u20132,000 W", style = PremiumTheme.typography.body, color = PremiumTheme.colors.secondaryText)
+                        }
+                        if (hw != null) {
+                            val kwhDaily = hw * 1 / 1000.0
+                            val kwhMonthly = kwhDaily * 30
+                            Surface(
+                                color = PremiumTheme.colors.softBlueSurface,
+                                shape = RoundedCornerShape(PremiumRadius.small),
+                                border = androidx.compose.foundation.BorderStroke(1.dp, PremiumTheme.colors.border),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Text("Your input: ${format(hw)} W running 1 h/day = ${format(kwhDaily)} kWh/day, ${format(kwhMonthly)} kWh/month.", modifier = Modifier.padding(PremiumSpacing.md), style = PremiumTheme.typography.body, color = PremiumTheme.colors.primaryText, fontWeight = FontWeight.SemiBold)
+                            }
+                        }
                     }
                 }
             }
         }
-    ) {
-        Row(Modifier.fillMaxWidth()) { StarButton(Screen.POWER.name, prefs); Spacer(Modifier.weight(1f)) }
-        Input("Power", vm.watts, { vm.watts = it }, "W")
-        Input("Voltage", vm.volts, { vm.volts = it }, "V")
-        Input("Current", vm.amps, { vm.amps = it }, "A")
-        PhaseSelector(vm.powerPhase) { vm.powerPhase = it }
-        if (formula != null) LiveFormulaView("P = V \u00d7 I \u00d7 \u221A3 (3\u03C6)", formula)
-        Result("Calculated value", result, "P = V \u00d7 I \u00d7 \u221A3 (3\u03C6)", "Power formula for $phase at unity power factor. For reactive loads, multiply by PF.")
-    }
+    )
 }
 
 // ─── Wire Size ──────────────────────────────────────────────────────────────
@@ -467,7 +677,6 @@ fun WireSizeScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
         25.0 to 100.0, 35.0 to 125.0, 50.0 to 150.0, 70.0 to 195.0, 95.0 to 235.0,
         120.0 to 275.0, 150.0 to 315.0, 185.0 to 360.0, 240.0 to 425.0, 300.0 to 485.0
     )
-    // Temperature correction factors for 75\u00B0C rated wire (NEC Table 310.15(B)(1))
     val tempCorrection = mapOf(
         25 to 1.05, 30 to 1.0, 35 to 0.94, 40 to 0.88, 45 to 0.82,
         50 to 0.75, 55 to 0.67, 60 to 0.58, 65 to 0.47, 70 to 0.35, 75 to 0.0
@@ -477,10 +686,13 @@ fun WireSizeScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
     var detailText by remember { mutableStateOf("") }
     var formulaText by remember { mutableStateOf<String?>(null) }
     var reasoning by remember { mutableStateOf("") }
+    var statusLevel by remember { mutableStateOf<StatusLevel?>(null) }
+    var statusText by remember { mutableStateOf("") }
 
     LaunchedEffect(i, v, d, maxPct, rho, k) {
         if (i == null || v == null || d == null || maxPct == null || maxPct <= 0 || v <= 0) {
             resultText = "Enter all values"; detailText = ""; formulaText = null; reasoning = ""
+            statusLevel = null; statusText = ""
             return@LaunchedEffect
         }
         val vd = v * maxPct / 100.0
@@ -496,6 +708,16 @@ fun WireSizeScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
         detailText = "Recommended: ${format(recommended)} mm\u00B2 $mat \u00b7 Est. drop: ${format(actualDrop)} V (${format(actualPct)}%)"
         formulaText = "A = k \u00d7 \u03C1 \u00d7 I \u00d7 L \u00f7 Vd\nA = ${format(k)} \u00d7 $rho \u00d7 ${format(i)} \u00d7 ${format(d)} \u00f7 ${format(vd)} = ${format(minArea)} mm\u00B2"
         val overloaded = i >= derated
+        statusLevel = when {
+            overloaded -> StatusLevel.ERROR
+            actualPct > maxPct -> StatusLevel.WARNING
+            else -> StatusLevel.PASS
+        }
+        statusText = when {
+            overloaded -> "ALERT — Load exceeds conductor ampacity"
+            actualPct > maxPct -> "WARNING — Drop exceeds ${format(maxPct)}% target"
+            else -> "PASS — Ampacity & drop target met"
+        }
         reasoning = buildString {
             append("NEC 310.16 75\u00B0C: ${format(recommended)} mm\u00B2 $mat = ${format(ampRating)} A\n")
             append("Continuous load (125%): ${format(cont125)} A. Derated at 30\u00B0C: ${format(derated)} A.\n")
@@ -506,17 +728,65 @@ fun WireSizeScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
         }
     }
 
-    CalculatorPage(title = "Wire Size", subtitle = "Min conductor CSA based on voltage drop.", heroIcon = Icons.Outlined.Cable, heroColor = HeroWire) {
-        Row(Modifier.fillMaxWidth()) { StarButton(Screen.WIRE_SIZE.name, prefs); Spacer(Modifier.weight(1f)) }
-        Input("Load current", vm.wireCurrent, { vm.wireCurrent = it }, "A")
-        Input("System voltage", vm.wireVoltage, { vm.wireVoltage = it }, "V")
-        Input("One-way distance", vm.wireDistance, { vm.wireDistance = it }, "m")
-        Input("Max. drop %", vm.wireMaxDrop, { vm.wireMaxDrop = it }, "%")
-        PhaseSelector(vm.wireSinglePhase) { vm.wireSinglePhase = it }
-        MaterialSelector(vm.wireCopper) { vm.wireCopper = it }
-        if (formulaText != null) LiveFormulaView("A = k \u00d7 \u03C1 \u00d7 I \u00d7 L \u00f7 Vd", formulaText!!)
-        Result("Recommended conductor", resultText, detailText, reasoning)
-    }
+    UniversalCalculatorShell(
+        hero = {
+            HeroHeader(
+                icon = Icons.Outlined.Cable,
+                title = "Wire Size",
+                subtitle = "Min conductor CSA based on voltage drop.",
+                color = PremiumBrandColors.ElectricalBlue
+            )
+        },
+        inputs = {
+            InputSection(
+                title = "INPUT PARAMETERS",
+                action = { StarButton(Screen.WIRE_SIZE.name, prefs) }
+            ) {
+                PremiumInput("Load current", vm.wireCurrent, { vm.wireCurrent = it }, "A")
+                PremiumInput("System voltage", vm.wireVoltage, { vm.wireVoltage = it }, "V")
+                PremiumInput("One-way distance", vm.wireDistance, { vm.wireDistance = it }, "m")
+                PremiumInput("Max. drop %", vm.wireMaxDrop, { vm.wireMaxDrop = it }, "%")
+                PhaseSelector(vm.wireSinglePhase) { vm.wireSinglePhase = it }
+                MaterialSelector(vm.wireCopper) { vm.wireCopper = it }
+            }
+        },
+        results = {
+            ResultSection(title = "CALCULATED RESULT") {
+                if (statusLevel != null) {
+                    StatusBadge(level = statusLevel!!, text = statusText)
+                    Spacer(Modifier.height(PremiumSpacing.xs))
+                }
+                GlassResult(
+                    title = "Recommended conductor",
+                    value = resultText,
+                    note = detailText,
+                    reason = reasoning,
+                    accent = when (statusLevel) {
+                        StatusLevel.PASS -> PremiumBrandColors.SuccessGreen
+                        StatusLevel.WARNING -> PremiumBrandColors.WarningAmber
+                        StatusLevel.ERROR -> PremiumBrandColors.ErrorRed
+                        else -> PremiumBrandColors.ElectricalBlue
+                    }
+                )
+            }
+        },
+        formula = if (formulaText != null) {
+            {
+                FormulaPanel(
+                    formula = "A = k \u00d7 \u03C1 \u00d7 I \u00d7 L \u00f7 Vd",
+                    variables = listOf(
+                        "k" to "Phase factor (2 for 1\u03C6, \u221A3 for 3\u03C6)",
+                        "\u03C1" to "Resistivity (${if (vm.wireCopper) "0.0175 Cu" else "0.0283 Al"} \u03A9\u00b7mm\u00B2/m)",
+                        "I" to "Current (${format(i ?: 0.0)} A)",
+                        "L" to "Distance (${format(d ?: 0.0)} m)",
+                        "Vd" to "Allowable drop (${format((v ?: 0.0) * (maxPct ?: 0.0) / 100.0)} V)"
+                    ),
+                    steps = listOf(formulaText!!),
+                    explanation = "Conductor cross-sectional area calculation per NEC voltage drop guidelines."
+                )
+            }
+        } else null
+    )
 }
 
 // ─── Motor FLA ──────────────────────────────────────────────────────────────
@@ -546,20 +816,61 @@ fun MotorScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
         "Full-load current for $phase motor. NEC Table 430.248 (1\u03C6) / 430.250 (3\u03C6) provides standard FLC values. Always size branch conductors at 125% of FLC per NEC 430.22."
     } else ""
 
-    CalculatorPage(title = "Motor Calculator", subtitle = "Full-load current, HP/kW conversion.", heroIcon = Icons.Outlined.SettingsInputComponent, heroColor = HeroMotor) {
-        Row(Modifier.fillMaxWidth()) { StarButton(Screen.MOTOR.name, prefs); Spacer(Modifier.weight(1f)) }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            FilterChip(selected = vm.motorHpMode, onClick = { vm.motorHpMode = true }, label = { Text("HP") })
-            FilterChip(selected = !vm.motorHpMode, onClick = { vm.motorHpMode = false }, label = { Text("kW") })
-        }
-        Input("Motor power", vm.motorPower, { vm.motorPower = it }, if (vm.motorHpMode) "HP" else "kW")
-        Input("System voltage", vm.motorVoltage, { vm.motorVoltage = it }, "V")
-        Input("Efficiency", vm.motorEfficiency, { vm.motorEfficiency = it }, "%")
-        Input("Power factor", vm.motorPf, { vm.motorPf = it }, "")
-        PhaseSelector(vm.motorPhase) { vm.motorPhase = it }
-        if (formula != null) LiveFormulaView("I = P \u00f7 (V \u00d7 \u221A3 \u00d7 \u03B7 \u00d7 PF)", formula)
-        Result("Full-load current & rating", result, "FLC = P \u00f7 (V \u00d7 \u221A3 \u00d7 \u03B7 \u00d7 PF)", reason)
-    }
+    UniversalCalculatorShell(
+        hero = {
+            HeroHeader(
+                icon = Icons.Outlined.SettingsInputComponent,
+                title = "Motor Calculator",
+                subtitle = "Full-load current, HP/kW conversion.",
+                color = PremiumBrandColors.ElectricalBlue
+            )
+        },
+        inputs = {
+            InputSection(
+                title = "INPUT PARAMETERS",
+                action = { StarButton(Screen.MOTOR.name, prefs) }
+            ) {
+                SegmentSelector(
+                    options = listOf("HP", "kW"),
+                    selectedIndex = if (vm.motorHpMode) 0 else 1,
+                    onSelect = { vm.motorHpMode = (it == 0) }
+                )
+                PremiumInput("Motor power", vm.motorPower, { vm.motorPower = it }, if (vm.motorHpMode) "HP" else "kW")
+                PremiumInput("System voltage", vm.motorVoltage, { vm.motorVoltage = it }, "V")
+                PremiumInput("Efficiency", vm.motorEfficiency, { vm.motorEfficiency = it }, "%")
+                PremiumInput("Power factor", vm.motorPf, { vm.motorPf = it }, "")
+                PhaseSelector(vm.motorPhase) { vm.motorPhase = it }
+            }
+        },
+        results = {
+            ResultSection(title = "CALCULATED RESULT") {
+                GlassResult(
+                    title = "Full-load current & rating",
+                    value = result,
+                    note = "FLC = P \u00f7 (V \u00d7 k \u00d7 \u03B7 \u00d7 PF)",
+                    reason = reason,
+                    accent = PremiumBrandColors.ElectricalBlue
+                )
+            }
+        },
+        formula = if (formula != null) {
+            {
+                FormulaPanel(
+                    formula = "I = P \u00f7 (V \u00d7 k \u00d7 \u03B7 \u00d7 PF)",
+                    variables = listOf(
+                        "I" to "Full-Load Current (Amperes)",
+                        "P" to "Motor Power (Watts)",
+                        "V" to "Voltage (Volts)",
+                        "k" to "Phase factor (1 for 1\u03C6, \u221A3 for 3\u03C6)",
+                        "\u03B7" to "Efficiency (decimal)",
+                        "PF" to "Power factor"
+                    ),
+                    steps = listOf(formula),
+                    explanation = "Full-load current calculation for $phase AC motors per NEC Chapter 430."
+                )
+            }
+        } else null
+    )
 }
 
 // ─── Unit Converter ─────────────────────────────────────────────────────────
@@ -594,41 +905,64 @@ fun UnitConverterScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
     val cat = converterCategories.getOrNull(vm.converterCategory) ?: converterCategories.first()
     val value = vm.converterValue.toDoubleOrNull()
 
-    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            Text("Unit Converter", fontSize = 28.sp, fontWeight = FontWeight.Bold)
-            Text("Electrical & physical conversions.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+    UniversalCalculatorShell(
+        hero = {
+            HeroHeader(
+                icon = Icons.Outlined.SwapHoriz,
+                title = "Unit Converter",
+                subtitle = "Electrical & physical conversions.",
+                color = PremiumBrandColors.ElectricalBlue
+            )
+        },
+        inputs = {
+            InputSection(
+                title = "SELECT CATEGORY & UNITS",
+                action = { StarButton(Screen.UNIT_CONVERTER.name, prefs) }
+            ) {
+                Text("Category", style = PremiumTheme.typography.label, fontWeight = FontWeight.Bold, color = PremiumTheme.colors.primaryText)
+                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(PremiumSpacing.sm)) {
+                    converterCategories.forEachIndexed { i, c ->
+                        FilterChip(
+                            selected = vm.converterCategory == i,
+                            onClick = { vm.converterCategory = i; vm.converterFrom = 0; vm.converterTo = if (c.units.size > 1) 1 else 0 },
+                            label = { Text(c.name, maxLines = 1) }
+                        )
+                    }
+                }
 
-            Text("Category", style = MaterialTheme.typography.labelLarge)
-            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                converterCategories.forEachIndexed { i, c ->
-                    FilterChip(selected = vm.converterCategory == i, onClick = { vm.converterCategory = i; vm.converterFrom = 0; vm.converterTo = if (c.units.size > 1) 1 else 0 }, label = { Text(c.name, maxLines = 1) })
+                PremiumInput("Value", vm.converterValue, { vm.converterValue = it }, cat.units.getOrElse(vm.converterFrom) { "" })
+
+                Text("From Unit", style = PremiumTheme.typography.label, fontWeight = FontWeight.Bold, color = PremiumTheme.colors.primaryText)
+                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(PremiumSpacing.xs)) {
+                    cat.units.forEachIndexed { i, unit ->
+                        FilterChip(selected = vm.converterFrom == i, onClick = { vm.converterFrom = i }, label = { Text(unit) })
+                    }
+                }
+
+                Text("To Unit", style = PremiumTheme.typography.label, fontWeight = FontWeight.Bold, color = PremiumTheme.colors.primaryText)
+                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(PremiumSpacing.xs)) {
+                    cat.units.forEachIndexed { i, unit ->
+                        FilterChip(selected = vm.converterTo == i, onClick = { vm.converterTo = i }, label = { Text(unit) })
+                    }
                 }
             }
+        },
+        results = {
+            ResultSection(title = "CALCULATED RESULT") {
+                val result = if (value != null) {
+                    val converted = cat.convert(value, vm.converterFrom, vm.converterTo)
+                    "${format(value)} ${cat.units.getOrElse(vm.converterFrom) { "" }} = ${format(converted)} ${cat.units.getOrElse(vm.converterTo) { "" }}"
+                } else "Enter a value to convert"
 
-            Input("Value", vm.converterValue, { vm.converterValue = it }, cat.units.getOrElse(vm.converterFrom) { "" })
-
-            Text("From", style = MaterialTheme.typography.labelMedium)
-            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                cat.units.forEachIndexed { i, unit ->
-                    FilterChip(selected = vm.converterFrom == i, onClick = { vm.converterFrom = i }, label = { Text(unit) })
-                }
+                GlassResult(
+                    title = "Conversion result",
+                    value = result,
+                    note = cat.name,
+                    accent = PremiumBrandColors.ElectricalBlue
+                )
             }
-
-            Text("To", style = MaterialTheme.typography.labelMedium)
-            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                cat.units.forEachIndexed { i, unit ->
-                    FilterChip(selected = vm.converterTo == i, onClick = { vm.converterTo = i }, label = { Text(unit) })
-                }
-            }
-
-            val result = if (value != null) {
-                val converted = cat.convert(value, vm.converterFrom, vm.converterTo)
-                "${format(value)} ${cat.units.getOrElse(vm.converterFrom) { "" }} = ${format(converted)} ${cat.units.getOrElse(vm.converterTo) { "" }}"
-            } else "Enter a value to convert."
-            Result("Conversion result", result, cat.name)
         }
-    }
+    )
 }
 
 // ─── EV Charger Load ────────────────────────────────────────────────────────
@@ -660,19 +994,58 @@ fun EvChargerScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
         "NEC 625.42: EVSE is a continuous load. Branch circuit = ${format(contLoad125)} A (125% of ${format(amps!!)} A). Standard breaker: next size up ${(Math.ceil(contLoad125 / 5) * 5).toInt()} A."
     } else "NEC 625.42 requires EVSE to be considered a continuous load (125% derating)."
 
-    CalculatorPage(title = "EV Charger", subtitle = "EVSE load, energy, and charge time. Per NEC 625.42.", heroIcon = Icons.Outlined.ElectricCar, heroColor = HeroPower) {
-        Row(Modifier.fillMaxWidth()) { StarButton(Screen.EV_CHARGER.name, prefs); Spacer(Modifier.weight(1f)) }
-        Input("Charger rating", vm.evAmps, { vm.evAmps = it }, "A")
-        Input("Supply voltage", vm.evVoltage, { vm.evVoltage = it }, "V")
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            FilterChip(selected = vm.evPhases == "1", onClick = { vm.evPhases = "1" }, label = { Text("1\u03C6") })
-            FilterChip(selected = vm.evPhases == "3", onClick = { vm.evPhases = "3" }, label = { Text("3\u03C6") })
-        }
-        Input("Charge time", vm.evHours, { vm.evHours = it }, "h/day")
-        Input("Battery capacity", vm.evBatteryKwh, { vm.evBatteryKwh = it }, "kWh")
-        if (formula != null) LiveFormulaView("P = V \u00d7 I \u00d7 k \u00f7 1000", formula)
-        Result("Charging power", resultText, detailText, reasoning)
-    }
+    UniversalCalculatorShell(
+        hero = {
+            HeroHeader(
+                icon = Icons.Outlined.ElectricCar,
+                title = "EV Charger",
+                subtitle = "EVSE load, energy, and charge time. Per NEC 625.42.",
+                color = PremiumBrandColors.ElectricalBlue
+            )
+        },
+        inputs = {
+            InputSection(
+                title = "INPUT PARAMETERS",
+                action = { StarButton(Screen.EV_CHARGER.name, prefs) }
+            ) {
+                PremiumInput("Charger rating", vm.evAmps, { vm.evAmps = it }, "A")
+                PremiumInput("Supply voltage", vm.evVoltage, { vm.evVoltage = it }, "V")
+                SegmentSelector(
+                    options = listOf("1\u03C6", "3\u03C6"),
+                    selectedIndex = if (vm.evPhases == "3") 1 else 0,
+                    onSelect = { vm.evPhases = if (it == 1) "3" else "1" }
+                )
+                PremiumInput("Charge time", vm.evHours, { vm.evHours = it }, "h/day")
+                PremiumInput("Battery capacity", vm.evBatteryKwh, { vm.evBatteryKwh = it }, "kWh")
+            }
+        },
+        results = {
+            ResultSection(title = "CALCULATED RESULT") {
+                GlassResult(
+                    title = "Charging power",
+                    value = resultText,
+                    note = detailText,
+                    reason = reasoning,
+                    accent = PremiumBrandColors.ElectricalBlue
+                )
+            }
+        },
+        formula = if (formula != null) {
+            {
+                FormulaPanel(
+                    formula = "P = V \u00d7 I \u00d7 k \u00f7 1000",
+                    variables = listOf(
+                        "P" to "Power (kW)",
+                        "V" to "Voltage (Volts)",
+                        "I" to "Current (Amperes)",
+                        "k" to "Phase factor (1 for 1\u03C6, \u221A3 for 3\u03C6)"
+                    ),
+                    steps = listOf(formula),
+                    explanation = "EVSE continuous load power and charging time calculation per NEC 625.42."
+                )
+            }
+        } else null
+    )
 }
 
 // ─── Solar PV ───────────────────────────────────────────────────────────────
@@ -722,21 +1095,61 @@ fun SolarPvScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
         if (nec6908 != null) append(" | $nec6908")
     }
 
-    CalculatorPage(title = "Solar PV", subtitle = "Array sizing per NEC 690.7 & 690.8.", heroIcon = Icons.Outlined.SolarPower, heroColor = HeroWire) {
-        Row(Modifier.fillMaxWidth()) { StarButton(Screen.SOLAR_PV.name, prefs); Spacer(Modifier.weight(1f)) }
-        Input("Panel wattage", vm.solarWattage, { vm.solarWattage = it }, "W")
-        Input("Number of panels", vm.solarPanels, { vm.solarPanels = it }, "")
-        Input("Voc (open-circuit)", vm.solarVoc, { vm.solarVoc = it }, "V")
-        Input("Vmp (max power)", vm.solarVmp, { vm.solarVmp = it }, "V")
-        Input("Inverter max input V", vm.solarInverterV, { vm.solarInverterV = it }, "V")
-        Input("Voc temp coefficient", vm.solarVocTemp, { vm.solarVocTemp = it }, "%/\u00B0C")
-        Input("Min. ambient temp", vm.solarMinTemp, { vm.solarMinTemp = it }, "\u00B0C")
-        if (formula != null) LiveFormulaView("Ptotal and Voc_max per NEC 690.7", formula)
-        Result("Array size & voltage", resultText, detailText, reasoning.ifEmpty { "NEC 690.7 requires voltage correction for min temperature. NEC 690.8 requires 125% continuous current rating." })
-    }
+    UniversalCalculatorShell(
+        hero = {
+            HeroHeader(
+                icon = Icons.Outlined.SolarPower,
+                title = "Solar PV",
+                subtitle = "Array sizing per NEC 690.7 & 690.8.",
+                color = PremiumBrandColors.ElectricalBlue
+            )
+        },
+        inputs = {
+            InputSection(
+                title = "INPUT PARAMETERS",
+                action = { StarButton(Screen.SOLAR_PV.name, prefs) }
+            ) {
+                PremiumInput("Panel wattage", vm.solarWattage, { vm.solarWattage = it }, "W")
+                PremiumInput("Number of panels", vm.solarPanels, { vm.solarPanels = it }, "")
+                PremiumInput("Voc (open-circuit)", vm.solarVoc, { vm.solarVoc = it }, "V")
+                PremiumInput("Vmp (max power)", vm.solarVmp, { vm.solarVmp = it }, "V")
+                PremiumInput("Inverter max input V", vm.solarInverterV, { vm.solarInverterV = it }, "V")
+                PremiumInput("Voc temp coefficient", vm.solarVocTemp, { vm.solarVocTemp = it }, "%/\u00B0C")
+                PremiumInput("Min. ambient temp", vm.solarMinTemp, { vm.solarMinTemp = it }, "\u00B0C")
+            }
+        },
+        results = {
+            ResultSection(title = "CALCULATED RESULT") {
+                GlassResult(
+                    title = "Array size & voltage",
+                    value = resultText,
+                    note = detailText,
+                    reason = reasoning.ifEmpty { "NEC 690.7 requires voltage correction for min temperature. NEC 690.8 requires 125% continuous current rating." },
+                    accent = PremiumBrandColors.ElectricalBlue
+                )
+            }
+        },
+        formula = if (formula != null) {
+            {
+                FormulaPanel(
+                    formula = "Ptotal = W \u00d7 N  |  Voc_max = Voc \u00d7 [1 + \u03B2 \u00d7 (25 - Tmin)]",
+                    variables = listOf(
+                        "Ptotal" to "Total array power",
+                        "Voc_max" to "Temperature-corrected Voc",
+                        "N" to "Panel count",
+                        "\u03B2" to "Temp coefficient"
+                    ),
+                    steps = listOf(formula),
+                    explanation = "Solar PV string and array sizing per NEC 690.7 temperature correction guidelines."
+                )
+            }
+        } else null
+    )
 }
 
 // ─── Cable Tray Fill ────────────────────────────────────────────────────────
+
+// ─── Cable Tray ─────────────────────────────────────────────────────────────
 
 @Composable
 fun CableTrayScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
@@ -765,16 +1178,71 @@ fun CableTrayScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
         else -> "\u26A0 EXCEEDS 50% fill limit. NEC 392.22 requires reduction or larger tray."
     }
 
-    CalculatorPage(title = "Cable Tray", subtitle = "Fill percentage per NEC 392.22.", heroIcon = Icons.Outlined.ViewInAr, heroColor = HeroConduit) {
-        Row(Modifier.fillMaxWidth()) { StarButton(Screen.CABLE_TRAY.name, prefs); Spacer(Modifier.weight(1f)) }
-        Input("Tray width", vm.trayWidth, { vm.trayWidth = it }, "mm")
-        Input("Tray depth", vm.trayDepth, { vm.trayDepth = it }, "mm")
-        Input("Number of cables", vm.cableCount, { vm.cableCount = it }, "")
-        Input("Cable diameter", vm.cableDiameter, { vm.cableDiameter = it }, "mm")
-        if (formula != null) LiveFormulaView("Fill = N \u00d7 \u03C0r\u00B2 \u00f7 (W \u00d7 D)", formula)
-        if (fill != null) VisualFillBar(fill.toFloat(), 50f, "Fill % vs NEC limit")
-        Result("Cable tray fill", resultText, detailText, necLimit)
+    val statusLevel = when {
+        fill == null -> null
+        fill <= 50 -> StatusLevel.PASS
+        else -> StatusLevel.ERROR
     }
+
+    UniversalCalculatorShell(
+        hero = {
+            HeroHeader(
+                icon = Icons.Outlined.ViewInAr,
+                title = "Cable Tray",
+                subtitle = "Fill percentage per NEC 392.22.",
+                color = PremiumBrandColors.ElectricalBlue
+            )
+        },
+        inputs = {
+            InputSection(
+                title = "INPUT PARAMETERS",
+                action = { StarButton(Screen.CABLE_TRAY.name, prefs) }
+            ) {
+                PremiumInput("Tray width", vm.trayWidth, { vm.trayWidth = it }, "mm")
+                PremiumInput("Tray depth", vm.trayDepth, { vm.trayDepth = it }, "mm")
+                PremiumInput("Number of cables", vm.cableCount, { vm.cableCount = it }, "")
+                PremiumInput("Cable diameter", vm.cableDiameter, { vm.cableDiameter = it }, "mm")
+            }
+        },
+        results = {
+            ResultSection(title = "CALCULATED RESULT") {
+                if (statusLevel != null) {
+                    StatusBadge(
+                        level = statusLevel,
+                        text = if (statusLevel == StatusLevel.PASS) "PASS — Within NEC limit" else "ALERT — Exceeds 50% fill limit"
+                    )
+                    Spacer(Modifier.height(PremiumSpacing.xs))
+                }
+                GlassResult(
+                    title = "Cable tray fill",
+                    value = resultText,
+                    note = detailText,
+                    reason = necLimit,
+                    accent = if (statusLevel == StatusLevel.ERROR) PremiumBrandColors.ErrorRed else PremiumBrandColors.ElectricalBlue
+                )
+            }
+        },
+        formula = if (formula != null) {
+            {
+                FormulaPanel(
+                    formula = "Fill = (N \u00d7 \u03C0 \u00d7 r\u00B2) \u00f7 (W \u00d7 D) \u00d7 100%",
+                    variables = listOf(
+                        "N" to "Number of cables",
+                        "r" to "Cable radius (mm)",
+                        "W" to "Tray width (mm)",
+                        "D" to "Tray depth (mm)"
+                    ),
+                    steps = listOf(formula),
+                    explanation = "Cable tray volume fill calculation per NEC 392.22 guidelines."
+                )
+            }
+        } else null,
+        visualization = if (fill != null) {
+            {
+                VisualFillBar(fill.toFloat(), 50f, "Tray fill vs 50% NEC limit")
+            }
+        } else null
+    )
 }
 
 // ─── Power Factor Correction ────────────────────────────────────────────────
@@ -814,16 +1282,54 @@ fun PfcScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
         "NEC 460: Capacitors sized for PF correction. Required: ${format(qcKvar)} kVAR. Standard bank: ${format(recommendedBank)} kVAR (nearest standard size). PF improved from ${format(pfCur!!)} to ${format(pfTgt!!)}. Verify harmonic content before installation — add detuning reactors if THD > 5%."
     } else ""
 
-    CalculatorPage(title = "PFC", subtitle = "Required capacitor bank size per NEC 460.", heroIcon = Icons.Outlined.BatteryChargingFull, heroColor = HeroXfmr) {
-        Row(Modifier.fillMaxWidth()) { StarButton(Screen.PFC.name, prefs); Spacer(Modifier.weight(1f)) }
-        Input("Load power", vm.pfcLoadKw, { vm.pfcLoadKw = it }, "kW")
-        Input("System voltage", vm.pfcVoltage, { vm.pfcVoltage = it }, "V")
-        Input("Current PF", vm.pfcPfCurrent, { vm.pfcPfCurrent = it }, "")
-        Input("Target PF", vm.pfcPfTarget, { vm.pfcPfTarget = it }, "")
-        PhaseSelector(vm.pfcPhase) { vm.pfcPhase = it }
-        if (formula != null) LiveFormulaView("Qc = P \u00d7 (tan \u03C6\u2081 - tan \u03C6\u2082)", formula)
-        Result("Required correction", resultText, detailText, reasoning.ifEmpty { "Power factor correction reduces reactive current, lowers losses, and may avoid utility penalties. Standard capacitor banks come in discrete sizes." })
-    }
+    UniversalCalculatorShell(
+        hero = {
+            HeroHeader(
+                icon = Icons.Outlined.BatteryChargingFull,
+                title = "PFC",
+                subtitle = "Required capacitor bank size per NEC 460.",
+                color = PremiumBrandColors.ElectricalBlue
+            )
+        },
+        inputs = {
+            InputSection(
+                title = "INPUT PARAMETERS",
+                action = { StarButton(Screen.PFC.name, prefs) }
+            ) {
+                PremiumInput("Load power", vm.pfcLoadKw, { vm.pfcLoadKw = it }, "kW")
+                PremiumInput("System voltage", vm.pfcVoltage, { vm.pfcVoltage = it }, "V")
+                PremiumInput("Current PF", vm.pfcPfCurrent, { vm.pfcPfCurrent = it }, "")
+                PremiumInput("Target PF", vm.pfcPfTarget, { vm.pfcPfTarget = it }, "")
+                PhaseSelector(vm.pfcPhase) { vm.pfcPhase = it }
+            }
+        },
+        results = {
+            ResultSection(title = "CALCULATED RESULT") {
+                GlassResult(
+                    title = "Required correction",
+                    value = resultText,
+                    note = detailText,
+                    reason = reasoning.ifEmpty { "Power factor correction reduces reactive current, lowers losses, and may avoid utility penalties. Standard capacitor banks come in discrete sizes." },
+                    accent = PremiumBrandColors.ElectricalBlue
+                )
+            }
+        },
+        formula = if (formula != null) {
+            {
+                FormulaPanel(
+                    formula = "Qc = P \u00d7 (tan \u03C6\u2081 - tan \u03C6\u2082)",
+                    variables = listOf(
+                        "Qc" to "Required kVAR",
+                        "P" to "Active load power (kW)",
+                        "\u03C6\u2081" to "Current PF angle",
+                        "\u03C6\u2082" to "Target PF angle"
+                    ),
+                    steps = listOf(formula),
+                    explanation = "Power factor correction capacitor bank sizing per NEC 460 guidelines."
+                )
+            }
+        } else null
+    )
 }
 
 // ─── Settings ───────────────────────────────────────────────────────────────
@@ -907,7 +1413,6 @@ fun ConduitFillScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
         2 to listOf(0.291, 0.505, 0.889, 1.526, 1.941, 3.288, 5.261, 8.560, 10.760, 14.110),
         3 to listOf(0.254, 0.447, 0.794, 1.381, 1.762, 2.999, 4.828, 7.907, 9.928, 12.954)
     )
-    val maxFill = listOf(0.53, 0.31, 0.40)
 
     val n = vm.conduitWires.toIntOrNull()
     val idx = vm.conduitAwg
@@ -923,78 +1428,80 @@ fun ConduitFillScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
     val fillStr = if (fillPct != null) "${format(fillPct * 100)}%" else ""
     val limitStr = if (limit != null) "Limit: ${format(limit * 100)}%" else ""
 
-    CalculatorPage(title = "Conduit Fill", subtitle = "NEC Chapter 9 \u2014 Conduit & wire area fill.", heroIcon = Icons.Outlined.Build, heroColor = HeroConduit) {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text("Conduit type", style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
-            StarButton(Screen.CONDUIT_FILL.name, prefs)
-        }
-        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            conduitNames.forEachIndexed { i, name ->
-                FilterChip(selected = vm.conduitType == i, onClick = { vm.conduitType = i }, label = { Text(name) })
-            }
-        }
-
-        Text("Wire insulation", style = MaterialTheme.typography.labelLarge)
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            FilterChip(selected = vm.conduitIsThhn, onClick = { vm.conduitIsThhn = true }, label = { Text("THHN") })
-            FilterChip(selected = !vm.conduitIsThhn, onClick = { vm.conduitIsThhn = false }, label = { Text("XHHW") })
-        }
-
-        Text("Trade size", style = MaterialTheme.typography.labelLarge)
-        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            tradeSizes.forEachIndexed { i, s ->
-                FilterChip(selected = vm.conduitSize == i, onClick = { vm.conduitSize = i }, label = { Text(s) })
-            }
-        }
-
-        Input("Number of conductors", vm.conduitWires, { vm.conduitWires = it }, "")
-
-        Text("Conductor size", style = MaterialTheme.typography.labelLarge)
-        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            awgSizes.forEachIndexed { i, s ->
-                FilterChip(selected = vm.conduitAwg == i, onClick = { vm.conduitAwg = i }, label = { Text(s) })
-            }
-        }
-
-        if (fillPct != null && limit != null) {
-            VisualFillBar(fillPct.toFloat() * 100, limit.toFloat() * 100, "Conduit fill vs limit")
-        }
-
-        ElevatedCard(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(16.dp),
-            colors = CardDefaults.elevatedCardColors(
-                containerColor = if (!isOverfill) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.errorContainer
-            )
-        ) {
-            Column(Modifier.padding(20.dp)) {
-                Text("Conduit fill", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Spacer(Modifier.height(4.dp))
-                Text(fillStr.ifEmpty { "Enter values" }, fontSize = 28.sp, fontWeight = FontWeight.Bold,
-                    color = if (isOverfill) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface)
-                if (fillStr.isNotEmpty()) {
-                    Spacer(Modifier.height(4.dp))
-                    Text(status, style = MaterialTheme.typography.bodySmall,
-                        color = if (isOverfill) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                Spacer(Modifier.height(8.dp))
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text("Wire area", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        Text("${format(wireArea)} in\u00B2", fontWeight = FontWeight.SemiBold)
-                    }
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text("Conduit", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        Text("${format(conduitAreaMax)} in\u00B2", fontWeight = FontWeight.SemiBold)
-                    }
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text("Limit", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        Text(limitStr, fontWeight = FontWeight.SemiBold)
-                    }
-                }
-            }
-        }
+    val statusLevel = when {
+        fillPct == null -> null
+        !isOverfill -> StatusLevel.PASS
+        else -> StatusLevel.ERROR
     }
+
+    UniversalCalculatorShell(
+        hero = {
+            HeroHeader(
+                icon = Icons.Outlined.Build,
+                title = "Conduit Fill",
+                subtitle = "NEC Chapter 9 \u2014 Conduit & wire area fill.",
+                color = PremiumBrandColors.ElectricalBlue
+            )
+        },
+        inputs = {
+            InputSection(
+                title = "INPUT PARAMETERS",
+                action = { StarButton(Screen.CONDUIT_FILL.name, prefs) }
+            ) {
+                Text("Conduit type", style = PremiumTheme.typography.label, fontWeight = FontWeight.Bold, color = PremiumTheme.colors.primaryText)
+                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    conduitNames.forEachIndexed { i, name ->
+                        FilterChip(selected = vm.conduitType == i, onClick = { vm.conduitType = i }, label = { Text(name) })
+                    }
+                }
+
+                Text("Wire insulation", style = PremiumTheme.typography.label, fontWeight = FontWeight.Bold, color = PremiumTheme.colors.primaryText)
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    FilterChip(selected = vm.conduitIsThhn, onClick = { vm.conduitIsThhn = true }, label = { Text("THHN") })
+                    FilterChip(selected = !vm.conduitIsThhn, onClick = { vm.conduitIsThhn = false }, label = { Text("XHHW") })
+                }
+
+                Text("Trade size", style = PremiumTheme.typography.label, fontWeight = FontWeight.Bold, color = PremiumTheme.colors.primaryText)
+                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    tradeSizes.forEachIndexed { i, s ->
+                        FilterChip(selected = vm.conduitSize == i, onClick = { vm.conduitSize = i }, label = { Text(s) })
+                    }
+                }
+
+                PremiumInput("Number of conductors", vm.conduitWires, { vm.conduitWires = it }, "")
+
+                Text("Conductor size", style = PremiumTheme.typography.label, fontWeight = FontWeight.Bold, color = PremiumTheme.colors.primaryText)
+                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    awgSizes.forEachIndexed { i, s ->
+                        FilterChip(selected = vm.conduitAwg == i, onClick = { vm.conduitAwg = i }, label = { Text(s) })
+                    }
+                }
+            }
+        },
+        results = {
+            ResultSection(title = "CALCULATED RESULT") {
+                if (statusLevel != null) {
+                    StatusBadge(
+                        level = statusLevel,
+                        text = if (statusLevel == StatusLevel.PASS) "PASS — Within NEC limit" else "ALERT — Conduit overfilled"
+                    )
+                    Spacer(Modifier.height(PremiumSpacing.xs))
+                }
+                GlassResult(
+                    title = "Conduit fill",
+                    value = fillStr.ifEmpty { "Enter values" },
+                    note = status,
+                    reason = "NEC Ch. 9 Table 1: $limitStr. Wire area: ${format(wireArea)} in\u00B2, Conduit: ${format(conduitAreaMax)} in\u00B2.",
+                    accent = if (isOverfill) PremiumBrandColors.ErrorRed else PremiumBrandColors.ElectricalBlue
+                )
+            }
+        },
+        visualization = if (fillPct != null && limit != null) {
+            {
+                VisualFillBar(fillPct.toFloat() * 100, limit.toFloat() * 100, "Conduit fill vs NEC limit")
+            }
+        } else null
+    )
 }
 
 // ─── Transformer ───────────────────────────────────────────────────────────
@@ -1015,19 +1522,54 @@ fun TransformerScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
     }
     val reason = "NEC 450.3: transformer protection. Primary OCPD at 125% (or next size). Secondary protection per Sec. 450.3(B). Fault current: I_sc = I_FLC \u00f7 (%Z/100)."
 
-    CalculatorPage(title = "Transformer", subtitle = "kVA sizing, pri/sec current, fault current.", heroIcon = Icons.Outlined.Transform, heroColor = HeroXfmr) {
-        Row(Modifier.fillMaxWidth()) { StarButton(Screen.TRANSFORMER.name, prefs); Spacer(Modifier.weight(1f)) }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            FilterChip(selected = !vm.xfmrPhase, onClick = { vm.xfmrPhase = false }, label = { Text("3\u03C6") })
-            FilterChip(selected = vm.xfmrPhase, onClick = { vm.xfmrPhase = true }, label = { Text("1\u03C6") })
-        }
-        Input("kVA rating", vm.xfmrKva, { vm.xfmrKva = it }, "kVA")
-        Input("Primary voltage", vm.xfmrPriV, { vm.xfmrPriV = it }, "V")
-        Input("Secondary voltage", vm.xfmrSecV, { vm.xfmrSecV = it }, "V")
-        Input("Impedance", vm.xfmrImp, { vm.xfmrImp = it }, "%Z")
-        if (formulaP != null) LiveFormulaView("I = kVA \u00d7 1000 \u00f7 (V \u00d7 \u221A3)", formulaP)
-        Result("$pfName transformer", "Pri: ${format(priI ?: 0.0)} A  /  Sec: ${format(secI ?: 0.0)} A", detail, reason)
-    }
+    UniversalCalculatorShell(
+        hero = {
+            HeroHeader(
+                icon = Icons.Outlined.Transform,
+                title = "Transformer",
+                subtitle = "kVA sizing, pri/sec current, fault current.",
+                color = PremiumBrandColors.ElectricalBlue
+            )
+        },
+        inputs = {
+            InputSection(
+                title = "INPUT PARAMETERS",
+                action = { StarButton(Screen.TRANSFORMER.name, prefs) }
+            ) {
+                PhaseSelector(vm.xfmrPhase) { vm.xfmrPhase = it }
+                PremiumInput("kVA rating", vm.xfmrKva, { vm.xfmrKva = it }, "kVA")
+                PremiumInput("Primary voltage", vm.xfmrPriV, { vm.xfmrPriV = it }, "V")
+                PremiumInput("Secondary voltage", vm.xfmrSecV, { vm.xfmrSecV = it }, "V")
+                PremiumInput("Impedance", vm.xfmrImp, { vm.xfmrImp = it }, "%Z")
+            }
+        },
+        results = {
+            ResultSection(title = "CALCULATED RESULT") {
+                GlassResult(
+                    title = "$pfName transformer ratings",
+                    value = "Pri: ${format(priI ?: 0.0)} A  /  Sec: ${format(secI ?: 0.0)} A",
+                    note = detail,
+                    reason = reason,
+                    accent = PremiumBrandColors.ElectricalBlue
+                )
+            }
+        },
+        formula = if (formulaP != null) {
+            {
+                FormulaPanel(
+                    formula = "I = kVA \u00d7 1000 \u00f7 (V \u00d7 k)",
+                    variables = listOf(
+                        "I" to "Full-Load Current",
+                        "kVA" to "Transformer rating",
+                        "V" to "Voltage",
+                        "k" to "Phase factor (1 for 1\u03C6, \u221A3 for 3\u03C6)"
+                    ),
+                    steps = listOf(formulaP),
+                    explanation = "Transformer primary/secondary FLC and available short-circuit current calculation per NEC 450.3."
+                )
+            }
+        } else null
+    )
 }
 
 // ─── Grounding ─────────────────────────────────────────────────────────────
@@ -1041,13 +1583,44 @@ fun GroundingScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
     val egcSize = when { ocpdAmp == null -> null; ocpdAmp <= 15 -> 14; ocpdAmp <= 20 -> 12; ocpdAmp <= 30 -> 10; ocpdAmp <= 40 -> 10; ocpdAmp <= 60 -> 10; ocpdAmp <= 100 -> 8; ocpdAmp <= 200 -> 6; ocpdAmp <= 300 -> 4; ocpdAmp <= 400 -> 3; ocpdAmp <= 500 -> 2; ocpdAmp <= 600 -> 1; ocpdAmp <= 800 -> 0; ocpdAmp <= 1000 -> 3; else -> 4 }
     val egcStrBuilder = if (egcSize != null) awgLabel(egcSize) else ""
 
-    CalculatorPage(title = "Grounding", subtitle = "GEC per NEC 250.66, EGC per NEC 250.122.", heroIcon = Icons.Outlined.OfflineBolt, heroColor = HeroGround) {
-        Row(Modifier.fillMaxWidth()) { StarButton(Screen.GROUNDING.name, prefs); Spacer(Modifier.weight(1f)) }
-        Input("Service rating", vm.groundServiceSize, { vm.groundServiceSize = it }, "A")
-        Input("OCPD rating", vm.groundOcpd, { vm.groundOcpd = it }, "A")
-        Result("GEC (NEC 250.66)", "GEC size: $gecStr", "Based on service size", "NEC 250.66: Grounding electrode conductor sized by largest service-entrance conductor.")
-        Result("EGC (NEC 250.122)", "EGC size: $egcStrBuilder", "Based on OCPD rating", "NEC 250.122: Equipment grounding conductor sized by overcurrent device rating.")
-    }
+    UniversalCalculatorShell(
+        hero = {
+            HeroHeader(
+                icon = Icons.Outlined.OfflineBolt,
+                title = "Grounding",
+                subtitle = "GEC per NEC 250.66, EGC per NEC 250.122.",
+                color = PremiumBrandColors.ElectricalBlue
+            )
+        },
+        inputs = {
+            InputSection(
+                title = "INPUT PARAMETERS",
+                action = { StarButton(Screen.GROUNDING.name, prefs) }
+            ) {
+                PremiumInput("Service rating", vm.groundServiceSize, { vm.groundServiceSize = it }, "A")
+                PremiumInput("OCPD rating", vm.groundOcpd, { vm.groundOcpd = it }, "A")
+            }
+        },
+        results = {
+            ResultSection(title = "CALCULATED RESULT") {
+                GlassResult(
+                    title = "Grounding Electrode Conductor (GEC)",
+                    value = "GEC size: $gecStr",
+                    note = "Based on service entrance size (${vm.groundServiceSize} A)",
+                    reason = "NEC 250.66: Grounding electrode conductor sized by largest service-entrance conductor.",
+                    accent = PremiumBrandColors.ElectricalBlue
+                )
+                Spacer(Modifier.height(PremiumSpacing.sm))
+                GlassResult(
+                    title = "Equipment Grounding Conductor (EGC)",
+                    value = "EGC size: $egcStrBuilder",
+                    note = "Based on main OCPD rating (${vm.groundOcpd} A)",
+                    reason = "NEC 250.122: Equipment grounding conductor sized by overcurrent device rating.",
+                    accent = PremiumBrandColors.ElectricalBlue
+                )
+            }
+        }
+    )
 }
 
 // ─── Short-Circuit ─────────────────────────────────────────────────────────
@@ -1058,8 +1631,7 @@ fun ShortCircuitScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
     val k = if (vm.scPhase) 1.0 else sqrt(3.0)
     val flc = if (kva != null && secV != null && secV > 0) kva * 1000 / (secV * k) else null
     val scAtXfmr = if (flc != null && imp != null && imp > 0) flc / (imp / 100) else null
-    // Simplified conductor impedance per 1000ft (Cu 75C)
-    val condImp = listOf(1.98, 1.24, 0.78, 0.49, 0.31, 0.20, 0.13, 0.10, 0.08, 0.06) // AWG 14-500kcmil
+    val condImp = listOf(1.98, 1.24, 0.78, 0.49, 0.31, 0.20, 0.13, 0.10, 0.08, 0.06)
     val d = vm.scDistance.toDoubleOrNull()
     val z = if (vm.scConductor < condImp.size) condImp[vm.scConductor] else 0.0
     val zTotal = if (d != null && d > 0) z * d / 1000.0 else 0.0
@@ -1070,18 +1642,66 @@ fun ShortCircuitScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
         if (scAtPanel != null) append(" \u00b7 At panel: ${format(scAtPanel)} A")
     }
 
-    CalculatorPage(title = "Short-Circuit", subtitle = "Available fault current per NEC 110.24.", heroIcon = Icons.Outlined.Bolt, heroColor = HeroSC) {
-        Row(Modifier.fillMaxWidth()) { StarButton(Screen.SHORT_CIRCUIT.name, prefs); Spacer(Modifier.weight(1f)) }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            FilterChip(selected = !vm.scPhase, onClick = { vm.scPhase = false }, label = { Text("3\u03C6") })
-            FilterChip(selected = vm.scPhase, onClick = { vm.scPhase = true }, label = { Text("1\u03C6") })
-        }
-        Input("Transformer kVA", vm.scXfmrKva, { vm.scXfmrKva = it }, "kVA")
-        Input("Secondary V", vm.scSecV, { vm.scSecV = it }, "V")
-        Input("Impedance", vm.scImp, { vm.scImp = it }, "%Z")
-        Input("Distance to panel", vm.scDistance, { vm.scDistance = it }, "ft")
-        Result("Available fault current", detail.ifEmpty { "Enter values" }, "", "NEC 110.24 requires field marking of available fault current. For service equipment, label must be legible and durable.")
-    }
+    UniversalCalculatorShell(
+        hero = {
+            HeroHeader(
+                icon = Icons.Outlined.Bolt,
+                title = "Short-Circuit",
+                subtitle = "Available fault current per NEC 110.24.",
+                color = PremiumBrandColors.ElectricalBlue
+            )
+        },
+        inputs = {
+            InputSection(
+                title = "INPUT PARAMETERS",
+                action = { StarButton(Screen.SHORT_CIRCUIT.name, prefs) }
+            ) {
+                PhaseSelector(vm.scPhase) { vm.scPhase = it }
+                PremiumInput("Transformer kVA", vm.scXfmrKva, { vm.scXfmrKva = it }, "kVA")
+                PremiumInput("Secondary V", vm.scSecV, { vm.scSecV = it }, "V")
+                PremiumInput("Impedance", vm.scImp, { vm.scImp = it }, "%Z")
+                PremiumInput("Distance to panel", vm.scDistance, { vm.scDistance = it }, "ft")
+            }
+        },
+        results = {
+            ResultSection(title = "CALCULATED RESULT") {
+                GlassResult(
+                    title = "Fault Current at Transformer Terminals",
+                    value = if (scAtXfmr != null) "${format(scAtXfmr)} A" else "Enter values",
+                    note = if (flc != null) "Secondary FLC: ${format(flc)} A @ ${format(imp ?: 0.0)}% Z" else "Point-to-point fault current calculation",
+                    reason = "NEC 110.24 requires field marking of available fault current. For service equipment, label must be legible and durable.",
+                    accent = PremiumBrandColors.ElectricalBlue
+                )
+                if (scAtPanel != null) {
+                    Spacer(Modifier.height(PremiumSpacing.sm))
+                    GlassResult(
+                        title = "Available Fault Current at Main Panel",
+                        value = "${format(scAtPanel)} A",
+                        note = "Feeder distance: ${format(d ?: 0.0)} ft",
+                        reason = "Point-to-point fault calculation incorporating conductor impedance.",
+                        accent = PremiumBrandColors.ElectricalBlue
+                    )
+                }
+            }
+        },
+        formula = if (scAtXfmr != null) {
+            {
+                FormulaPanel(
+                    formula = "I_sc_xfmr = I_FLC \u00f7 (%Z/100)",
+                    variables = listOf(
+                        "I_sc_xfmr" to "Fault current at transformer",
+                        "I_FLC" to "Secondary full-load current (${format(flc ?: 0.0)} A)",
+                        "%Z" to "Transformer impedance (${format(imp ?: 0.0)}%)"
+                    ),
+                    steps = listOfNotNull(
+                        "I_sc_xfmr = ${format(scAtXfmr)} A",
+                        if (scAtPanel != null) "I_sc_panel = ${format(scAtPanel)} A" else null
+                    ),
+                    explanation = "Point-to-point available short-circuit current calculation per NEC 110.24."
+                )
+            }
+        } else null
+    )
 }
 
 // ─── Service / Panel Load (NEC 220.82) ─────────────────────────────────────
@@ -1092,16 +1712,16 @@ fun ServiceLoadScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
     val dryer = vm.slDryerKw.toDoubleOrNull(); val ac = vm.slAcTons.toDoubleOrNull()
     val heat = vm.slHeatKw.toDoubleOrNull()
 
-    val genLighting = if (sqft != null) sqft * 3.0 else null // 3 VA/sqft per NEC 220.12
-    val smallAppliance = if (vm.slSmallAppliance) 1500.0 * 2 else 0.0 // 2 circuits @ 1500VA
+    val genLighting = if (sqft != null) sqft * 3.0 else null
+    val smallAppliance = if (vm.slSmallAppliance) 1500.0 * 2 else 0.0
     val laundry = if (vm.slLaundry) 1500.0 else 0.0
     val totalGen = listOfNotNull(genLighting, smallAppliance, laundry).sum()
-    val demandGen = if (totalGen > 3000) 3000 + (totalGen - 3000) * 0.35 else totalGen // NEC 220.42
-    val rangeDemand = range?.let { when { it <= 8 -> 6000.0; else -> 8000.0 } } ?: 0.0 // NEC 220.55 simplified
-    val dryerDemand = dryer?.let { 4000.0 } ?: 0.0 // NEC 220.54 simplified (5kW)
-    val acLoad = ac?.let { it * 3517 } ?: 0.0 // tons to watts
+    val demandGen = if (totalGen > 3000) 3000 + (totalGen - 3000) * 0.35 else totalGen
+    val rangeDemand = range?.let { when { it <= 8 -> 6000.0; else -> 8000.0 } } ?: 0.0
+    val dryerDemand = dryer?.let { 4000.0 } ?: 0.0
+    val acLoad = ac?.let { it * 3517 } ?: 0.0
     val heatLoad = heat?.let { it * 1000 } ?: 0.0
-    val hvacLoad = maxOf(acLoad, heatLoad) // NEC 220.60: larger of heating or cooling
+    val hvacLoad = maxOf(acLoad, heatLoad)
     val totalLoad = demandGen + rangeDemand + dryerDemand + hvacLoad
     val minServiceA = if (vm.slHasAc || vm.slHasHeat) totalLoad / 240.0 else totalLoad / 120.0
     val serviceSize = when { minServiceA <= 100 -> "100 A"; minServiceA <= 125 -> "125 A"; minServiceA <= 150 -> "150 A"; minServiceA <= 200 -> "200 A"; minServiceA <= 300 -> "300 A"; minServiceA <= 400 -> "400 A"; else -> "400 A+" }
@@ -1113,53 +1733,153 @@ fun ServiceLoadScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
         append(" \u00b7 HVAC: ${format(hvacLoad)} VA")
     }
 
-    CalculatorPage(title = "Service Load", subtitle = "NEC 220.82 optional method for dwellings.", heroIcon = Icons.Outlined.Home, heroColor = HeroLoad) {
-        Row(Modifier.fillMaxWidth()) { StarButton(Screen.SERVICE_LOAD.name, prefs); Spacer(Modifier.weight(1f)) }
-        Input("Living area", vm.slSqft, { vm.slSqft = it }, "sq ft")
-        Row(Modifier.fillMaxWidth()) { Checkbox(vm.slSmallAppliance, { vm.slSmallAppliance = it }); Spacer(Modifier.width(8.dp)); Text("2 small-appliance circuits") }
-        Row(Modifier.fillMaxWidth()) { Checkbox(vm.slLaundry, { vm.slLaundry = it }); Spacer(Modifier.width(8.dp)); Text("Laundry circuit") }
-        Input("Range / oven", vm.slRangeKw, { vm.slRangeKw = it }, "kW")
-        Input("Clothes dryer", vm.slDryerKw, { vm.slDryerKw = it }, "kW")
-        Row(Modifier.fillMaxWidth()) { Checkbox(vm.slHasAc, { vm.slHasAc = it }); Spacer(Modifier.width(8.dp)); Text("Central A/C") }
-        if (vm.slHasAc) Input("A/C size", vm.slAcTons, { vm.slAcTons = it }, "tons")
-        Row(Modifier.fillMaxWidth()) { Checkbox(vm.slHasHeat, { vm.slHasHeat = it }); Spacer(Modifier.width(8.dp)); Text("Electric heat") }
-        if (vm.slHasHeat) Input("Heat size", vm.slHeatKw, { vm.slHeatKw = it }, "kW")
-        val serviceAmps = Regex("""\d+""").find(serviceSize)?.value?.toDoubleOrNull()
-        if (serviceAmps != null) {
-            val pct = (minServiceA / serviceAmps * 100).toFloat()
-            VisualFillBar(pct, 100f, "Load vs service rating")
-        }
-        Result("Minimum service", "${format(totalLoad / 1000)} kVA / $serviceSize", detail, "NEC 220.82: optional calculation for dwellings. 3 VA/sqft general lighting, 35% demand factor on excess over 3000 VA. HVAC: larger of heat or A/C per NEC 220.60.")
-    }
+    val serviceAmps = Regex("""\d+""").find(serviceSize)?.value?.toDoubleOrNull()
+    val pct = if (serviceAmps != null) (minServiceA / serviceAmps * 100).toFloat() else null
+
+    UniversalCalculatorShell(
+        hero = {
+            HeroHeader(
+                icon = Icons.Outlined.Home,
+                title = "Service Load",
+                subtitle = "NEC 220.82 optional method for dwellings.",
+                color = PremiumBrandColors.ElectricalBlue
+            )
+        },
+        inputs = {
+            InputSection(
+                title = "INPUT PARAMETERS",
+                action = { StarButton(Screen.SERVICE_LOAD.name, prefs) }
+            ) {
+                PremiumInput("Living area", vm.slSqft, { vm.slSqft = it }, "sq ft")
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Checkbox(checked = vm.slSmallAppliance, onCheckedChange = { vm.slSmallAppliance = it })
+                    Spacer(Modifier.width(PremiumSpacing.xs))
+                    Text("2 small-appliance circuits (3,000 VA)", style = PremiumTheme.typography.body, color = PremiumTheme.colors.primaryText)
+                }
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Checkbox(checked = vm.slLaundry, onCheckedChange = { vm.slLaundry = it })
+                    Spacer(Modifier.width(PremiumSpacing.xs))
+                    Text("Laundry circuit (1,500 VA)", style = PremiumTheme.typography.body, color = PremiumTheme.colors.primaryText)
+                }
+
+                PremiumInput("Range / oven", vm.slRangeKw, { vm.slRangeKw = it }, "kW")
+                PremiumInput("Clothes dryer", vm.slDryerKw, { vm.slDryerKw = it }, "kW")
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Checkbox(checked = vm.slHasAc, onCheckedChange = { vm.slHasAc = it })
+                    Spacer(Modifier.width(PremiumSpacing.xs))
+                    Text("Central A/C", style = PremiumTheme.typography.body, color = PremiumTheme.colors.primaryText)
+                }
+                if (vm.slHasAc) {
+                    PremiumInput("A/C size", vm.slAcTons, { vm.slAcTons = it }, "tons")
+                }
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Checkbox(checked = vm.slHasHeat, onCheckedChange = { vm.slHasHeat = it })
+                    Spacer(Modifier.width(PremiumSpacing.xs))
+                    Text("Electric heat", style = PremiumTheme.typography.body, color = PremiumTheme.colors.primaryText)
+                }
+                if (vm.slHasHeat) {
+                    PremiumInput("Heat size", vm.slHeatKw, { vm.slHeatKw = it }, "kW")
+                }
+            }
+        },
+        results = {
+            ResultSection(title = "CALCULATED RESULT") {
+                GlassResult(
+                    title = "Minimum service rating",
+                    value = "${format(totalLoad / 1000)} kVA / $serviceSize",
+                    note = detail,
+                    reason = "NEC 220.82 optional calculation for dwelling units. 3 VA/sq ft general lighting, 35% demand factor on excess over 3,000 VA. HVAC sized by larger of heat or A/C per NEC 220.60.",
+                    accent = PremiumBrandColors.ElectricalBlue
+                )
+            }
+        },
+        visualization = if (pct != null) {
+            {
+                VisualFillBar(pct, 100f, "Load vs service rating")
+            }
+        } else null
+    )
 }
 
 // ─── NEC Quick Reference ───────────────────────────────────────────────────
 
 @Composable
 fun NecReferenceScreen() {
-    CalculatorPage(title = "NEC Quick Reference", subtitle = "Common tables for field use.", heroIcon = Icons.Outlined.MenuBook, heroColor = HeroXfmr) {
-        Text("NEC 310.16 — Ampacities (75\u00B0C column):", fontWeight = FontWeight.SemiBold)
-        Text("14 AWG: 20 A  |  12 AWG: 25 A  |  10 AWG: 35 A", style = MaterialTheme.typography.bodySmall)
-        Text("8 AWG: 50 A  |  6 AWG: 65 A  |  4 AWG: 85 A", style = MaterialTheme.typography.bodySmall)
-        Text("3 AWG: 100 A  |  2 AWG: 115 A  |  1 AWG: 130 A", style = MaterialTheme.typography.bodySmall)
-        Text("1/0: 150 A  |  2/0: 175 A  |  3/0: 200 A  |  4/0: 230 A", style = MaterialTheme.typography.bodySmall)
-        HorizontalDivider()
-        Text("NEC 250.66 — GEC (Cu):", fontWeight = FontWeight.SemiBold)
-        Text("100A service \u2192 8 AWG  |  200A \u2192 4 AWG  |  400A \u2192 1/0 AWG", style = MaterialTheme.typography.bodySmall)
-        Text("600A \u2192 3/0 AWG  |  800A \u2192 4/0 AWG", style = MaterialTheme.typography.bodySmall)
-        HorizontalDivider()
-        Text("NEC 250.122 — EGC (Cu):", fontWeight = FontWeight.SemiBold)
-        Text("15A \u2192 14 AWG  |  20A \u2192 12 AWG  |  30-60A \u2192 10 AWG", style = MaterialTheme.typography.bodySmall)
-        Text("100A \u2192 8 AWG  |  200A \u2192 6 AWG  |  400A \u2192 3 AWG", style = MaterialTheme.typography.bodySmall)
-        HorizontalDivider()
-        Text("NEC 430.250 — 3\u03C6 Motor FLC (460V):", fontWeight = FontWeight.SemiBold)
-        Text("5 HP: 7.6 A  |  10 HP: 14 A  |  20 HP: 27 A  |  50 HP: 65 A", style = MaterialTheme.typography.bodySmall)
-        Text("100 HP: 124 A  |  200 HP: 240 A", style = MaterialTheme.typography.bodySmall)
-        HorizontalDivider()
-        Text("Conduit fill (3+ wires, 40%):", fontWeight = FontWeight.SemiBold)
-        Text("1/2\" EMT: max 4 #12 THHN  |  3/4\" EMT: max 7 #12 THHN", style = MaterialTheme.typography.bodySmall)
-        Text("1\" EMT: max 12 #12 THHN  |  1-1/4\" EMT: max 21 #12 THHN", style = MaterialTheme.typography.bodySmall)
-    }
+    UniversalCalculatorShell(
+        hero = {
+            HeroHeader(
+                icon = Icons.AutoMirrored.Outlined.Article,
+                title = "NEC Quick Reference",
+                subtitle = "Common tables for field use.",
+                color = PremiumBrandColors.ElectricalBlue
+            )
+        },
+        inputs = {},
+        references = {
+            ReferenceSection(title = "CODE REFERENCE TABLES") {
+                InfoCard("NEC 310.16 — Conductor Ampacities (75°C Column)") {
+                    Column(verticalArrangement = Arrangement.spacedBy(PremiumSpacing.xs)) {
+                        Text("14 AWG: 20 A  |  12 AWG: 25 A  |  10 AWG: 35 A", style = PremiumTheme.typography.body, color = PremiumTheme.colors.primaryText)
+                        Text("8 AWG: 50 A  |  6 AWG: 65 A  |  4 AWG: 85 A", style = PremiumTheme.typography.body, color = PremiumTheme.colors.primaryText)
+                        Text("3 AWG: 100 A  |  2 AWG: 115 A  |  1 AWG: 130 A", style = PremiumTheme.typography.body, color = PremiumTheme.colors.primaryText)
+                        Text("1/0: 150 A  |  2/0: 175 A  |  3/0: 200 A  |  4/0: 230 A", style = PremiumTheme.typography.body, color = PremiumTheme.colors.primaryText)
+                    }
+                }
+
+                Spacer(Modifier.height(PremiumSpacing.sm))
+
+                InfoCard("NEC 250.66 — Grounding Electrode Conductor (GEC - Cu)") {
+                    Column(verticalArrangement = Arrangement.spacedBy(PremiumSpacing.xs)) {
+                        Text("100A service → 8 AWG  |  200A → 4 AWG  |  400A → 1/0 AWG", style = PremiumTheme.typography.body, color = PremiumTheme.colors.primaryText)
+                        Text("600A → 3/0 AWG  |  800A → 4/0 AWG", style = PremiumTheme.typography.body, color = PremiumTheme.colors.primaryText)
+                    }
+                }
+
+                Spacer(Modifier.height(PremiumSpacing.sm))
+
+                InfoCard("NEC 250.122 — Equipment Grounding Conductor (EGC - Cu)") {
+                    Column(verticalArrangement = Arrangement.spacedBy(PremiumSpacing.xs)) {
+                        Text("15A → 14 AWG  |  20A → 12 AWG  |  30–60A → 10 AWG", style = PremiumTheme.typography.body, color = PremiumTheme.colors.primaryText)
+                        Text("100A → 8 AWG  |  200A → 6 AWG  |  400A → 3 AWG", style = PremiumTheme.typography.body, color = PremiumTheme.colors.primaryText)
+                    }
+                }
+
+                Spacer(Modifier.height(PremiumSpacing.sm))
+
+                InfoCard("NEC 430.250 — 3φ Motor FLC (460V)") {
+                    Column(verticalArrangement = Arrangement.spacedBy(PremiumSpacing.xs)) {
+                        Text("5 HP: 7.6 A  |  10 HP: 14 A  |  20 HP: 27 A  |  50 HP: 65 A", style = PremiumTheme.typography.body, color = PremiumTheme.colors.primaryText)
+                        Text("100 HP: 124 A  |  200 HP: 240 A", style = PremiumTheme.typography.body, color = PremiumTheme.colors.primaryText)
+                    }
+                }
+
+                Spacer(Modifier.height(PremiumSpacing.sm))
+
+                InfoCard("Conduit Fill Limits (3+ Wires, 40% Max)") {
+                    Column(verticalArrangement = Arrangement.spacedBy(PremiumSpacing.xs)) {
+                        Text("1/2\" EMT: max 4 #12 THHN  |  3/4\" EMT: max 7 #12 THHN", style = PremiumTheme.typography.body, color = PremiumTheme.colors.primaryText)
+                        Text("1\" EMT: max 12 #12 THHN  |  1-1/4\" EMT: max 21 #12 THHN", style = PremiumTheme.typography.body, color = PremiumTheme.colors.primaryText)
+                    }
+                }
+            }
+        }
+    )
 }
 
 

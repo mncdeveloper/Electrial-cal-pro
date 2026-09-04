@@ -17,11 +17,14 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.shape.CircleShape
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -490,22 +493,41 @@ private fun VoltCalcNavHost(
         Scaffold(
             topBar = {
                 TopAppBar(
-                    title = { Text(if (isRoot) "Electrical Calculator Pro" else currentLabel, fontWeight = FontWeight.SemiBold) },
+                    title = {
+                        Text(
+                            if (isRoot) "Electrical Calculator Pro" else currentLabel,
+                            style = PremiumTheme.typography.title,
+                            fontWeight = FontWeight.Bold,
+                            color = PremiumTheme.colors.primaryText
+                        )
+                    },
                     navigationIcon = {
                         IconButton(onClick = {
                             if (isRoot) drawerOpen = true
                             else navController.popBackStack()
                         }) {
-                            Icon(
-                                if (isRoot) Icons.Default.Menu else Icons.AutoMirrored.Filled.ArrowBack,
-                                if (isRoot) "Menu" else "Back"
-                            )
+                            Surface(
+                                color = PremiumTheme.colors.softBlueSurface,
+                                shape = CircleShape,
+                                border = androidx.compose.foundation.BorderStroke(1.dp, PremiumTheme.colors.border),
+                                modifier = Modifier.size(36.dp)
+                            ) {
+                                Box(contentAlignment = Alignment.Center) {
+                                    Icon(
+                                        if (isRoot) Icons.Default.Menu else Icons.AutoMirrored.Filled.ArrowBack,
+                                        if (isRoot) "Menu" else "Back",
+                                        tint = PremiumBrandColors.ElectricalBlue,
+                                        modifier = Modifier.size(20.dp)
+                                    )
+                                }
+                            }
                         }
                     },
                     colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.surface,
-                        titleContentColor = MaterialTheme.colorScheme.onSurface
-                    )
+                        containerColor = PremiumTheme.colors.surface,
+                        titleContentColor = PremiumTheme.colors.primaryText
+                    ),
+                    windowInsets = WindowInsets.statusBars
                 )
             }
         ) { padding ->

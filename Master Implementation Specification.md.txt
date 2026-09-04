@@ -1,0 +1,1051 @@
+⚡ Electrical Calculator Pro
+Premium UI/UX 2.0 — Master Implementation Specification
+Document purpose
+
+Upgrade the existing Electrical Calculator Pro application to a premium, modern 2026-level UI/UX while preserving all existing functionality, calculation behavior, navigation, data, and engineering logic.
+
+The redesign must build upon the existing Jetpack Compose + Material 3 architecture and shared components rather than rebuilding the application.
+
+1. 🔒 NON-NEGOTIABLE RULES
+
+These rules apply to every implementation phase.
+
+Functional preservation
+
+Do not modify:
+
+Electrical calculation formulas
+Calculation algorithms
+Engineering constants
+NEC calculation logic
+Input meanings
+Existing output meanings
+Existing unit conversions
+Existing calculator behavior
+Existing navigation destinations
+Existing favorite/pinned behavior
+Existing persistence behavior
+Existing DataStore structure
+Existing calculator state management
+UI-only migration
+
+The first implementation phase may modify:
+
+Colors
+Typography
+Spacing
+Shapes
+Cards
+Backgrounds
+Gradients
+Glass effects
+Borders
+Elevation
+Icons
+Animations
+Visual hierarchy
+Dark-theme presentation
+Responsive presentation
+Critical rule
+
+If a visual improvement requires changing functionality, stop and do not implement that behavior change.
+
+2. 🏗️ ARCHITECTURE PRINCIPLE
+
+Preserve the existing architecture.
+
+Current architecture already provides:
+
+Jetpack Compose
+       ↓
+Material 3
+       ↓
+Reusable Components
+       ↓
+Calculator Screens
+       ↓
+ViewModel / State
+       ↓
+Persistence
+
+The redesign should primarily operate at the presentation layer.
+
+3. 🎨 BRAND IDENTITY
+Core colors
+Electrical Blue
+#0B57D0
+
+Primary brand/action color.
+
+Electric Cyan
+#00A8E8
+
+Secondary/highlight color.
+
+Engineering Amber
+#F5A900
+
+Premium engineering accent.
+
+Success
+#20A464
+Warning
+#F59E0B
+Error
+#DC4C4C
+4. ☀️ LIGHT THEME
+Background
+#F5F8FC
+Primary surface
+#FFFFFF
+Soft blue surface
+#EEF5FF
+Primary text
+#102033
+Secondary text
+#536579
+Tertiary text
+#718096
+
+The light theme should feel:
+
+Clean + technical + premium + spacious
+
+It should not become a generic white Material interface.
+
+5. 🌙 DARK THEME
+Background
+#07111F
+Primary surface
+#0D1B2A
+Elevated surface
+#11263A
+Soft blue surface
+#102C45
+Primary text
+#F5F9FF
+Secondary text
+#B6C4D4
+Tertiary text
+#8193A7
+
+Dark mode must be intentionally designed.
+
+Do not simply invert the light theme.
+
+The visual identity should feel like:
+
+deep blue-black + electric blue + cyan + controlled amber.
+
+6. 🌈 GRADIENT SYSTEM
+Primary gradient
+Electrical Blue
+       ↓
+Electric Cyan
+
+Used for:
+
+Hero surfaces
+Selected elements
+Important visual accents
+Premium actions where appropriate
+Secondary gradient
+Engineering Amber
+       ↓
+Warm Gold
+
+Used sparingly.
+
+Dark hero gradient
+Deep Blue
+    ↓
+Electrical Blue
+    ↓
+Subtle Cyan
+Gradient rule
+
+Gradients must enhance hierarchy, not decorate everything.
+
+7. 🪟 GLASSMORPHISM
+
+Glass is a hierarchy tool, not the default surface for everything.
+
+Appropriate glass usage
+Hero
+Tool cards
+Quick actions
+Result cards
+Floating panels
+Selected states
+Premium information surfaces
+Avoid heavy glass on
+Dense technical data
+NEC tables
+Important numerical inputs
+Long technical explanations
+Accessibility-critical content
+Glass composition
+
+Prefer:
+
+Translucency
++
+Subtle gradient
++
+Thin border
++
+Soft elevation
++
+Optional blur
+
+Do not depend solely on blur.
+
+8. ⚡ GLASS PERFORMANCE RULE
+
+Blur must be treated as an enhancement.
+
+Preferred fallback:
+
+Gradient
++
+Transparency
++
+Border
++
+Elevation
+
+rather than:
+
+Heavy blur everywhere
+
+The application must remain performant on supported Android devices.
+
+9. 🃏 CARD SYSTEM
+
+Establish four visual levels.
+
+Level 0
+
+App background.
+
+Level 1
+
+Standard card.
+
+Level 2
+
+Elevated card.
+
+Level 3
+
+Premium glass card.
+
+Corner radius
+
+Standardize approximately:
+
+Small component       12dp
+Standard card         18dp
+Elevated card         20dp
+Hero                  24dp
+Major surface         28dp
+
+Avoid random radius values throughout the app.
+
+10. CARD DESIGN
+
+Every reusable card should have:
+
+consistent padding
+consistent radius
+controlled border
+subtle elevation
+predictable pressed state
+theme-aware colors
+accessible contrast
+Tool card
+Icon
+ ↓
+Title
+ ↓
+Description
+ ↓
+Optional category/pin
+11. TOOL ICON CONTAINERS
+
+Calculator icons should sit inside a dedicated visual container.
+
+Approximately:
+
+40–48dp
+
+Use:
+
+subtle gradient
+glass/elevated surface
+consistent icon sizing
+theme-aware accent
+12. ✏️ INPUT SYSTEM
+
+Create a consistent premium input experience.
+
+Inputs must remain:
+
+highly readable
+fast to use
+technically clear
+keyboard friendly
+accessible
+States
+
+Every input should support:
+
+NORMAL
+FOCUSED
+FILLED
+ERROR
+DISABLED
+Focus
+
+Use:
+
+Electrical Blue border
++
+subtle glow
+Error
+
+Use:
+
+Error border
++
+error icon/text
+
+Never communicate errors using color alone.
+
+13. NUMERIC INPUT TYPOGRAPHY
+
+Numerical values should receive visual priority.
+
+Recommended direction:
+
+Input value: 18–20sp
+Unit:         14–16sp
+
+Actual sizing should remain responsive.
+
+14. UNIT SELECTORS
+
+Standardize selectors for:
+
+V
+mV
+kV
+A
+mA
+Ω
+kΩ
+MΩ
+etc.
+
+They should share the same visual language.
+
+15. SEGMENTED CONTROLS
+
+Selected state:
+
+Electrical Blue/Cyan gradient
+high-contrast text
+subtle elevation
+
+Unselected state:
+
+neutral/glass surface
+secondary text
+
+Selection animation should be smooth and restrained.
+
+16. BUTTON SYSTEM
+Primary
+
+Strong Electrical Blue/Cyan treatment.
+
+Secondary
+
+Elevated/glass treatment.
+
+Tertiary
+
+Text-only.
+
+Don't make every action visually dominant.
+
+17. FAVORITE BUTTON
+
+Use a compact premium icon button.
+
+States:
+
+☆
+
+and:
+
+★
+
+Selected state uses restrained Engineering Amber.
+
+Existing favorite behavior must remain unchanged.
+
+18. 🔍 SEARCH
+
+Search should be a first-class dashboard interaction.
+
+Visual:
+
+╭────────────────────────────────────╮
+│ 🔍  Search calculators...          │
+╰────────────────────────────────────╯
+
+Focus:
+
+Blue border
++
+subtle glow
+
+Existing search behavior must remain unchanged during this phase.
+
+19. 📊 RESULT SYSTEM
+
+The result is the visual focal point of a calculator.
+
+Structure:
+
+RESULT LABEL
+
+Large numerical value
+
+Secondary value/unit
+
+PASS / WARNING / ERROR
+
+Example:
+
+VOLTAGE DROP
+
+3.42 V
+
+2.85 %
+
+✓ PASS
+20. RESULT TYPOGRAPHY
+
+Result values should generally use:
+
+32–40sp
+
+with responsive scaling where necessary.
+
+Do not change the actual calculation formatting.
+
+21. RESULT ANIMATION
+
+Animate only the changing data.
+
+Preferred:
+
+3.21 V
+   ↓
+3.42 V
+
+Smooth numeric transition.
+
+Avoid excessive bouncing, flashing or continuous effects.
+
+22. STATUS SYSTEM
+PASS
+✓ PASS
+
+Green.
+
+WARNING
+⚠ WARNING
+
+Amber.
+
+ERROR
+✕ ERROR
+
+Red.
+
+Always communicate status using:
+
+icon + text + color
+
+rather than color alone.
+
+23. 📐 FORMULA SYSTEM
+
+Formula presentation should communicate:
+
+How the result was obtained.
+
+Structure:
+
+FORMULA
+
+V = I × R
+
+YOUR VALUES
+
+12 × 20
+
+RESULT
+
+240 V
+
+Formula styling must remain visually secondary to the result.
+
+Existing formula behavior must not change.
+
+24. 📈 VISUALIZATION SYSTEM
+
+Where existing calculators already provide visualizations, improve presentation without changing underlying calculations.
+
+Reusable concepts:
+
+PremiumGauge
+PremiumChart
+PremiumTechnicalDiagram
+
+Potential targets:
+
+Voltage Drop gauge
+Voltage Drop chart
+Cable Tray visualization
+Resistor visualization
+LED circuit visualization
+25. GAUGE SYSTEM
+
+Professional instrument appearance.
+
+Use:
+
+dark/light theme-aware track
+Electrical Blue/Cyan active arc
+Amber warning
+Red critical
+large center value
+subtle glow
+smooth value animation
+
+No excessive neon styling.
+
+26. CHART SYSTEM
+
+Charts must prioritize:
+
+Data > Decoration
+
+Use:
+
+readable axes
+subtle grid
+clear line
+highlighted current point where appropriate
+theme-aware colors
+
+Avoid unnecessary 3D effects.
+
+27. NEC REFERENCE SYSTEM
+
+NEC references should be recognizable but restrained.
+
+Reusable badge:
+
+NEC 2023
+
+Reference cards should emphasize:
+
+article
+title
+technical information
+readability
+
+Do not make NEC content look like a marketing banner.
+
+28. 🏠 DASHBOARD 2.0
+
+Maintain existing functional structure:
+
+Header
+ ↓
+Search
+ ↓
+Quick Calculate
+ ↓
+Pinned Tools
+ ↓
+Calculator Categories
+ ↓
+Calculator Grid
+ ↓
+Safety Information
+
+The Dashboard redesign should focus on:
+
+Highest priority
+Calculator cards
+Search
+Quick Calculate
+29. DASHBOARD HEADER
+
+Compact:
+
+⚡ Electrical Calculator Pro       ☰
+Professional Electrical Toolkit
+
+Do not create an oversized marketing hero.
+
+30. QUICK CALCULATE
+
+Use compact premium cards.
+
+Example:
+
+⚡ Wire Size
+⚡ Voltage Drop
+⚙ Motor FLA
+
+Cards should be visually prominent without consuming excessive vertical space.
+
+Existing functionality remains unchanged.
+
+31. PINNED TOOLS
+
+Pinned tools should receive subtle visual distinction.
+
+Selected/pinned state:
+
+★
+
+Amber accent.
+
+Do not redesign the persistence mechanism.
+
+32. CALCULATOR CATEGORIES
+
+Retain existing categories and organization.
+
+Use:
+
+⚡ ESSENTIALS
+Core electrical calculations
+
+and equivalent treatment for other categories.
+
+Don't change category semantics during UI migration.
+
+33. SAFETY CARD
+
+Use restrained amber styling.
+
+Example:
+
+⚠ SAFETY FIRST
+
+Always verify calculations and applicable
+electrical codes before installation or
+field work.
+
+No aggressive red warning treatment unless the underlying content actually represents a critical warning.
+
+34. 🧮 UNIVERSAL CALCULATOR PAGE
+
+Standard visual flow:
+
+Top Bar
+ ↓
+Hero
+ ↓
+Input Parameters
+ ↓
+Formula
+ ↓
+Main Result
+ ↓
+Visualization (if applicable)
+ ↓
+NEC Reference (if applicable)
+ ↓
+Engineering Notes
+
+Not every calculator needs every section.
+
+35. CALCULATOR HERO
+
+Compact premium hero:
+
+⚡
+
+VOLTAGE DROP
+
+Calculate voltage loss and percentage drop
+
+Use:
+
+blue/cyan gradient
+glass
+subtle electrical texture
+controlled glow
+
+Avoid excessive height.
+
+36. MOBILE LAYOUT
+
+Compact devices should use efficient vertical flow:
+
+Hero
+ ↓
+Inputs
+ ↓
+Formula
+ ↓
+Result
+ ↓
+Visualization
+ ↓
+Reference
+ ↓
+Notes
+
+Do not make cards unnecessarily tall.
+
+37. TABLET / EXPANDED LAYOUT
+
+Use existing responsive architecture.
+
+Where appropriate, larger screens may use:
+
+Inputs        Result
+
+side-by-side.
+
+But don't force two-column layouts where they reduce usability.
+
+38. RESPONSIVE DESIGN
+
+Preserve the existing responsive architecture and screen classifications.
+
+Refine presentation rather than replacing the responsive system.
+
+39. DARK MODE
+
+Every component must be reviewed in:
+
+LIGHT
+DARK
+SYSTEM
+
+Dark mode must include:
+
+cards
+inputs
+buttons
+gauges
+charts
+diagrams
+navigation
+dialogs
+settings
+calculator screens
+
+No hardcoded light-only colors should remain in normal UI components.
+
+40. CUSTOM CANVAS VISUALS
+
+For Canvas-based visuals:
+
+Allowed:
+
+theme-aware colors
+gradients
+strokes
+glow
+labels
+shadows
+animation
+
+Not allowed during UI migration:
+
+changing geometry calculations
+changing thresholds
+changing engineering interpretation
+changing underlying data
+41. TYPOGRAPHY SYSTEM
+
+Create a consistent hierarchy:
+
+Display
+Headline
+Title
+Body
+Label
+Numeric Result
+Formula
+Technical Caption
+
+Avoid arbitrary typography choices throughout screens.
+
+42. SPACING SYSTEM
+
+Use a consistent spacing scale:
+
+4
+8
+12
+16
+20
+24
+32
+
+Avoid arbitrary spacing values wherever practical.
+
+43. MOTION SYSTEM
+
+Three levels:
+
+Micro
+
+Approximately 50–150ms
+
+For:
+
+press
+focus
+icon state
+UI
+
+Approximately 200–350ms
+
+For:
+
+card entrance
+panels
+selectors
+Data
+
+Approximately 400–700ms
+
+For:
+
+gauges
+charts
+result transitions
+
+Exact timing may be tuned visually.
+
+44. MOTION RULE
+
+Animation should communicate:
+
+interaction, transition or change.
+
+Do not animate everything.
+
+Avoid:
+
+constant pulsing
+excessive bouncing
+unnecessary text animations
+decorative continuous motion
+45. PERFORMANCE RULES
+
+Avoid:
+
+full-screen blur
+excessive transparency layers
+continuous Canvas animation
+unnecessary recomposition
+animated backgrounds everywhere
+heavy effects on every card
+
+Premium UI must remain fast.
+
+46. ACCESSIBILITY
+
+Maintain:
+
+strong contrast
+readable numbers
+minimum comfortable touch targets
+semantic labels
+content descriptions
+color-independent status communication
+readable dark mode
+
+Premium styling must never reduce usability.
+
+47. EXISTING COMPONENT MIGRATION
+
+Prefer evolving existing shared components.
+
+Conceptual mapping:
+
+GlowCard
+     ↓
+Premium Glass/Elevated Card
+
+GlassResult
+     ↓
+Premium Result Card
+
+HeroHeader
+     ↓
+Premium Hero
+
+PremiumInput
+     ↓
+Premium Input 2.0
+
+CalculatorPage
+     ↓
+Premium Calculator Shell
+
+Preserve existing APIs wherever practical.
+
+48. FILE PRIORITY
+🟢 Primary redesign targets
+Components.kt
+ThemeManager.kt
+🟢 Secondary
+Screens.kt
+🟡 Visual portions only
+MainActivity.kt
+🟡 Later
+LedResistorScreen.kt
+ResistorColorScreen.kt
+CapacitorScreen.kt
+FuseScreen.kt
+🔴 Protect
+CalculatorViewModel.kt
+UnitConversion.kt
+calculation logic
+engineering constants
+DataStore/persistence behavior
+navigation behavior
+49. IMPLEMENTATION STRATEGY
+
+Do not redesign all screens simultaneously.
+
+Stage 1
+
+Design tokens + theme.
+
+Stage 2
+
+Core cards/inputs/buttons.
+
+Stage 3
+
+Calculator shell.
+
+Stage 4
+
+Voltage Drop.
+
+Stage 5
+
+Visual inspection and refinement.
+
+Stage 6
+
+Propagate shared components.
+
+Stage 7
+
+Dashboard.
+
+Stage 8
+
+Standalone screens.
+
+50. FIRST IMPLEMENTATION TARGET
+
+The first coding task should only establish the design foundation.
+
+It should NOT:
+
+redesign all screens
+change calculator logic
+add new features
+change navigation
+change persistence
+
+The goal is:
+
+Theme
++
+Design Tokens
++
+Core Components
+
+Then we run the application and visually inspect it.
+
+51. OUR GOLDEN RULE
+
+If the user can calculate something differently after the UI migration, the migration has gone too far.
+
+The redesign should make the existing application:
+
+more beautiful + easier to scan + more professional + more accessible + more modern
+
+while remaining functionally equivalent.
+
+52. Definition of success
+
+The redesign is successful when:
+
+Existing user
+
+Can open the updated app and immediately understand it.
+
+New user
+
+Feels that this is a polished professional engineering product.
+
+Engineer/electrician
+
+Can enter values quickly.
+
+Result
+
+Is easier to read than before.
+
+Dark mode
+
+Feels intentionally designed.
+
+Performance
+
+Remains fast.
+
+Functionality
+
+Remains unchanged.
+
+🏆 MASTER DESIGN DIRECTION
+
+The final personality of Electrical Calculator Pro should be:
+
+A premium digital electrical engineering instrument.
+
+Not:
+
+a gaming interface
+a generic Material app
+an overly colorful dashboard
+a cyberpunk interface
+a glass-effect showcase
+
+The visual formula is:
+
+Engineering precision + modern productivity UX + restrained glassmorphism + sophisticated gradients + excellent typography + purposeful motion.

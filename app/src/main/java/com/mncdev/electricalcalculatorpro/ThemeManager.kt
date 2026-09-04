@@ -7,12 +7,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
@@ -42,36 +40,122 @@ class ThemeManager(private val context: Context) {
     }
 }
 
-private val FallbackAmber = Color(0xFFE7A900)
-private val FallbackBlue = Color(0xFF0B57D0)
-private val FallbackDarkAmber = Color(0xFFFFC42E)
+// ─── Authoritative Premium UI 2.0 Material 3 Color Schemes ─────────────────
+
+private val PremiumLightColorScheme = lightColorScheme(
+    primary = PremiumBrandColors.ElectricalBlue,
+    onPrimary = Color.White,
+    primaryContainer = PremiumLightColors.SoftBlueSurface,
+    onPrimaryContainer = PremiumLightColors.PrimaryText,
+    secondary = PremiumBrandColors.ElectricCyan,
+    onSecondary = Color.White,
+    secondaryContainer = PremiumLightColors.SoftBlueSurface,
+    onSecondaryContainer = PremiumLightColors.PrimaryText,
+    tertiary = PremiumBrandColors.EngineeringAmber,
+    onTertiary = PremiumLightColors.PrimaryText,
+    tertiaryContainer = Color(0xFFFFF7E6),
+    onTertiaryContainer = PremiumLightColors.PrimaryText,
+    background = PremiumLightColors.Background,
+    onBackground = PremiumLightColors.PrimaryText,
+    surface = PremiumLightColors.Surface,
+    onSurface = PremiumLightColors.PrimaryText,
+    surfaceVariant = PremiumLightColors.SoftBlueSurface,
+    onSurfaceVariant = PremiumLightColors.SecondaryText,
+    outline = PremiumLightColors.Border,
+    outlineVariant = PremiumLightColors.TertiaryText,
+    error = PremiumBrandColors.ErrorRed
+)
+
+private val PremiumDarkColorScheme = darkColorScheme(
+    primary = PremiumBrandColors.ElectricCyan,
+    onPrimary = Color(0xFF07111F),
+    primaryContainer = PremiumDarkColors.SoftBlueSurface,
+    onPrimaryContainer = PremiumDarkColors.PrimaryText,
+    secondary = PremiumBrandColors.ElectricalBlue,
+    onSecondary = Color.White,
+    secondaryContainer = PremiumDarkColors.ElevatedSurface,
+    onSecondaryContainer = PremiumDarkColors.PrimaryText,
+    tertiary = PremiumBrandColors.EngineeringAmber,
+    onTertiary = Color(0xFF07111F),
+    tertiaryContainer = Color(0xFF2E2200),
+    onTertiaryContainer = PremiumDarkColors.PrimaryText,
+    background = PremiumDarkColors.Background,
+    onBackground = PremiumDarkColors.PrimaryText,
+    surface = PremiumDarkColors.Surface,
+    onSurface = PremiumDarkColors.PrimaryText,
+    surfaceVariant = PremiumDarkColors.SoftBlueSurface,
+    onSurfaceVariant = PremiumDarkColors.SecondaryText,
+    outline = PremiumDarkColors.Border,
+    outlineVariant = PremiumDarkColors.TertiaryText,
+    error = PremiumBrandColors.ErrorRed
+)
 
 @Composable
 fun ElectricalCalculatorTheme(mode: ThemeMode, content: @Composable () -> Unit) {
-    val context = LocalContext.current
     val darkTheme = when (mode) {
         ThemeMode.LIGHT -> false
         ThemeMode.DARK -> true
         ThemeMode.SYSTEM -> isSystemInDarkTheme()
     }
-    val scheme = try {
-        if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-    } catch (_: Exception) {
-        if (darkTheme) darkColorScheme(
-            primary = FallbackDarkAmber,
-            secondary = FallbackBlue,
-            surface = Color(0xFF121212)
-        ) else lightColorScheme(
-            primary = FallbackAmber,
-            secondary = FallbackBlue,
-            background = Color(0xFFF6F7F8),
-            surface = Color.White
+
+    val colorScheme = if (darkTheme) PremiumDarkColorScheme else PremiumLightColorScheme
+
+    val premiumColors = if (darkTheme) {
+        PremiumColors(
+            isDark = true,
+            background = PremiumDarkColors.Background,
+            surface = PremiumDarkColors.Surface,
+            elevatedSurface = PremiumDarkColors.ElevatedSurface,
+            softBlueSurface = PremiumDarkColors.SoftBlueSurface,
+            primaryText = PremiumDarkColors.PrimaryText,
+            secondaryText = PremiumDarkColors.SecondaryText,
+            tertiaryText = PremiumDarkColors.TertiaryText,
+            border = PremiumDarkColors.Border,
+            glass = GlassTokens(
+                surfaceColor = PremiumDarkColors.GlassSurface,
+                borderColor = PremiumDarkColors.GlassBorder,
+                borderWidth = 1.dp,
+                elevation = PremiumElevation.Level1
+            )
+        )
+    } else {
+        PremiumColors(
+            isDark = false,
+            background = PremiumLightColors.Background,
+            surface = PremiumLightColors.Surface,
+            elevatedSurface = PremiumLightColors.ElevatedSurface,
+            softBlueSurface = PremiumLightColors.SoftBlueSurface,
+            primaryText = PremiumLightColors.PrimaryText,
+            secondaryText = PremiumLightColors.SecondaryText,
+            tertiaryText = PremiumLightColors.TertiaryText,
+            border = PremiumLightColors.Border,
+            glass = GlassTokens(
+                surfaceColor = PremiumLightColors.GlassSurface,
+                borderColor = PremiumLightColors.GlassBorder,
+                borderWidth = 1.dp,
+                elevation = PremiumElevation.Level1
+            )
         )
     }
+
     val shapes = Shapes(
-        small = RoundedCornerShape(12.dp),
-        medium = RoundedCornerShape(16.dp),
-        large = RoundedCornerShape(20.dp)
+        small = RoundedCornerShape(PremiumRadius.small),
+        medium = RoundedCornerShape(PremiumRadius.standard),
+        large = RoundedCornerShape(PremiumRadius.elevated),
+        extraLarge = RoundedCornerShape(PremiumRadius.hero)
     )
-    MaterialTheme(colorScheme = scheme, typography = Typography(), shapes = shapes, content = content)
+
+    val typographyTokens = PremiumTypographyTokens()
+
+    CompositionLocalProvider(
+        LocalPremiumColors provides premiumColors,
+        LocalPremiumTypography provides typographyTokens
+    ) {
+        MaterialTheme(
+            colorScheme = colorScheme,
+            typography = Typography(),
+            shapes = shapes,
+            content = content
+        )
+    }
 }
