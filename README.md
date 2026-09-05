@@ -137,7 +137,7 @@ app/src/main/java/com/mncdev/electricalcalculatorpro/
 
 ## Installation
 
-1. Download from the [Google Play Store](https://play.google.com/store/apps/details?id=com.mncdev.electricalcalculatorpro) *(coming soon)*
+1. Download from the [Google Play Store](https://play.google.com/store/apps/details?id=com.mncdev.electricalcalculatorpro)
 2. Or clone and build locally:
    ```bash
    git clone https://github.com/mncdev/electrical-calculator-pro.git
