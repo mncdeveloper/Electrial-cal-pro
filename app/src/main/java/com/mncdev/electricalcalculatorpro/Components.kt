@@ -1,7 +1,10 @@
 @file:Suppress("DEPRECATION")
 package com.mncdev.electricalcalculatorpro
 
+import androidx.annotation.StringRes
+import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -29,11 +32,21 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ListAlt
 import androidx.compose.material.icons.filled.BookmarkAdd
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Error
 import androidx.compose.material.icons.filled.ExpandLess
@@ -41,6 +54,29 @@ import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material.icons.outlined.AccountTree
+import androidx.compose.material.icons.outlined.BatteryChargingFull
+import androidx.compose.material.icons.outlined.Bolt
+import androidx.compose.material.icons.outlined.Build
+import androidx.compose.material.icons.outlined.Cable
+import androidx.compose.material.icons.outlined.ChevronRight
+import androidx.compose.material.icons.outlined.DoubleArrow
+import androidx.compose.material.icons.outlined.ElectricBolt
+import androidx.compose.material.icons.outlined.ElectricCar
+import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.Lightbulb
+import androidx.compose.material.icons.outlined.OfflineBolt
+import androidx.compose.material.icons.outlined.Palette
+import androidx.compose.material.icons.outlined.Power
+import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.SettingsInputComponent
+import androidx.compose.material.icons.outlined.Shield
+import androidx.compose.material.icons.outlined.SolarPower
+import androidx.compose.material.icons.outlined.SwapHoriz
+import androidx.compose.material.icons.outlined.Transform
+import androidx.compose.material.icons.outlined.ViewColumn
+import androidx.compose.material.icons.outlined.ViewInAr
+import androidx.compose.material.icons.outlined.Widgets
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Divider
 import androidx.compose.material3.DropdownMenuItem
@@ -65,6 +101,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -206,7 +243,7 @@ fun StatusBadge(
         ) {
             Icon(
                 imageVector = icon,
-                contentDescription = level.name,
+                contentDescription = stringResource(when (level) { StatusLevel.PASS -> R.string.status_pass; StatusLevel.WARNING -> R.string.status_warning; StatusLevel.ERROR -> R.string.status_error }),
                 tint = textColor,
                 modifier = Modifier.size(16.dp)
             )
@@ -924,32 +961,60 @@ fun LiveFormulaView(formula: String, substituted: String) = AnimatedFormulaView(
 
 @Composable
 fun PhaseSelector(singlePhase: Boolean, modifier: Modifier = Modifier, onPhaseChange: (Boolean) -> Unit) {
-    SegmentSelector(listOf("Single-phase", "Three-phase"), if (singlePhase) 0 else 1) { onPhaseChange(it == 0) }
+    SegmentSelector(listOf(stringResource(R.string.chip_single_phase), stringResource(R.string.chip_three_phase)), if (singlePhase) 0 else 1) { onPhaseChange(it == 0) }
 }
 
 @Composable
 fun MaterialSelector(isCopper: Boolean, modifier: Modifier = Modifier, onMaterialChange: (Boolean) -> Unit) {
-    SegmentSelector(listOf("Copper", "Aluminum"), if (isCopper) 0 else 1) { onMaterialChange(it == 0) }
+    SegmentSelector(listOf(stringResource(R.string.chip_copper), stringResource(R.string.chip_aluminum)), if (isCopper) 0 else 1) { onMaterialChange(it == 0) }
 }
 
 @Composable
-fun SearchBar(query: String, onQueryChange: (String) -> Unit, onSearch: () -> Unit, placeholder: String = "Search tools, formulas, history\u2026") {
+fun SearchBar(
+    query: String,
+    onQueryChange: (String) -> Unit,
+    onSearch: () -> Unit,
+    placeholder: String = stringResource(R.string.msg_search_placeholder),
+    modifier: Modifier = Modifier
+) {
+    val focusManager = LocalFocusManager.current
+
     OutlinedTextField(
         value = query,
         onValueChange = onQueryChange,
         placeholder = { Text(placeholder, style = PremiumTheme.typography.body, color = PremiumTheme.colors.secondaryText) },
-        leadingIcon = { Icon(Icons.Default.Search, "Search", tint = PremiumBrandColors.ElectricalBlue) },
+        leadingIcon = { Icon(Icons.Default.Search, stringResource(R.string.cd_search), tint = PremiumBrandColors.ElectricalBlue) },
+        trailingIcon = {
+            if (query.isNotBlank()) {
+                IconButton(
+                    onClick = { onQueryChange("") },
+                    modifier = Modifier.size(32.dp)
+                ) {
+                    Icon(
+                        Icons.Default.Close,
+                        contentDescription = stringResource(R.string.cd_clear_search),
+                        tint = PremiumTheme.colors.secondaryText,
+                        modifier = Modifier.size(18.dp)
+                    )
+                }
+            }
+        },
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-        keyboardActions = KeyboardActions(onSearch = { onSearch() }),
-        colors = OutlinedTextFieldDefaults.colors(
-            focusedContainerColor = PremiumTheme.colors.softBlueSurface,
-            unfocusedContainerColor = PremiumTheme.colors.surface,
-            focusedBorderColor = PremiumBrandColors.ElectricalBlue,
-            unfocusedBorderColor = PremiumTheme.colors.border
+        keyboardActions = KeyboardActions(
+            onSearch = {
+                focusManager.clearFocus()
+                onSearch()
+            }
         ),
-        modifier = Modifier.fillMaxWidth(),
+        colors = OutlinedTextFieldDefaults.colors(
+            focusedContainerColor = PremiumTheme.colors.surface,
+            unfocusedContainerColor = PremiumTheme.colors.surface.copy(alpha = 0.9f),
+            focusedBorderColor = PremiumBrandColors.ElectricalBlue,
+            unfocusedBorderColor = PremiumTheme.colors.glass.borderColor
+        ),
+        modifier = modifier.fillMaxWidth(),
         singleLine = true,
-        shape = RoundedCornerShape(PremiumRadius.small)
+        shape = CircleShape
     )
 }
 
@@ -1044,7 +1109,7 @@ fun FormulaPanel(formula: String, variables: List<Pair<String, String>>, steps: 
         ) {
             Icon(if (expanded) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(PremiumSpacing.sm))
-            Text(if (expanded) "Hide Formula" else "Show Formula", style = PremiumTheme.typography.label)
+            Text(if (expanded) stringResource(R.string.action_hide_formula) else stringResource(R.string.action_show_formula), style = PremiumTheme.typography.label)
         }
         AnimatedVisibility(expanded, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
             PremiumCard(
@@ -1052,12 +1117,12 @@ fun FormulaPanel(formula: String, variables: List<Pair<String, String>>, steps: 
                 backgroundColor = PremiumTheme.colors.softBlueSurface,
                 borderColor = PremiumTheme.colors.border
             ) {
-                Text("Formula", style = PremiumTheme.typography.label, fontWeight = FontWeight.Bold, color = PremiumTheme.colors.primaryText)
+                Text(stringResource(R.string.header_formula), style = PremiumTheme.typography.label, fontWeight = FontWeight.Bold, color = PremiumTheme.colors.primaryText)
                 Spacer(Modifier.height(PremiumSpacing.xs))
                 Text(formula, style = PremiumTheme.typography.formula, color = PremiumBrandColors.ElectricalBlue)
                 if (variables.isNotEmpty()) {
                     Spacer(Modifier.height(PremiumSpacing.sm))
-                    Text("Variables", style = PremiumTheme.typography.label, fontWeight = FontWeight.SemiBold, color = PremiumTheme.colors.primaryText)
+                    Text(stringResource(R.string.header_variables), style = PremiumTheme.typography.label, fontWeight = FontWeight.SemiBold, color = PremiumTheme.colors.primaryText)
                     variables.forEach { (name, meaning) ->
                         Row(Modifier.padding(vertical = 1.dp)) {
                             Text("$name  ", fontWeight = FontWeight.Bold, color = PremiumBrandColors.ElectricalBlue, style = PremiumTheme.typography.body)
@@ -1067,14 +1132,14 @@ fun FormulaPanel(formula: String, variables: List<Pair<String, String>>, steps: 
                 }
                 if (steps.isNotEmpty()) {
                     Spacer(Modifier.height(PremiumSpacing.sm))
-                    Text("Step-by-step", style = PremiumTheme.typography.label, fontWeight = FontWeight.SemiBold, color = PremiumTheme.colors.primaryText)
+                    Text(stringResource(R.string.header_steps), style = PremiumTheme.typography.label, fontWeight = FontWeight.SemiBold, color = PremiumTheme.colors.primaryText)
                     steps.forEachIndexed { i, step ->
                         Text("${i + 1}. $step", style = PremiumTheme.typography.body, color = PremiumTheme.colors.secondaryText, modifier = Modifier.padding(vertical = 1.dp))
                     }
                 }
                 if (explanation.isNotEmpty()) {
                     Spacer(Modifier.height(PremiumSpacing.sm))
-                    Text("Engineering Notes", style = PremiumTheme.typography.label, fontWeight = FontWeight.SemiBold, color = PremiumTheme.colors.primaryText)
+                    Text(stringResource(R.string.header_notes), style = PremiumTheme.typography.label, fontWeight = FontWeight.SemiBold, color = PremiumTheme.colors.primaryText)
                     Text(explanation, style = PremiumTheme.typography.body, color = PremiumTheme.colors.secondaryText)
                 }
             }
@@ -1207,3 +1272,393 @@ fun EnhancedResultCard(
         }
     }
 }
+
+// ─── Adaptive Floating Category Dock ───────────────────────────────────────
+
+data class NavCategory(
+    val id: String,
+    @StringRes val labelRes: Int,
+    val icon: ImageVector,
+    val screens: List<Screen>
+)
+
+val defaultNavCategories = listOf(
+    NavCategory("HOME", R.string.nav_home, Icons.Outlined.Home, listOf(Screen.DASHBOARD)),
+    NavCategory("ESSENTIALS", R.string.nav_essentials, Icons.Outlined.Bolt, listOf(Screen.OHMS, Screen.VOLTAGE_DROP, Screen.POWER, Screen.WIRE_SIZE, Screen.MOTOR)),
+    NavCategory("DISTRIBUTION", R.string.nav_distribution, Icons.Outlined.ViewInAr, listOf(Screen.CABLE_TRAY, Screen.CONDUIT_FILL, Screen.TRANSFORMER, Screen.GROUNDING, Screen.SHORT_CIRCUIT)),
+    NavCategory("LOADS", R.string.nav_loads, Icons.Outlined.Power, listOf(Screen.SERVICE_LOAD, Screen.PFC, Screen.EV_CHARGER, Screen.SOLAR_PV)),
+    NavCategory("TOOLS", R.string.nav_tools, Icons.Outlined.Widgets, listOf(Screen.UNIT_CONVERTER, Screen.LED_RESISTOR, Screen.RESISTOR_COLOR, Screen.CAPACITOR, Screen.FUSE, Screen.NEC_REFERENCE, Screen.SETTINGS))
+)
+
+@Composable
+fun AdaptiveFloatingCategoryDock(
+    screenInfo: ScreenInfo,
+    isLandscape: Boolean,
+    currentDestination: String?,
+    selectedCategory: String,
+    onCategorySelect: (NavCategory) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val activeCategoryId = remember(currentDestination, selectedCategory) {
+        if (currentDestination == Screen.DASHBOARD.name) "HOME"
+        else {
+            defaultNavCategories.firstOrNull { cat ->
+                cat.screens.any { it.name == currentDestination }
+            }?.id ?: selectedCategory
+        }
+    }
+
+    val glassBg = PremiumTheme.colors.surface.copy(alpha = 0.92f)
+    val glassBorder = PremiumTheme.colors.glass.borderColor
+    val shadowElev = PremiumElevation.Level2
+
+    if (isLandscape) {
+        val railWidth = if (screenInfo.isExpanded) 76.dp else 58.dp
+        val vertPad = if (screenInfo.isCompact) 4.dp else 8.dp
+        val innerVertPad = if (screenInfo.isCompact) 4.dp else 6.dp
+
+        Surface(
+            modifier = modifier
+                .padding(start = 10.dp, top = vertPad, bottom = vertPad)
+                .windowInsetsPadding(WindowInsets.navigationBars),
+            shape = RoundedCornerShape(24.dp),
+            color = glassBg,
+            border = BorderStroke(1.dp, glassBorder),
+            shadowElevation = shadowElev
+        ) {
+            Column(
+                modifier = Modifier
+                    .width(railWidth)
+                    .padding(vertical = innerVertPad, horizontal = 4.dp)
+                    .verticalScroll(rememberScrollState()),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically)
+            ) {
+                defaultNavCategories.forEach { category ->
+                    val isSelected = category.id == activeCategoryId
+                    DockNavItem(
+                        category = category,
+                        isSelected = isSelected,
+                        showLabel = screenInfo.isExpanded,
+                        isVertical = true,
+                        isCompact = screenInfo.isCompact,
+                        onClick = { onCategorySelect(category) }
+                    )
+                }
+            }
+        }
+    } else {
+        Box(
+            modifier = modifier
+                .fillMaxWidth()
+                .windowInsetsPadding(WindowInsets.navigationBars)
+                .padding(bottom = 10.dp, start = 14.dp, end = 14.dp),
+            contentAlignment = Alignment.BottomCenter
+        ) {
+            Surface(
+                modifier = Modifier.widthIn(max = if (screenInfo.isCompact) 420.dp else 520.dp),
+                shape = RoundedCornerShape(28.dp),
+                color = glassBg,
+                border = BorderStroke(1.dp, glassBorder),
+                shadowElevation = shadowElev
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 6.dp, vertical = 6.dp),
+                    horizontalArrangement = Arrangement.SpaceEvenly,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    defaultNavCategories.forEach { category ->
+                        val isSelected = category.id == activeCategoryId
+                        DockNavItem(
+                            category = category,
+                            isSelected = isSelected,
+                            showLabel = true,
+                            isVertical = false,
+                            isCompact = screenInfo.isCompact,
+                            onClick = { onCategorySelect(category) },
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun DockNavItem(
+    category: NavCategory,
+    isSelected: Boolean,
+    showLabel: Boolean,
+    isVertical: Boolean,
+    isCompact: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val activeBg = PremiumTheme.colors.softBlueSurface
+    val activeTint = PremiumBrandColors.ElectricalBlue
+    val inactiveTint = PremiumTheme.colors.secondaryText
+
+    val padVertical = when {
+        isVertical && isCompact -> 4.dp
+        isVertical -> 8.dp
+        else -> 6.dp
+    }
+
+    val iconSize = when {
+        isVertical && isCompact -> 20.dp
+        isVertical -> 22.dp
+        else -> 20.dp
+    }
+
+    val labelText = stringResource(category.labelRes)
+
+    Box(
+        modifier = modifier
+            .clip(RoundedCornerShape(16.dp))
+            .background(if (isSelected) activeBg else Color.Transparent)
+            .clickable(onClick = onClick)
+            .padding(
+                vertical = padVertical,
+                horizontal = if (isVertical) 6.dp else 2.dp
+            ),
+        contentAlignment = Alignment.Center
+    ) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+            Icon(
+                imageVector = category.icon,
+                contentDescription = labelText,
+                tint = if (isSelected) activeTint else inactiveTint,
+                modifier = Modifier.size(iconSize)
+            )
+            if (showLabel) {
+                Spacer(Modifier.height(2.dp))
+                Text(
+                    text = labelText,
+                    style = PremiumTheme.typography.technicalCaption,
+                    fontSize = 10.sp,
+                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                    color = if (isSelected) activeTint else inactiveTint,
+                    maxLines = 1
+                )
+            }
+        }
+    }
+}
+
+// ─── Category Launcher Panel ───────────────────────────────────────────────
+
+fun getToolsForCategory(category: NavCategory): List<Tool> {
+    return category.screens.mapNotNull { screen ->
+        allTools.firstOrNull { it.screen == screen }
+    }
+}
+
+@Composable
+fun CategoryLauncherPanel(
+    category: NavCategory,
+    screenInfo: ScreenInfo,
+    isLandscape: Boolean,
+    onToolClick: (Screen) -> Unit,
+    onClose: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val glassBg = PremiumTheme.colors.surface.copy(alpha = 0.95f)
+    val glassBorder = PremiumTheme.colors.glass.borderColor
+    val shadowElev = PremiumElevation.Level3
+
+    val useGrid = (screenInfo.isMedium || screenInfo.isExpanded) && !isLandscape
+
+    val panelWidth = when {
+        isLandscape && screenInfo.isExpanded -> 360.dp
+        isLandscape -> 280.dp
+        screenInfo.isMedium || screenInfo.isExpanded -> 480.dp
+        else -> 400.dp
+    }
+
+    val maxPanelHeight = when {
+        isLandscape -> screenInfo.heightDp * 0.85f
+        else -> screenInfo.heightDp * 0.65f
+    }
+
+    Surface(
+        modifier = modifier
+            .widthIn(max = panelWidth)
+            .fillMaxWidth(if (!isLandscape && screenInfo.isCompact) 0.92f else 1f)
+            .heightIn(max = maxPanelHeight)
+            .padding(
+                start = if (isLandscape) (if (screenInfo.isExpanded) 84.dp else 68.dp) else 0.dp,
+                bottom = if (!isLandscape) 12.dp else 0.dp
+            ),
+        shape = RoundedCornerShape(24.dp),
+        color = glassBg,
+        border = BorderStroke(1.dp, glassBorder),
+        shadowElevation = shadowElev
+    ) {
+        Crossfade(targetState = category, animationSpec = tween(180), label = "CategoryLauncherCrossfade") { currentCat ->
+            val catTools = remember(currentCat) { getToolsForCategory(currentCat) }
+            val catLabel = stringResource(currentCat.labelRes)
+            Column(
+                modifier = Modifier
+                    .padding(16.dp)
+            ) {
+                // Category Header
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Surface(
+                            shape = CircleShape,
+                            color = PremiumTheme.colors.softBlueSurface,
+                            modifier = Modifier.size(32.dp)
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                Icon(
+                                    imageVector = currentCat.icon,
+                                    contentDescription = catLabel,
+                                    tint = PremiumBrandColors.ElectricalBlue,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                            }
+                        }
+                        Spacer(Modifier.width(10.dp))
+                        Text(
+                            text = catLabel,
+                            style = PremiumTheme.typography.title,
+                            fontWeight = FontWeight.Bold,
+                            color = PremiumTheme.colors.primaryText
+                        )
+                    }
+
+                    IconButton(
+                        onClick = onClose,
+                        modifier = Modifier.size(32.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Close,
+                            contentDescription = stringResource(R.string.cd_close),
+                            tint = PremiumTheme.colors.secondaryText,
+                            modifier = Modifier.size(18.dp)
+                        )
+                    }
+                }
+
+                Divider(color = PremiumTheme.colors.border.copy(alpha = 0.5f), modifier = Modifier.padding(bottom = 12.dp))
+
+                // Tool Items List / Grid
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    if (useGrid && catTools.size > 1) {
+                        val pairs = catTools.chunked(2)
+                        pairs.forEach { pair ->
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                pair.forEach { tool ->
+                                    CategoryToolItem(
+                                        tool = tool,
+                                        isLandscape = isLandscape,
+                                        onClick = { onToolClick(tool.screen) },
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                }
+                                if (pair.size == 1) {
+                                    Spacer(Modifier.weight(1f))
+                                }
+                            }
+                        }
+                    } else {
+                        catTools.forEach { tool ->
+                            CategoryToolItem(
+                                tool = tool,
+                                isLandscape = isLandscape,
+                                onClick = { onToolClick(tool.screen) }
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun CategoryToolItem(
+    tool: Tool,
+    isLandscape: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val titleText = stringResource(tool.titleRes)
+    val subtitleText = stringResource(tool.subtitleRes)
+    Surface(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(14.dp))
+            .clickable(onClick = onClick),
+        shape = RoundedCornerShape(14.dp),
+        color = PremiumTheme.colors.softBlueSurface.copy(alpha = 0.5f),
+        border = BorderStroke(1.dp, PremiumTheme.colors.border.copy(alpha = 0.4f))
+    ) {
+        Row(
+            modifier = Modifier
+                .padding(horizontal = 12.dp, vertical = if (isLandscape) 8.dp else 10.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Surface(
+                shape = CircleShape,
+                color = PremiumTheme.colors.surface,
+                modifier = Modifier.size(32.dp)
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    Icon(
+                        imageVector = tool.icon,
+                        contentDescription = titleText,
+                        tint = PremiumBrandColors.ElectricalBlue,
+                        modifier = Modifier.size(18.dp)
+                    )
+                }
+            }
+            Spacer(Modifier.width(12.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = titleText,
+                    style = PremiumTheme.typography.title,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = PremiumTheme.colors.primaryText,
+                    maxLines = 1
+                )
+                Text(
+                    text = subtitleText,
+                    style = PremiumTheme.typography.technicalCaption,
+                    fontSize = 11.sp,
+                    color = PremiumTheme.colors.secondaryText,
+                    maxLines = 1
+                )
+            }
+            Spacer(Modifier.width(4.dp))
+            Icon(
+                imageVector = Icons.Outlined.ChevronRight,
+                contentDescription = null,
+                tint = PremiumTheme.colors.secondaryText.copy(alpha = 0.6f),
+                modifier = Modifier.size(16.dp)
+            )
+        }
+    }
+}
+

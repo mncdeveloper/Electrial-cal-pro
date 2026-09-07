@@ -1,0 +1,477 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App Metadata -->
+    <string name="app_name">Electrical Calculator Pro</string>
+    <string name="app_developer">Developed by MNC Developer</string>
+    <string name="app_version">Version 1.2.1</string>
+    <string name="app_copyright">© 2026 MNC Developer. All rights reserved.</string>
+    <string name="app_website">Website: https://www.mncdeveloper.site/</string>
+    <string name="app_email">Email: techmith99@gmail.com</string>
+    <string name="app_description">Electrical Calculator Pro is a professional-grade electrical engineering toolkit designed for electricians, engineers, and technicians.</string>
+
+    <!-- Navigation Categories -->
+    <string name="nav_home">Home</string>
+    <string name="nav_essentials">Essentials</string>
+    <string name="nav_distribution">Distribution</string>
+    <string name="nav_loads">Loads</string>
+    <string name="nav_tools">Tools</string>
+
+    <!-- Converter Categories -->
+    <string name="category_power">Power</string>
+    <string name="category_temperature">Temperature</string>
+    <string name="category_wire_area">Wire Area</string>
+    <string name="category_energy">Energy</string>
+    <string name="category_length">Length</string>
+
+    <!-- Tool Titles and Subtitles -->
+    <string name="tool_ohms_title">Ohm’s Law</string>
+    <string name="tool_ohms_subtitle">Solve V, I, R or P</string>
+    <string name="tool_voltage_drop_title">Voltage Drop</string>
+    <string name="tool_voltage_drop_subtitle">Cable loss &amp; compliance</string>
+    <string name="tool_power_title">Power</string>
+    <string name="tool_power_subtitle">Single &amp; three phase</string>
+    <string name="tool_wire_size_title">Wire Size</string>
+    <string name="tool_wire_size_subtitle">Min conductor CSA</string>
+    <string name="tool_motor_title">Motor FLA</string>
+    <string name="tool_motor_subtitle">FLC &amp; branch circuit</string>
+    <string name="tool_ev_charger_title">EV Charger</string>
+    <string name="tool_ev_charger_subtitle">EVSE load &amp; time</string>
+    <string name="tool_solar_pv_title">Solar PV</string>
+    <string name="tool_solar_pv_subtitle">Array &amp; string sizing</string>
+    <string name="tool_cable_tray_title">Cable Tray</string>
+    <string name="tool_cable_tray_subtitle">Fill percentage</string>
+    <string name="tool_conduit_fill_title">Conduit Fill</string>
+    <string name="tool_conduit_fill_subtitle">NEC Ch.9 fill calc</string>
+    <string name="tool_transformer_title">Transformer</string>
+    <string name="tool_transformer_subtitle">kVA, pri/sec, sizing</string>
+    <string name="tool_grounding_title">Grounding</string>
+    <string name="tool_grounding_subtitle">GEC &amp; EGC per NEC 250</string>
+    <string name="tool_short_circuit_title">Short-Circuit</string>
+    <string name="tool_short_circuit_subtitle">Available fault current</string>
+    <string name="tool_service_load_title">Service Load</string>
+    <string name="tool_service_load_subtitle">NEC 220 demand calc</string>
+    <string name="tool_pfc_title">PFC</string>
+    <string name="tool_pfc_subtitle">Power factor correction</string>
+    <string name="tool_unit_converter_title">Unit Converter</string>
+    <string name="tool_unit_converter_subtitle">Electrical units</string>
+    <string name="tool_nec_reference_title">NEC Reference</string>
+    <string name="tool_nec_reference_subtitle">Tables &amp; quick lookups</string>
+    <string name="tool_led_resistor_title">LED Resistor</string>
+    <string name="tool_led_resistor_subtitle">LED current limiting</string>
+    <string name="tool_resistor_color_title">Resistor Color</string>
+    <string name="tool_resistor_color_subtitle">Decode 4/5/6 bands</string>
+    <string name="tool_capacitor_title">Capacitor</string>
+    <string name="tool_capacitor_subtitle">Reactance &amp; series/parallel</string>
+    <string name="tool_fuse_title">Fuse</string>
+    <string name="tool_fuse_subtitle">Fuse sizing selector</string>
+    <string name="tool_settings_title">Settings</string>
+    <string name="tool_settings_subtitle">App preferences &amp; theme</string>
+
+    <!-- Common Actions & Buttons -->
+    <string name="action_calculate">Calculate</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_close">Close</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_share">Share</string>
+    <string name="action_save">Save</string>
+    <string name="action_show_formula">Show Formula</string>
+    <string name="action_hide_formula">Hide Formula</string>
+    <string name="action_steps">Steps</string>
+    <string name="action_hide_steps">Hide steps</string>
+    <string name="action_exit">Exit</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_back">Back</string>
+
+    <!-- Common Section Headers -->
+    <string name="header_quick_calculate">Quick Calculate</string>
+    <string name="header_pinned">Pinned</string>
+    <string name="header_safety_tips">Safety &amp; Best Practices</string>
+    <string name="header_formula">Formula</string>
+    <string name="header_variables">Variables</string>
+    <string name="header_steps">Step-by-step</string>
+    <string name="header_notes">Engineering Notes</string>
+    <string name="header_unit">Unit</string>
+    <string name="header_from_unit">From Unit</string>
+    <string name="header_to_unit">To Unit</string>
+    <string name="header_category">Category</string>
+
+    <!-- Settings Menu -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_theme_description">Customize visual appearance</string>
+    <string name="settings_theme_light">Light Mode</string>
+    <string name="settings_theme_dark">Dark Mode</string>
+    <string name="settings_theme_system">System Default</string>
+    <string name="settings_rate_app">Rate Us</string>
+    <string name="settings_rate_app_desc">Rate Electrical Calculator Pro on Play Store</string>
+    <string name="settings_share_app">Share App</string>
+    <string name="settings_share_app_desc">Share with colleagues and friends</string>
+    <string name="settings_more_apps">More Apps</string>
+    <string name="settings_more_apps_desc">Explore our engineering &amp; developer tools</string>
+    <string name="settings_about">About App</string>
+    <string name="settings_about_desc">Version, developer info &amp; license</string>
+
+    <!-- Common Options & Chips -->
+    <string name="chip_single_phase">Single-phase</string>
+    <string name="chip_three_phase">Three-phase</string>
+    <string name="chip_copper">Copper</string>
+    <string name="chip_aluminum">Aluminum</string>
+
+    <!-- Status Levels -->
+    <string name="status_pass">PASS</string>
+    <string name="status_warning">WARNING</string>
+    <string name="status_error">ERROR</string>
+
+    <!-- Messages & Search -->
+    <string name="msg_search_placeholder">Search tools, formulas…</string>
+    <string name="msg_search_placeholder_short">Search…</string>
+    <string name="msg_no_results">No results found</string>
+    <string name="msg_enter_values">Enter values</string>
+
+    <!-- Exit Dialog -->
+    <string name="dialog_exit_title">Exit Electrical Calculator Pro?</string>
+    <string name="dialog_exit_message">Are you sure you want to exit?</string>
+
+    <!-- Accessibility Content Descriptions -->
+    <string name="cd_search">Search</string>
+    <string name="cd_clear_search">Clear search</string>
+    <string name="cd_close">Close</string>
+    <string name="cd_back">Back</string>
+    <string name="cd_dark_mode">Dark Mode</string>
+    <string name="cd_version">Version</string>
+    <string name="cd_copy">Copy</string>
+    <string name="cd_share">Share</string>
+    <string name="cd_save">Save</string>
+    <string name="cd_logo">Electrical Calculator Pro</string>
+
+    <!-- Safety Tips -->
+    <string name="safety_tip_1">Always verify the circuit is de-energized before working.</string>
+    <string name="safety_tip_2">Follow lockout/tagout procedures for all high-energy equipment.</string>
+    <string name="safety_tip_3">Wear voltage-rated gloves and arc-rated clothing.</string>
+    <string name="safety_tip_4">Maintain safe distances per NFPA 70E approach boundaries.</string>
+    <string name="safety_tip_5">Use one hand in your pocket when measuring live circuits.</string>
+
+    <!-- Section Headers (Batch 1) -->
+    <string name="header_input_parameters">INPUT PARAMETERS</string>
+    <string name="header_calculated_result">CALCULATED RESULT</string>
+    <string name="header_technical_reference">TECHNICAL REFERENCE</string>
+
+    <!-- Common Input Labels (Batch 1) -->
+    <string name="label_voltage">Voltage</string>
+    <string name="label_current">Current</string>
+    <string name="label_resistance">Resistance</string>
+    <string name="label_power">Power</string>
+    <string name="label_system_voltage">System voltage</string>
+    <string name="label_load_current">Load current</string>
+    <string name="label_one_way_distance">One-way distance</string>
+    <string name="label_conductor_area">Conductor area</string>
+    <string name="label_max_drop_pct">Max. drop %</string>
+
+    <!-- Common Messages & Prompts (Batch 1) -->
+    <string name="msg_enter_two_values">Enter any two values</string>
+    <string name="msg_enter_all_values">Enter all values</string>
+    <string name="msg_enter_valid_inputs">Enter valid inputs</string>
+
+    <!-- Ohm's Law Specific -->
+    <string name="ohms_hero_subtitle">Enter any two quantities; VoltCalc solves the rest.</string>
+    <string name="ohms_result_title">Calculated result</string>
+    <string name="ohms_result_note">V = I × R  •  P = V × I</string>
+    <string name="ohms_reason">Ohm’s Law: V = I × R. The derived power formulas P = V²/R and P = I²R follow from combining P = V × I with V = I × R. These relationships hold for purely resistive circuits (DC or AC with unity power factor).</string>
+    <string name="ohms_formula_explanation">Ohm\'s Law relates voltage, current, and resistance in electrical circuits.</string>
+    <string name="ohms_var_v">Voltage (Volts)</string>
+    <string name="ohms_var_i">Current (Amperes)</string>
+    <string name="ohms_var_r">Resistance (Ohms Ω)</string>
+    <string name="ohms_var_p">Power (Watts)</string>
+    <string name="ohms_ref_title">Ohm’s Law &amp; Power — Reference</string>
+    <string name="ohms_ref_text_1">Ohm’s Law states that the current through a conductor between two points is directly proportional to the voltage. This is true for many materials over a wide range of voltages and currents, and the resistance and conductance of electronic components made from these materials remain constant.</string>
+    <string name="ohms_ref_text_2">Ohm’s Law is true for circuits that contain only resistive elements (no capacitors or inductors), regardless of whether the driving voltage or current is constant (DC) or time-varying (AC).</string>
+    <string name="ohms_ref_wheel_header">Formula Wheel</string>
+    <string name="ohms_ref_text_3">In purely resistive circuits, Joule’s Law (P = I²R) combines with Ohm’s Law to produce these alternative power expressions.</string>
+
+    <!-- Voltage Drop Specific -->
+    <string name="voltage_drop_hero_subtitle">Copper &amp; aluminum, 1φ &amp; 3φ. Per NEC 210.19(A) inf. note.</string>
+    <string name="voltage_drop_status_pass">PASS — Within 3% target (NEC)</string>
+    <string name="voltage_drop_status_warning">WARNING — Within 5% total (NEC)</string>
+    <string name="voltage_drop_status_error">ALERT — Exceeds 5% drop limit</string>
+    <string name="voltage_drop_result_title">Estimated voltage drop (75°C operating)</string>
+    <string name="voltage_drop_note_pass">Within 3% target (NEC) at 75°C</string>
+    <string name="voltage_drop_note_warning">Within 5% total (NEC) at 75°C</string>
+    <string name="voltage_drop_note_error">Exceeds 5% — increase conductor size</string>
+    <string name="voltage_drop_formula_explanation">Voltage drop calculation based on NEC 210.19(A) at 75°C conductor operating temperature.</string>
+    <string name="voltage_drop_var_i">Load current</string>
+    <string name="voltage_drop_var_rho">Resistivity at 75°C</string>
+    <string name="voltage_drop_var_k">Phase constant</string>
+    <string name="voltage_drop_var_l">Distance</string>
+    <string name="voltage_drop_var_a">Area</string>
+    <string name="voltage_drop_chart_label">Voltage Drop</string>
+    <string name="voltage_drop_ref_title">Reference — Voltage Drop &amp; Cable Selection</string>
+    <string name="voltage_drop_ref_text_1">When electrical current moves through a wire, it encounters contrary pressure (impedance in AC, resistance in DC). Voltage drop is the electrical potential loss caused by this pressure. Excessive drop can cause lights to flicker, heaters to perform poorly, and motors to overheat.</string>
+    <string name="voltage_drop_ref_highlight">Recommended: Voltage drop should be less than 5% under full load. This can be achieved by selecting the right wire size and minimizing extension cord use.</string>
+    <string name="voltage_drop_ref_causes_header">Four major causes of voltage drop:</string>
+    <string name="voltage_drop_ref_cause_1">1. Material — Copper has lower resistivity than aluminum, resulting in less drop for the same size.</string>
+    <string name="voltage_drop_ref_cause_2">2. Wire size — Larger diameter conductors have less resistance. In AWG, every 3-gauge decrease doubles cross-sectional area; every 6-gauge decrease doubles diameter.</string>
+    <string name="voltage_drop_ref_cause_3">3. Length — Shorter wires produce less drop. Drop becomes significant on long runs (outbuildings, well pumps).</string>
+    <string name="voltage_drop_ref_cause_4">4. Current — Higher load current increases drop proportionally (Vd ∝ I).</string>
+    <string name="voltage_drop_ref_ampacity_notes">Ampacity factors: Bundling cables increases heat, reducing ampacity and increasing voltage drop. Ambient temperature also affects ampacity (NEC Table 310.15(B)(1)). Cable selection must ensure adequate current-carrying capacity without overheating under worst-case conditions, and provide proper earthing for fault protection per NEC 250.</string>
+    <string name="voltage_drop_ref_awg_notes">Typical AWG sizes: 18 AWG (0.82 mm²), 16 (1.3), 14 (2.1), 12 (3.3), 10 (5.3), 8 (8.4), 6 (13.3), 4 (21.2), 3 (26.7), 2 (33.6), 1 (42.4), 1/0 (53.5), 2/0 (67.4), 3/0 (85.0), 4/0 (107.2). Larger AWG numbers = smaller wire.</string>
+
+    <!-- Power Calculator Specific -->
+    <string name="power_hero_subtitle">Unity PF, 1φ &amp; 3φ. Also converts between W, kW, BTU/h, and HP.</string>
+    <string name="power_result_title">Calculated value</string>
+    <string name="power_formula_explanation">Power calculation for %1$s circuits at unity power factor.</string>
+    <string name="power_var_p">Power (Watts)</string>
+    <string name="power_var_v">Voltage (Volts)</string>
+    <string name="power_var_i">Current (Amperes)</string>
+    <string name="power_var_k">Phase factor (1 for 1φ, √3 for 3φ)</string>
+    <string name="power_ref_title">Reference — Electrical Units &amp; Appliance Power</string>
+    <string name="power_ref_intro">Power is the rate of energy transfer. 1 watt = 1 joule per second. Energy (E) and power (P) relate through time: E = P × t. Kilowatt-hours (kWh) measure energy used — the basis for electricity billing.</string>
+    <string name="power_ref_conversions_header">Unit conversions:</string>
+    <string name="power_ref_appliances_header">Typical appliance wattages (estimates):</string>
+
+    <!-- Wire Size Specific -->
+    <string name="wire_size_hero_subtitle">Min conductor CSA based on voltage drop.</string>
+    <string name="wire_size_status_error">ALERT — Load exceeds conductor ampacity</string>
+    <string name="wire_size_status_warning">WARNING — Drop exceeds %1$s%% target</string>
+    <string name="wire_size_status_pass">PASS — Ampacity &amp; drop target met</string>
+    <string name="wire_size_result_title">Recommended conductor</string>
+    <string name="wire_size_var_k">Phase factor (2 for 1φ, √3 for 3φ)</string>
+    <string name="wire_size_var_rho">Resistivity (%1$s Ω·mm²/m)</string>
+    <string name="wire_size_var_i">Current (%1$s A)</string>
+    <string name="wire_size_var_l">Distance (%1$s m)</string>
+    <string name="wire_size_var_vd">Allowable drop (%1$s V)</string>
+    <string name="wire_size_formula_explanation">Minimum required conductor cross-sectional area (CSA) based on allowable voltage drop.</string>
+
+    <!-- Motor FLA Specific -->
+    <string name="motor_hero_subtitle">Full-load current, HP/kW conversion.</string>
+    <string name="motor_label_power">Motor power</string>
+    <string name="motor_label_efficiency">Efficiency</string>
+    <string name="motor_label_pf">Power factor</string>
+    <string name="motor_result_title">Full-load current &amp; rating</string>
+    <string name="motor_formula_explanation">Full-load current calculation for %1$s AC motors per NEC Chapter 430.</string>
+    <string name="motor_var_p">Power (Watts)</string>
+    <string name="motor_var_v">Voltage (Volts)</string>
+    <string name="motor_var_eff">Efficiency (η)</string>
+    <string name="motor_var_pf">Power factor (PF)</string>
+    <string name="motor_var_k">Phase factor (1 for 1φ, √3 for 3φ)</string>
+
+    <!-- EV Charger Specific -->
+    <string name="ev_charger_hero_subtitle">EVSE load, energy, and charge time. Per NEC 625.42.</string>
+    <string name="ev_charger_label_rating">Charger rating</string>
+    <string name="ev_charger_label_supply_voltage">Supply voltage</string>
+    <string name="ev_charger_label_charge_time">Charge time</string>
+    <string name="ev_charger_label_battery_capacity">Battery capacity</string>
+    <string name="ev_charger_result_title">Charging power</string>
+    <string name="ev_charger_reason_default">NEC 625.42 requires EVSE to be considered a continuous load (125% derating).</string>
+    <string name="ev_charger_formula_explanation">EVSE continuous load power and charging time calculation per NEC 625.42.</string>
+    <string name="ev_charger_var_p">Power (kW)</string>
+    <string name="ev_charger_var_v">Voltage (Volts)</string>
+    <string name="ev_charger_var_i">Current (Amperes)</string>
+    <string name="ev_charger_var_k">Phase factor (1 for 1φ, √3 for 3φ)</string>
+
+    <!-- Solar PV Specific -->
+    <string name="solar_pv_hero_subtitle">Array sizing per NEC 690.7 &amp; 690.8.</string>
+    <string name="solar_pv_label_panel_wattage">Panel wattage</string>
+    <string name="solar_pv_label_num_panels">Number of panels</string>
+    <string name="solar_pv_label_voc">Voc (open-circuit)</string>
+    <string name="solar_pv_label_vmp">Vmp (max power)</string>
+    <string name="solar_pv_label_inverter_v">Inverter max input V</string>
+    <string name="solar_pv_label_voc_temp">Voc temp coefficient</string>
+    <string name="solar_pv_label_min_temp">Min. ambient temp</string>
+    <string name="solar_pv_result_title">Array size &amp; voltage</string>
+    <string name="solar_pv_reason_default">NEC 690.7 requires voltage correction for min temperature. NEC 690.8 requires 125% continuous current rating.</string>
+    <string name="solar_pv_formula_explanation">Solar PV string and array sizing per NEC 690.7 temperature correction guidelines.</string>
+    <string name="solar_pv_var_ptotal">Total array power</string>
+    <string name="solar_pv_var_voc_max">Temperature-corrected Voc</string>
+    <string name="solar_pv_var_n">Panel count</string>
+    <string name="solar_pv_var_beta">Temp coefficient</string>
+
+    <!-- Cable Tray Specific -->
+    <string name="cable_tray_hero_subtitle">Fill percentage per NEC 392.22.</string>
+    <string name="cable_tray_label_width">Tray width</string>
+    <string name="cable_tray_label_depth">Tray depth</string>
+    <string name="cable_tray_label_num_cables">Number of cables</string>
+    <string name="cable_tray_label_diameter">Cable diameter</string>
+    <string name="cable_tray_status_pass">PASS — Within NEC limit</string>
+    <string name="cable_tray_status_error">ALERT — Exceeds 50% fill limit</string>
+    <string name="cable_tray_result_title">Cable tray fill</string>
+    <string name="cable_tray_formula_explanation">Cable tray fill percentage calculation per NEC 392.22.</string>
+    <string name="cable_tray_var_n">Number of cables</string>
+    <string name="cable_tray_var_r">Cable radius (mm)</string>
+    <string name="cable_tray_var_w">Tray width (mm)</string>
+    <string name="cable_tray_var_d">Tray depth (mm)</string>
+
+    <!-- Conduit Fill Specific -->
+    <string name="conduit_fill_hero_subtitle">NEC Chapter 9 — Conduit &amp; wire area fill.</string>
+    <string name="conduit_fill_label_type">Conduit type</string>
+    <string name="conduit_fill_label_insulation">Wire insulation</string>
+    <string name="conduit_fill_label_trade_size">Trade size</string>
+    <string name="conduit_fill_label_conductors">Number of conductors</string>
+    <string name="conduit_fill_label_conductor_size">Conductor size</string>
+    <string name="conduit_fill_status_pass">PASS — Within NEC limit</string>
+    <string name="conduit_fill_status_error">ALERT — Conduit overfilled</string>
+    <string name="conduit_fill_result_title">Conduit fill</string>
+
+    <!-- Transformer Sizing Specific -->
+    <string name="transformer_hero_subtitle">kVA sizing, pri/sec current, fault current.</string>
+    <string name="transformer_label_kva">kVA rating</string>
+    <string name="transformer_label_pri_v">Primary voltage</string>
+    <string name="transformer_label_sec_v">Secondary voltage</string>
+    <string name="transformer_label_impedance">Impedance</string>
+    <string name="transformer_result_title">%1$s transformer ratings</string>
+    <string name="transformer_formula_explanation">Transformer primary/secondary FLC and available short-circuit current calculation per NEC 450.3.</string>
+
+    <!-- Grounding &amp; Bonding Specific -->
+    <string name="grounding_hero_subtitle">GEC per NEC 250.66, EGC per NEC 250.122.</string>
+    <string name="grounding_label_service_rating">Service rating</string>
+    <string name="grounding_label_ocpd_rating">OCPD rating</string>
+    <string name="grounding_gec_title">Grounding Electrode Conductor (GEC)</string>
+    <string name="grounding_egc_title">Equipment Grounding Conductor (EGC)</string>
+    <string name="grounding_gec_reason">NEC 250.66: Grounding electrode conductor sized by largest service-entrance conductor.</string>
+    <string name="grounding_egc_reason">NEC 250.122: Equipment grounding conductor sized by overcurrent device rating.</string>
+
+    <!-- Short-Circuit Current Specific -->
+    <string name="short_circuit_hero_subtitle">Available fault current per NEC 110.24.</string>
+    <string name="short_circuit_label_transformer_kva">Transformer kVA</string>
+    <string name="short_circuit_label_secondary_v">Secondary V</string>
+    <string name="short_circuit_label_impedance">Impedance</string>
+    <string name="short_circuit_label_distance">Distance to panel</string>
+    <string name="short_circuit_xfmr_title">Fault Current at Transformer Terminals</string>
+    <string name="short_circuit_panel_title">Available Fault Current at Main Panel</string>
+    <string name="short_circuit_xfmr_reason">NEC 110.24 requires field marking of available fault current. For service equipment, label must be legible and durable.</string>
+    <string name="short_circuit_panel_reason">Point-to-point fault calculation incorporating conductor impedance.</string>
+    <string name="short_circuit_formula_explanation">Point-to-point available short-circuit current calculation per NEC 110.24.</string>
+    <string name="short_circuit_var_xfmr">Fault current at transformer</string>
+    <string name="short_circuit_var_flc">Secondary full-load current</string>
+    <string name="short_circuit_var_imp">Transformer impedance</string>
+
+    <!-- Service Load Specific -->
+    <string name="service_load_hero_subtitle">NEC 220.82 optional method for dwellings.</string>
+    <string name="service_load_label_living_area">Living area</string>
+    <string name="service_load_label_small_appliance">2 small-appliance circuits (3,000 VA)</string>
+    <string name="service_load_label_laundry">Laundry circuit (1,500 VA)</string>
+    <string name="service_load_label_range">Range / oven</string>
+    <string name="service_load_label_dryer">Clothes dryer</string>
+    <string name="service_load_label_ac">Central A/C</string>
+    <string name="service_load_label_ac_size">A/C size</string>
+    <string name="service_load_label_heat">Electric heat</string>
+    <string name="service_load_label_heat_size">Heat size</string>
+    <string name="service_load_result_title">Minimum service rating</string>
+    <string name="service_load_reason">NEC 220.82 optional calculation for dwelling units. 3 VA/sq ft general lighting, 35% demand factor on excess over 3,000 VA. HVAC sized by larger of heat or A/C per NEC 220.60.</string>
+
+    <!-- PFC Specific -->
+    <string name="pfc_hero_subtitle">Required capacitor bank size per NEC 460.</string>
+    <string name="pfc_label_load_power">Load power</string>
+    <string name="pfc_label_current_pf">Current PF</string>
+    <string name="pfc_label_target_pf">Target PF</string>
+    <string name="pfc_result_title">Required correction</string>
+    <string name="pfc_reason_default">Power factor correction reduces reactive current, lowers losses, and may avoid utility penalties. Standard capacitor banks come in discrete sizes.</string>
+
+    <!-- NEC Reference Specific -->
+    <string name="nec_reference_hero_subtitle">Common tables for field use.</string>
+    <string name="nec_reference_header_tables">CODE REFERENCE TABLES</string>
+    <string name="nec_reference_card_310_16">NEC 310.16 — Conductor Ampacities (75°C Column)</string>
+    <string name="nec_reference_card_250_66">NEC 250.66 — Grounding Electrode Conductor (GEC - Cu)</string>
+    <string name="nec_reference_card_250_122">NEC 250.122 — Equipment Grounding Conductor (EGC - Cu)</string>
+    <string name="nec_reference_card_430_250">NEC 430.250 — 3φ Motor FLC (460V)</string>
+
+    <!-- Capacitor &amp; Reactance Specific -->
+    <string name="capacitor_hero_subtitle">Reactance &amp; Series/Parallel calculations</string>
+    <string name="capacitor_mode_reactance">Reactance Xc</string>
+    <string name="capacitor_mode_series_parallel">Series / Parallel</string>
+    <string name="capacitor_label_capacitance">Capacitance</string>
+    <string name="capacitor_label_frequency">Frequency</string>
+    <string name="capacitor_label_cap_a">Capacitor A</string>
+    <string name="capacitor_label_cap_b">Capacitor B</string>
+    <string name="capacitor_mode_series">Series</string>
+    <string name="capacitor_mode_parallel">Parallel</string>
+    <string name="capacitor_warn_cap_gt_zero">Capacitance must be greater than zero</string>
+    <string name="capacitor_warn_freq_gt_zero">Frequency must be greater than zero</string>
+    <string name="capacitor_warn_cap_a_gt_zero">Capacitor A must be greater than zero</string>
+    <string name="capacitor_warn_cap_b_gt_zero">Capacitor B must be greater than zero</string>
+    <string name="capacitor_result_reactance">Capacitive Reactance</string>
+    <string name="capacitor_result_eq_series">Equivalent Capacitance (Series)</string>
+    <string name="capacitor_result_eq_parallel">Equivalent Capacitance (Parallel)</string>
+    <string name="capacitor_reason_reactance">Capacitive reactance decreases as frequency or capacitance increases.</string>
+    <string name="capacitor_reason_series">In series, Ceq = (C1 × C2) / (C1 + C2).</string>
+    <string name="capacitor_reason_parallel">In parallel, Ceq = C1 + C2.</string>
+    <string name="capacitor_formula_explanation_reactance">Capacitive reactance decreases as frequency or capacitance increases. At DC (f = 0), a capacitor acts as an open circuit (infinite Xc). At very high frequencies, it approaches a short circuit.</string>
+    <string name="capacitor_formula_explanation_series">In series, the total capacitance is always less than the smallest capacitor.</string>
+    <string name="capacitor_formula_explanation_parallel">In parallel, capacitances add directly as effective plate area increases.</string>
+
+    <!-- Fuse Rating Specific -->
+    <string name="fuse_hero_subtitle">Recommend proper fuse size for your load</string>
+    <string name="fuse_label_load_current">Load Current</string>
+    <string name="fuse_unit_amps">A (Amps)</string>
+    <string name="fuse_unit_milliamps">mA (Milliamps)</string>
+    <string name="fuse_label_load_type">Load Type</string>
+    <string name="fuse_warn_undersized">Warning: Fuse is undersized — load (%1$s A) exceeds fuse rating (%2$s A)</string>
+    <string name="fuse_warn_oversized">Warning: Fuse may be oversized (%1$s%% of load) — consider a tighter rating</string>
+    <string name="fuse_result_recommended">Recommended Fuse Size</string>
+    <string name="fuse_result_next_higher">Next Standard Fuse Size</string>
+    <string name="fuse_note_next_higher">Alternative higher standard rating</string>
+    <string name="fuse_result_safety_margin">Safety Margin</string>
+    <string name="fuse_reason_recommended">Standard fuse rating selected to accommodate load current and starting inrush multiplier.</string>
+    <string name="fuse_formula_explanation">NEC recommends fuses at 125% of continuous load. Motor loads may need up to 175% for starting current. Always select a standard fuse size at or above the calculated minimum rating.</string>
+    <string name="fuse_type_continuous">Continuous Load (125%)</string>
+    <string name="fuse_type_motor_starting">Motor Starting (150%)</string>
+    <string name="fuse_type_lighting">Lighting (125%)</string>
+    <string name="fuse_type_electronics">Electronics (110%)</string>
+    <string name="fuse_type_motor_heavy">Motor Heavy Duty (175%)</string>
+    <string name="fuse_type_transformer">Transformer Inrush (125%)</string>
+    <string name="fuse_type_control">Control Circuit (150%)</string>
+
+    <!-- LED Resistor Specific -->
+    <string name="led_resistor_hero_subtitle">Calculate resistor value and minimum wattage required for LEDs</string>
+    <string name="led_resistor_label_supply">Supply Voltage</string>
+    <string name="led_resistor_label_fwd">LED Forward V</string>
+    <string name="led_resistor_label_current">Target LED Current</string>
+    <string name="led_resistor_label_series">LEDs in Series</string>
+    <string name="led_resistor_warn_supply_gt_fwd">Supply voltage must be greater than LED forward voltage</string>
+    <string name="led_resistor_warn_current_gt_100ma">Current exceeds 100 mA — verify LED rating</string>
+    <string name="led_resistor_warn_resistance_lt_10">Very small resistance — verify wiring and LED configuration</string>
+    <string name="led_resistor_result_resistance">Required Resistance</string>
+    <string name="led_resistor_result_power">Power Dissipation</string>
+    <string name="led_resistor_result_circuit_current">Circuit Current</string>
+    <string name="led_resistor_result_efficiency">Efficiency</string>
+    <string name="led_resistor_result_vr">Vr (Resistor)</string>
+    <string name="led_resistor_result_vleds">VLEDs (Total)</string>
+    <string name="led_resistor_reason_resistance">Minimum calculated resistance to limit LED forward current.</string>
+    <string name="led_resistor_reason_power">Select a resistor wattage rating higher than actual dissipation.</string>
+    <string name="led_resistor_formula_explanation">The resistor limits current through the LED. Always choose the next standard resistor wattage rating above the calculated power dissipation for reliability.</string>
+
+    <!-- Resistor Color Specific -->
+    <string name="resistor_color_hero_subtitle">Decode 4, 5, or 6 band resistors</string>
+    <string name="resistor_color_header_select">SELECT BANDS &amp; COLORS</string>
+    <string name="resistor_color_label_band1">1st Band</string>
+    <string name="resistor_color_label_band2">2nd Band</string>
+    <string name="resistor_color_label_band3">3rd Band</string>
+    <string name="resistor_color_label_multiplier">Multiplier</string>
+    <string name="resistor_color_label_tolerance">Tolerance</string>
+    <string name="resistor_color_label_temp_coeff">Temp. Coeff.</string>
+    <string name="resistor_color_result_title">Resistance</string>
+    <string name="resistor_color_label_min">Min</string>
+    <string name="resistor_color_label_max">Max</string>
+    <string name="resistor_color_formula_explanation">Resistor color codes use a standard where each color represents a digit or multiplier. The first bands are the significant digits, then the multiplier, then tolerance. A wider gap between multiplier and tolerance bands indicates the reading direction. 6-band resistors add a temperature coefficient band.</string>
+
+    <!-- Resistor Color Names (User-Visible Labels) -->
+    <string name="color_none">None</string>
+    <string name="color_pink">Pink</string>
+    <string name="color_silver">Silver</string>
+    <string name="color_gold">Gold</string>
+    <string name="color_black">Black</string>
+    <string name="color_brown">Brown</string>
+    <string name="color_red">Red</string>
+    <string name="color_orange">Orange</string>
+    <string name="color_yellow">Yellow</string>
+    <string name="color_green">Green</string>
+    <string name="color_blue">Blue</string>
+    <string name="color_violet">Violet</string>
+    <string name="color_grey">Grey</string>
+    <string name="color_white">White</string>
+
+    <!-- Unit Converter Specific -->
+    <string name="unit_converter_header_select_units">SELECT CATEGORY &amp; UNITS</string>
+    <string name="unit_converter_label_value">Value</string>
+    <string name="unit_converter_msg_enter_value">Enter a value to convert</string>
+    <string name="unit_converter_result_title">Conversion result</string>
+</resources>

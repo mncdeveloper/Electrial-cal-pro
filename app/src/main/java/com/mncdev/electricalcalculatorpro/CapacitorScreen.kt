@@ -13,6 +13,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kotlin.math.PI
@@ -51,35 +52,40 @@ fun CapacitorScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
 
     val reactanceFormatted = reactance?.let { UnitConverter.formatResistance(it) } ?: ""
 
+    val warnCapGtZero = stringResource(R.string.capacitor_warn_cap_gt_zero)
+    val warnFreqGtZero = stringResource(R.string.capacitor_warn_freq_gt_zero)
+    val warnCapAGtZero = stringResource(R.string.capacitor_warn_cap_a_gt_zero)
+    val warnCapBGtZero = stringResource(R.string.capacitor_warn_cap_b_gt_zero)
+
     val warnings = buildList {
-        if (capacitanceF != null && capacitanceF <= 0) add("Capacitance must be greater than zero")
-        if (frequencyHz != null && frequencyHz <= 0) add("Frequency must be greater than zero")
-        if (capA != null && capA <= 0) add("Capacitor A must be greater than zero")
-        if (capB != null && capB <= 0) add("Capacitor B must be greater than zero")
+        if (capacitanceF != null && capacitanceF <= 0) add(warnCapGtZero)
+        if (frequencyHz != null && frequencyHz <= 0) add(warnFreqGtZero)
+        if (capA != null && capA <= 0) add(warnCapAGtZero)
+        if (capB != null && capB <= 0) add(warnCapBGtZero)
     }
 
     UniversalCalculatorShell(
         hero = {
             HeroHeader(
                 icon = Icons.Outlined.DoubleArrow,
-                title = "Capacitor",
-                subtitle = "Reactance & Series/Parallel calculations",
+                title = stringResource(R.string.tool_capacitor_title),
+                subtitle = stringResource(R.string.capacitor_hero_subtitle),
                 color = PremiumBrandColors.ElectricalBlue
             )
         },
         inputs = {
             InputSection(
-                title = "INPUT PARAMETERS",
+                title = stringResource(R.string.header_input_parameters),
                 action = { StarButton(Screen.CAPACITOR.name, prefs) }
             ) {
                 SegmentSelector(
-                    options = listOf("Reactance Xc", "Series / Parallel"),
+                    options = listOf(stringResource(R.string.capacitor_mode_reactance), stringResource(R.string.capacitor_mode_series_parallel)),
                     selectedIndex = if (isReactance) 0 else 1,
                     onSelect = { vm.capMode = (it == 1) }
                 )
 
                 if (isReactance) {
-                    PremiumInput("Capacitance", vm.capValue, { vm.capValue = it }, "")
+                    PremiumInput(stringResource(R.string.capacitor_label_capacitance), vm.capValue, { vm.capValue = it }, "")
                     UnitSelector(
                         selected = vm.capUnit,
                         options = CapacitanceUnit.entries.indices.toList(),
@@ -87,7 +93,7 @@ fun CapacitorScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
                         onSelect = { vm.capUnit = it }
                     )
 
-                    PremiumInput("Frequency", vm.capFreq, { vm.capFreq = it }, "")
+                    PremiumInput(stringResource(R.string.capacitor_label_frequency), vm.capFreq, { vm.capFreq = it }, "")
                     UnitSelector(
                         selected = vm.capFreqUnit,
                         options = FrequencyUnit.entries.indices.toList(),
@@ -95,8 +101,8 @@ fun CapacitorScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
                         onSelect = { vm.capFreqUnit = it }
                     )
                 } else {
-                    PremiumInput("Capacitor A", vm.capA, { vm.capA = it }, "")
-                    PremiumInput("Capacitor B", vm.capB, { vm.capB = it }, "")
+                    PremiumInput(stringResource(R.string.capacitor_label_cap_a), vm.capA, { vm.capA = it }, "")
+                    PremiumInput(stringResource(R.string.capacitor_label_cap_b), vm.capB, { vm.capB = it }, "")
                     UnitSelector(
                         selected = vm.capUnitAB,
                         options = CapacitanceUnit.entries.indices.toList(),
@@ -105,7 +111,7 @@ fun CapacitorScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
                     )
 
                     SegmentSelector(
-                        options = listOf("Series", "Parallel"),
+                        options = listOf(stringResource(R.string.capacitor_mode_series), stringResource(R.string.capacitor_mode_parallel)),
                         selectedIndex = if (vm.capSeries) 0 else 1,
                         onSelect = { vm.capSeries = (it == 0) }
                     )
@@ -121,21 +127,21 @@ fun CapacitorScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
             }
         },
         results = {
-            ResultSection(title = "CALCULATED RESULT") {
+            ResultSection(title = stringResource(R.string.header_calculated_result)) {
                 if (isReactance) {
                     GlassResult(
-                        title = "Capacitive Reactance",
-                        value = if (reactance != null && reactance.isFinite()) "${fmt(reactance)} Ω" else "Enter valid inputs",
+                        title = stringResource(R.string.capacitor_result_reactance),
+                        value = if (reactance != null && reactance.isFinite()) "${fmt(reactance)} Ω" else stringResource(R.string.msg_enter_valid_inputs),
                         note = reactanceFormatted,
-                        reason = "Capacitive reactance decreases as frequency or capacitance increases.",
+                        reason = stringResource(R.string.capacitor_reason_reactance),
                         accent = PremiumBrandColors.ElectricalBlue
                     )
                 } else {
                     GlassResult(
-                        title = if (vm.capSeries) "Equivalent Capacitance (Series)" else "Equivalent Capacitance (Parallel)",
-                        value = if (eqCapacitance != null) UnitConverter.formatCapacitance(eqCapacitance) else "Enter valid inputs",
+                        title = if (vm.capSeries) stringResource(R.string.capacitor_result_eq_series) else stringResource(R.string.capacitor_result_eq_parallel),
+                        value = if (eqCapacitance != null) UnitConverter.formatCapacitance(eqCapacitance) else stringResource(R.string.msg_enter_valid_inputs),
                         note = "C1 = ${UnitConverter.formatCapacitance(capA ?: 0.0)}  •  C2 = ${UnitConverter.formatCapacitance(capB ?: 0.0)}",
-                        reason = if (vm.capSeries) "In series, Ceq = (C1 × C2) / (C1 + C2)." else "In parallel, Ceq = C1 + C2.",
+                        reason = if (vm.capSeries) stringResource(R.string.capacitor_reason_series) else stringResource(R.string.capacitor_reason_parallel),
                         accent = PremiumBrandColors.ElectricalBlue
                     )
                 }
@@ -156,7 +162,7 @@ fun CapacitorScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
                         "Xc = 1 / ${fmt(2.0 * PI * (frequencyHz ?: 0.0) * (capacitanceF ?: 0.0))}",
                         "Xc = $reactanceFormatted"
                     ),
-                    explanation = "Capacitive reactance decreases as frequency or capacitance increases. At DC (f = 0), a capacitor acts as an open circuit (infinite Xc). At very high frequencies, it approaches a short circuit."
+                    explanation = stringResource(R.string.capacitor_formula_explanation_reactance)
                 )
             }
         } else if (!isReactance && eqCapacitance != null) {
@@ -180,9 +186,9 @@ fun CapacitorScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
                         "Ceq = ${UnitConverter.formatCapacitance(eqCapacitance)}"
                     ),
                     explanation = if (vm.capSeries)
-                        "In series, the total capacitance is always less than the smallest capacitor."
+                        stringResource(R.string.capacitor_formula_explanation_series)
                     else
-                        "In parallel, capacitances add directly as effective plate area increases."
+                        stringResource(R.string.capacitor_formula_explanation_parallel)
                 )
             }
         } else null

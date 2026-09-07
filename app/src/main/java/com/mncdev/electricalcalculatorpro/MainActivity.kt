@@ -2,10 +2,17 @@ package com.mncdev.electricalcalculatorpro
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.compose.ui.res.stringResource
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.EaseInOutCubic
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -21,6 +28,7 @@ import androidx.compose.foundation.shape.CircleShape
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
@@ -371,196 +379,206 @@ private fun VoltCalcNavHost(
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = navBackStackEntry?.destination
     var showExitDialog by remember { mutableStateOf(false) }
-    var drawerOpen by remember { mutableStateOf(false) }
+    var selectedCategory by remember { mutableStateOf("HOME") }
+    var activeLauncherCategory by remember { mutableStateOf<NavCategory?>(null) }
     val screenInfo = rememberScreenInfo()
 
     val isRoot = currentDestination?.route == Screen.DASHBOARD.name
     val currentLabel = currentDestination?.route?.replace("_", " ")?.lowercase()?.replaceFirstChar { it.uppercase() } ?: "Home"
 
-    val drawerItems = listOf(
-        "Essentials" to listOf(
-            Screen.DASHBOARD to Icons.Outlined.Home,
-            Screen.OHMS to Icons.Outlined.Bolt,
-            Screen.VOLTAGE_DROP to Icons.Outlined.ElectricBolt,
-            Screen.POWER to Icons.Outlined.Power,
-            Screen.WIRE_SIZE to Icons.Outlined.Cable,
-            Screen.MOTOR to Icons.Outlined.SettingsInputComponent
-        ),
-        "Distribution" to listOf(
-            Screen.CABLE_TRAY to Icons.Outlined.ViewInAr,
-            Screen.CONDUIT_FILL to Icons.Outlined.Build,
-            Screen.TRANSFORMER to Icons.Outlined.Transform,
-            Screen.GROUNDING to Icons.Outlined.OfflineBolt,
-            Screen.SHORT_CIRCUIT to Icons.Outlined.Warning
-        ),
-        "Loads & Specialty" to listOf(
-            Screen.SERVICE_LOAD to Icons.Outlined.AccountTree,
-            Screen.PFC to Icons.Outlined.BatteryChargingFull,
-            Screen.EV_CHARGER to Icons.Outlined.ElectricCar,
-            Screen.SOLAR_PV to Icons.Outlined.SolarPower
-        ),
-        "Tools & Reference" to listOf(
-            Screen.UNIT_CONVERTER to Icons.Outlined.SwapHoriz,
-            Screen.LED_RESISTOR to Icons.Outlined.Lightbulb,
-            Screen.RESISTOR_COLOR to Icons.Outlined.Palette,
-            Screen.CAPACITOR to Icons.Outlined.DoubleArrow,
-            Screen.FUSE to Icons.Outlined.Shield,
-            Screen.NEC_REFERENCE to Icons.AutoMirrored.Outlined.Article
-        )
-    )
-
     if (showExitDialog) {
         AlertDialog(
             onDismissRequest = { showExitDialog = false },
-            title = { Text("Exit Electrical Calculator Pro?") },
-            text = { Text("Are you sure you want to exit?") },
-            confirmButton = { TextButton(onClick = { scope.launch { delay(100); android.os.Process.killProcess(android.os.Process.myPid()) } }) { Text("Exit") } },
-            dismissButton = { TextButton(onClick = { showExitDialog = false }) { Text("Cancel") } }
+            title = { Text(stringResource(R.string.dialog_exit_title)) },
+            text = { Text(stringResource(R.string.dialog_exit_message)) },
+            confirmButton = { TextButton(onClick = { scope.launch { delay(100); android.os.Process.killProcess(android.os.Process.myPid()) } }) { Text(stringResource(R.string.action_exit)) } },
+            dismissButton = { TextButton(onClick = { showExitDialog = false }) { Text(stringResource(R.string.action_cancel)) } }
         )
     }
 
-    ModalNavigationDrawer(
-        drawerState = rememberDrawerState(DrawerValue.Closed).also { d ->
-            LaunchedEffect(drawerOpen) { if (drawerOpen) d.open() else d.close() }
-            LaunchedEffect(d.currentValue) { if (d.currentValue == DrawerValue.Closed) drawerOpen = false }
-        },
-        drawerContent = {
-            ModalDrawerSheet(modifier = Modifier.width(screenInfo.drawerWidth).fillMaxHeight()) {
-                Column(Modifier.verticalScroll(rememberScrollState())) {
-                    Spacer(Modifier.height(24.dp))
-                    Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Icon(painterResource(R.drawable.ic_logo), "Electrical Calculator Pro", tint = Color.Unspecified, modifier = Modifier.size(36.dp))
-                        Spacer(Modifier.width(12.dp))
-                        Column {
-                            Text("Electrical Calculator Pro", fontWeight = FontWeight.Bold, fontSize = 18.sp)
-                            Text("Professional Toolkit", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        }
-                    }
-                    Spacer(Modifier.height(16.dp))
-                    HorizontalDivider()
-                    Spacer(Modifier.height(8.dp))
-
-                    drawerItems.forEach { (group, items) ->
-                        Text(
-                            group,
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.padding(start = 20.dp, top = 16.dp, bottom = 4.dp)
-                        )
-                        items.forEach { (screen, icon) ->
-                            val selected = currentDestination?.route == screen.name
-                            NavigationDrawerItem(
-                                selected = selected,
-                                onClick = {
-                                    if (!selected) {
-                                        navController.navigate(screen.name) {
-                                            popUpTo(navController.graph.findStartDestination().id) { saveState = true }
-                                            launchSingleTop = true
-                                            restoreState = true
-                                        }
-                                    }
-                                    drawerOpen = false
-                                },
-                                icon = { Icon(icon, screen.name) },
-                                label = { Text(screen.name.replace("_", " ").lowercase().replaceFirstChar { it.uppercase() }) },
-                                modifier = Modifier.padding(horizontal = 12.dp)
-                            )
-                        }
-                    }
-
-                    Spacer(Modifier.height(16.dp))
-                    HorizontalDivider()
-                    Spacer(Modifier.height(8.dp))
-                    NavigationDrawerItem(
-                        selected = currentDestination?.route == Screen.SETTINGS.name,
-                        onClick = {
-                            navController.navigate(Screen.SETTINGS.name) {
-                                popUpTo(navController.graph.findStartDestination().id) { saveState = true }
-                                launchSingleTop = true
-                                restoreState = true
-                            }
-                            drawerOpen = false
-                        },
-                        icon = { Icon(Icons.Outlined.Settings, "Settings") },
-                        label = { Text("Settings") },
-                        modifier = Modifier.padding(horizontal = 12.dp)
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text(
+                        if (isRoot) stringResource(R.string.app_name) else currentLabel,
+                        style = if (screenInfo.isCompact && screenInfo.isLandscape) PremiumTheme.typography.title.copy(fontSize = 15.sp) else PremiumTheme.typography.title,
+                        fontWeight = FontWeight.Bold,
+                        color = PremiumTheme.colors.primaryText
                     )
-                    Spacer(Modifier.height(32.dp))
-                }
-            }
-        }
-    ) {
-        Scaffold(
-            topBar = {
-                TopAppBar(
-                    title = {
-                        Text(
-                            if (isRoot) "Electrical Calculator Pro" else currentLabel,
-                            style = PremiumTheme.typography.title,
-                            fontWeight = FontWeight.Bold,
-                            color = PremiumTheme.colors.primaryText
-                        )
-                    },
-                    navigationIcon = {
-                        IconButton(onClick = {
-                            if (isRoot) drawerOpen = true
-                            else navController.popBackStack()
-                        }) {
+                },
+                navigationIcon = {
+                    if (!isRoot) {
+                        IconButton(
+                            onClick = { navController.popBackStack() },
+                            modifier = Modifier.size(if (screenInfo.isCompact && screenInfo.isLandscape) 32.dp else 36.dp)
+                        ) {
                             Surface(
                                 color = PremiumTheme.colors.softBlueSurface,
                                 shape = CircleShape,
                                 border = androidx.compose.foundation.BorderStroke(1.dp, PremiumTheme.colors.border),
-                                modifier = Modifier.size(36.dp)
+                                modifier = Modifier.size(if (screenInfo.isCompact && screenInfo.isLandscape) 32.dp else 36.dp)
                             ) {
                                 Box(contentAlignment = Alignment.Center) {
                                     Icon(
-                                        if (isRoot) Icons.Default.Menu else Icons.AutoMirrored.Filled.ArrowBack,
-                                        if (isRoot) "Menu" else "Back",
+                                        Icons.AutoMirrored.Filled.ArrowBack,
+                                        stringResource(R.string.cd_back),
                                         tint = PremiumBrandColors.ElectricalBlue,
-                                        modifier = Modifier.size(20.dp)
+                                        modifier = Modifier.size(if (screenInfo.isCompact && screenInfo.isLandscape) 18.dp else 20.dp)
                                     )
                                 }
                             }
                         }
-                    },
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = PremiumTheme.colors.surface,
-                        titleContentColor = PremiumTheme.colors.primaryText
-                    ),
-                    windowInsets = WindowInsets.statusBars
+                    } else {
+                        Box(
+                            modifier = Modifier.padding(start = 16.dp, end = 4.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_logo),
+                                contentDescription = null,
+                                tint = Color.Unspecified,
+                                modifier = Modifier.size(if (screenInfo.isCompact && screenInfo.isLandscape) 24.dp else 28.dp)
+                            )
+                        }
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = PremiumTheme.colors.surface,
+                    titleContentColor = PremiumTheme.colors.primaryText
+                ),
+                modifier = Modifier.height(if (screenInfo.isCompact && screenInfo.isLandscape) 44.dp else 56.dp),
+                windowInsets = if (screenInfo.isCompact && screenInfo.isLandscape) WindowInsets(0, 0, 0, 0) else WindowInsets.statusBars
+            )
+        }
+    ) { padding ->
+        BackHandler(enabled = !isRoot && activeLauncherCategory == null) { navController.popBackStack() }
+        BackHandler(enabled = isRoot && activeLauncherCategory == null) { showExitDialog = true }
+        BackHandler(enabled = activeLauncherCategory != null) { activeLauncherCategory = null }
+
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding)
+        ) {
+            Row(modifier = Modifier.fillMaxSize()) {
+                if (screenInfo.isLandscape) {
+                    Spacer(modifier = Modifier.width(if (screenInfo.isExpanded) 84.dp else 68.dp))
+                }
+
+                NavHost(
+                    navController = navController,
+                    startDestination = Screen.DASHBOARD.name,
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .padding(bottom = if (!screenInfo.isLandscape) 80.dp else 0.dp)
+                ) {
+                    composable(Screen.DASHBOARD.name) { Dashboard(onOpen = { navController.navigate(it.name) }, vm = vm, prefs = prefs) }
+                    composable(Screen.OHMS.name) { OhmsScreen(vm, prefs) }
+                    composable(Screen.VOLTAGE_DROP.name) { VoltageDropScreen(vm, prefs) }
+                    composable(Screen.POWER.name) { PowerScreen(vm, prefs) }
+                    composable(Screen.WIRE_SIZE.name) { WireSizeScreen(vm, prefs) }
+                    composable(Screen.MOTOR.name) { MotorScreen(vm, prefs) }
+                    composable(Screen.UNIT_CONVERTER.name) { UnitConverterScreen(vm, prefs) }
+                    composable(Screen.EV_CHARGER.name) { EvChargerScreen(vm, prefs) }
+                    composable(Screen.SOLAR_PV.name) { SolarPvScreen(vm, prefs) }
+                    composable(Screen.CABLE_TRAY.name) { CableTrayScreen(vm, prefs) }
+                    composable(Screen.CONDUIT_FILL.name) { ConduitFillScreen(vm, prefs) }
+                    composable(Screen.TRANSFORMER.name) { TransformerScreen(vm, prefs) }
+                    composable(Screen.GROUNDING.name) { GroundingScreen(vm, prefs) }
+                    composable(Screen.SHORT_CIRCUIT.name) { ShortCircuitScreen(vm, prefs) }
+                    composable(Screen.SERVICE_LOAD.name) { ServiceLoadScreen(vm, prefs) }
+                    composable(Screen.PFC.name) { PfcScreen(vm, prefs) }
+                    composable(Screen.LED_RESISTOR.name) { LedResistorScreen(vm, prefs) }
+                    composable(Screen.RESISTOR_COLOR.name) { ResistorColorScreen(vm, prefs) }
+                    composable(Screen.CAPACITOR.name) { CapacitorScreen(vm, prefs) }
+                    composable(Screen.FUSE.name) { FuseScreen(vm, prefs) }
+                    composable(Screen.NEC_REFERENCE.name) { NecReferenceScreen() }
+                    composable(Screen.SETTINGS.name) { SettingsScreen(themeManager = themeManager) }
+                }
+            }
+
+            // Background Scrim overlay
+            AnimatedVisibility(
+                visible = activeLauncherCategory != null,
+                enter = fadeIn(tween(200)),
+                exit = fadeOut(tween(180))
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(Color.Black.copy(alpha = 0.35f))
+                        .clickable(
+                            interactionSource = remember { MutableInteractionSource() },
+                            indication = null,
+                            onClick = { activeLauncherCategory = null }
+                        )
                 )
             }
-        ) { padding ->
-            BackHandler(enabled = !isRoot) { navController.popBackStack() }
-            BackHandler(enabled = isRoot) { showExitDialog = true }
 
-            NavHost(
-                navController = navController,
-                startDestination = Screen.DASHBOARD.name,
-                modifier = Modifier.padding(padding).fillMaxSize()
+            AdaptiveFloatingCategoryDock(
+                screenInfo = screenInfo,
+                isLandscape = screenInfo.isLandscape,
+                currentDestination = currentDestination?.route,
+                selectedCategory = activeLauncherCategory?.id ?: selectedCategory,
+                onCategorySelect = { category ->
+                    if (category.id == "HOME") {
+                        activeLauncherCategory = null
+                        selectedCategory = "HOME"
+                        if (!isRoot) {
+                            navController.navigate(Screen.DASHBOARD.name) {
+                                popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                                launchSingleTop = true
+                                restoreState = true
+                            }
+                        }
+                    } else {
+                        if (activeLauncherCategory?.id == category.id) {
+                            activeLauncherCategory = null
+                        } else {
+                            activeLauncherCategory = category
+                            selectedCategory = category.id
+                        }
+                    }
+                },
+                modifier = Modifier.align(
+                    if (screenInfo.isLandscape) Alignment.CenterStart else Alignment.BottomCenter
+                )
+            )
+
+            AnimatedVisibility(
+                visible = activeLauncherCategory != null,
+                enter = fadeIn(tween(220)) + if (screenInfo.isLandscape) {
+                    slideInHorizontally(tween(250)) { -it / 3 }
+                } else {
+                    slideInVertically(tween(250)) { it / 3 }
+                },
+                exit = fadeOut(tween(180)) + if (screenInfo.isLandscape) {
+                    slideOutHorizontally(tween(200)) { -it / 3 }
+                } else {
+                    slideOutVertically(tween(200)) { it / 3 }
+                },
+                modifier = Modifier.align(
+                    if (screenInfo.isLandscape) Alignment.CenterStart else Alignment.BottomCenter
+                )
             ) {
-                composable(Screen.DASHBOARD.name) { Dashboard(onOpen = { navController.navigate(it.name) }, vm = vm, prefs = prefs) }
-                composable(Screen.OHMS.name) { OhmsScreen(vm, prefs) }
-                composable(Screen.VOLTAGE_DROP.name) { VoltageDropScreen(vm, prefs) }
-                composable(Screen.POWER.name) { PowerScreen(vm, prefs) }
-                composable(Screen.WIRE_SIZE.name) { WireSizeScreen(vm, prefs) }
-                composable(Screen.MOTOR.name) { MotorScreen(vm, prefs) }
-                composable(Screen.UNIT_CONVERTER.name) { UnitConverterScreen(vm, prefs) }
-                composable(Screen.EV_CHARGER.name) { EvChargerScreen(vm, prefs) }
-                composable(Screen.SOLAR_PV.name) { SolarPvScreen(vm, prefs) }
-                composable(Screen.CABLE_TRAY.name) { CableTrayScreen(vm, prefs) }
-                composable(Screen.CONDUIT_FILL.name) { ConduitFillScreen(vm, prefs) }
-                composable(Screen.TRANSFORMER.name) { TransformerScreen(vm, prefs) }
-                composable(Screen.GROUNDING.name) { GroundingScreen(vm, prefs) }
-                composable(Screen.SHORT_CIRCUIT.name) { ShortCircuitScreen(vm, prefs) }
-                composable(Screen.SERVICE_LOAD.name) { ServiceLoadScreen(vm, prefs) }
-                composable(Screen.PFC.name) { PfcScreen(vm, prefs) }
-                composable(Screen.LED_RESISTOR.name) { LedResistorScreen(vm, prefs) }
-                composable(Screen.RESISTOR_COLOR.name) { ResistorColorScreen(vm, prefs) }
-                composable(Screen.CAPACITOR.name) { CapacitorScreen(vm, prefs) }
-                composable(Screen.FUSE.name) { FuseScreen(vm, prefs) }
-                composable(Screen.NEC_REFERENCE.name) { NecReferenceScreen() }
-                composable(Screen.SETTINGS.name) { SettingsScreen() }
+                activeLauncherCategory?.let { category ->
+                    CategoryLauncherPanel(
+                        category = category,
+                        screenInfo = screenInfo,
+                        isLandscape = screenInfo.isLandscape,
+                        onToolClick = { screen ->
+                            activeLauncherCategory = null
+                            navController.navigate(screen.name) {
+                                popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                                launchSingleTop = true
+                                restoreState = true
+                            }
+                        },
+                        onClose = { activeLauncherCategory = null }
+                    )
+                }
             }
         }
     }

@@ -41,10 +41,30 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 private fun fmt(v: Double): String = "%.2f".format(v)
+
+@Composable
+private fun getColorBandName(name: String): String = when (name) {
+    "None" -> stringResource(R.string.color_none)
+    "Pink" -> stringResource(R.string.color_pink)
+    "Silver" -> stringResource(R.string.color_silver)
+    "Gold" -> stringResource(R.string.color_gold)
+    "Black" -> stringResource(R.string.color_black)
+    "Brown" -> stringResource(R.string.color_brown)
+    "Red" -> stringResource(R.string.color_red)
+    "Orange" -> stringResource(R.string.color_orange)
+    "Yellow" -> stringResource(R.string.color_yellow)
+    "Green" -> stringResource(R.string.color_green)
+    "Blue" -> stringResource(R.string.color_blue)
+    "Violet" -> stringResource(R.string.color_violet)
+    "Grey" -> stringResource(R.string.color_grey)
+    "White" -> stringResource(R.string.color_white)
+    else -> name
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -57,7 +77,7 @@ private fun BandDropdown(
     var expanded by remember { mutableStateOf(false) }
     ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = it }) {
         OutlinedTextField(
-            value = bands[selectedIndex].name,
+            value = getColorBandName(bands[selectedIndex].name),
             onValueChange = {},
             readOnly = true,
             label = { Text(label, style = PremiumTheme.typography.label, color = PremiumTheme.colors.secondaryText) },
@@ -87,7 +107,7 @@ private fun BandDropdown(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Box(Modifier.size(14.dp).background(Color(band.color), CircleShape))
                             Spacer(Modifier.width(PremiumSpacing.sm))
-                            Text(band.name, style = PremiumTheme.typography.body, color = PremiumTheme.colors.primaryText)
+                            Text(getColorBandName(band.name), style = PremiumTheme.typography.body, color = PremiumTheme.colors.primaryText)
                         }
                     },
                     onClick = { onSelect(index); expanded = false }
@@ -211,12 +231,12 @@ fun ResistorColorScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
     )
 
     // Labels
-    val label1 = digitBands[vm.rcBand1].name
-    val label2 = digitBands[vm.rcBand2].name
-    val label3 = if (bandCount >= 5) digitBands[vm.rcBand3].name else ""
-    val labelM = multiplierBands[vm.rcMultiplier].name
-    val labelT = toleranceBands[vm.rcTolerance].name
-    val labelTC = if (bandCount >= 6) tempCoBands[vm.rcTempCo].name else ""
+    val label1 = getColorBandName(digitBands[vm.rcBand1].name)
+    val label2 = getColorBandName(digitBands[vm.rcBand2].name)
+    val label3 = if (bandCount >= 5) getColorBandName(digitBands[vm.rcBand3].name) else ""
+    val labelM = getColorBandName(multiplierBands[vm.rcMultiplier].name)
+    val labelT = getColorBandName(toleranceBands[vm.rcTolerance].name)
+    val labelTC = if (bandCount >= 6) getColorBandName(tempCoBands[vm.rcTempCo].name) else ""
 
     // Digit values
     val digitIndices = if (bandCount >= 5)
@@ -245,34 +265,29 @@ fun ResistorColorScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
 
     val steps = buildList {
         val digitStr = digitIndices.mapIndexed { i, idx ->
-            "${digitBands[idx].name}(${digitValues[i]})"
+            "${getColorBandName(digitBands[idx].name)}(${digitValues[i]})"
         }.joinToString(" \u00B7 ")
         add("Digit bands: $digitStr")
-        add("Multiplier: ${mBand.name} (\u00D710^$multiplierExp)")
-        add("Tolerance: \u00B1${fmt(tol)}% (${toleranceBands[vm.rcTolerance].name})")
+        add("Multiplier: ${getColorBandName(mBand.name)} (\u00D710^$multiplierExp)")
+        add("Tolerance: \u00B1${fmt(tol)}% (${getColorBandName(toleranceBands[vm.rcTolerance].name)})")
         add("Resistance = ${digitValues.joinToString("")} \u00D7 10^$multiplierExp = ${fmt(result.resistance)} \u03A9")
         add("Rounded: ${UnitConverter.formatResistance(result.resistance)}")
         add("Range: ${UnitConverter.formatResistance(result.min)} \u2013 ${UnitConverter.formatResistance(result.max)}")
-        if (bandCount >= 6) add("Temp. coeff.: $tc ppm/K (${tempCoBands[vm.rcTempCo].name})")
+        if (bandCount >= 6) add("Temp. coeff.: $tc ppm/K (${getColorBandName(tempCoBands[vm.rcTempCo].name)})")
     }
-
-    val explanation = "Resistor color codes use a standard where each color represents a digit or multiplier. " +
-            "The first bands are the significant digits, then the multiplier, then tolerance. " +
-            "A wider gap between multiplier and tolerance bands indicates the reading direction. " +
-            "6-band resistors add a temperature coefficient band."
 
     UniversalCalculatorShell(
         hero = {
             HeroHeader(
                 icon = Icons.Outlined.Palette,
-                title = "Resistor Color Code",
-                subtitle = "Decode 4, 5, or 6 band resistors",
+                title = stringResource(R.string.tool_resistor_color_title),
+                subtitle = stringResource(R.string.resistor_color_hero_subtitle),
                 color = PremiumBrandColors.ElectricalBlue
             )
         },
         inputs = {
             InputSection(
-                title = "SELECT BANDS & COLORS",
+                title = stringResource(R.string.resistor_color_header_select),
                 action = { StarButton(Screen.RESISTOR_COLOR.name, prefs) }
             ) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(PremiumSpacing.sm)) {
@@ -302,24 +317,24 @@ fun ResistorColorScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
                 )
 
                 Column(verticalArrangement = Arrangement.spacedBy(PremiumSpacing.sm)) {
-                    BandDropdown("1st Band", vm.rcBand1, digitBands) { vm.rcBand1 = it }
-                    BandDropdown("2nd Band", vm.rcBand2, digitBands) { vm.rcBand2 = it }
+                    BandDropdown(stringResource(R.string.resistor_color_label_band1), vm.rcBand1, digitBands) { vm.rcBand1 = it }
+                    BandDropdown(stringResource(R.string.resistor_color_label_band2), vm.rcBand2, digitBands) { vm.rcBand2 = it }
                     if (bandCount >= 5) {
-                        BandDropdown("3rd Band", vm.rcBand3, digitBands) { vm.rcBand3 = it }
+                        BandDropdown(stringResource(R.string.resistor_color_label_band3), vm.rcBand3, digitBands) { vm.rcBand3 = it }
                     }
-                    BandDropdown("Multiplier", vm.rcMultiplier, multiplierBands) { vm.rcMultiplier = it }
-                    BandDropdown("Tolerance", vm.rcTolerance, toleranceBands) { vm.rcTolerance = it }
+                    BandDropdown(stringResource(R.string.resistor_color_label_multiplier), vm.rcMultiplier, multiplierBands) { vm.rcMultiplier = it }
+                    BandDropdown(stringResource(R.string.resistor_color_label_tolerance), vm.rcTolerance, toleranceBands) { vm.rcTolerance = it }
                     if (bandCount >= 6) {
-                        BandDropdown("Temp. Coeff.", vm.rcTempCo, tempCoBands) { vm.rcTempCo = it }
+                        BandDropdown(stringResource(R.string.resistor_color_label_temp_coeff), vm.rcTempCo, tempCoBands) { vm.rcTempCo = it }
                     }
                 }
             }
         },
         results = {
             if (hasResult) {
-                ResultSection(title = "CALCULATED RESULT") {
+                ResultSection(title = stringResource(R.string.header_calculated_result)) {
                     GlassResult(
-                        title = "Resistance",
+                        title = stringResource(R.string.resistor_color_result_title),
                         value = UnitConverter.formatResistance(result.resistance),
                         note = "Tolerance: ±${fmt(tol)}%  •  Range: ${UnitConverter.formatResistance(result.min)} – ${UnitConverter.formatResistance(result.max)}",
                         reason = "Standard Notation: $standardNotation",
@@ -334,15 +349,15 @@ fun ResistorColorScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
                     ) {
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                Text("Min", style = PremiumTheme.typography.label, color = PremiumTheme.colors.secondaryText)
+                                Text(stringResource(R.string.resistor_color_label_min), style = PremiumTheme.typography.label, color = PremiumTheme.colors.secondaryText)
                                 Text(UnitConverter.formatResistance(result.min), style = PremiumTheme.typography.body, fontWeight = FontWeight.Bold, color = PremiumTheme.colors.primaryText)
                             }
                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                Text("Max", style = PremiumTheme.typography.label, color = PremiumTheme.colors.secondaryText)
+                                Text(stringResource(R.string.resistor_color_label_max), style = PremiumTheme.typography.label, color = PremiumTheme.colors.secondaryText)
                                 Text(UnitConverter.formatResistance(result.max), style = PremiumTheme.typography.body, fontWeight = FontWeight.Bold, color = PremiumTheme.colors.primaryText)
                             }
                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                Text("Tolerance", style = PremiumTheme.typography.label, color = PremiumTheme.colors.secondaryText)
+                                Text(stringResource(R.string.resistor_color_label_tolerance), style = PremiumTheme.typography.label, color = PremiumTheme.colors.secondaryText)
                                 Text("±${fmt(tol)}%", style = PremiumTheme.typography.body, fontWeight = FontWeight.Bold, color = PremiumTheme.colors.primaryText)
                             }
                         }
@@ -359,14 +374,14 @@ fun ResistorColorScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
                 FormulaPanel(
                     formula = formula,
                     variables = buildList {
-                        add("D1" to "1st digit (${digitBands[vm.rcBand1].name} = ${digitValues[0]})")
-                        add("D2" to "2nd digit (${digitBands[vm.rcBand2].name} = ${digitValues[1]})")
-                        if (bandCount >= 5) add("D3" to "3rd digit (${digitBands[vm.rcBand3].name} = ${digitValues[2]})")
-                        add("M" to "Multiplier (${mBand.name} = 10^$multiplierExp)")
+                        add("D1" to "1st digit (${getColorBandName(digitBands[vm.rcBand1].name)} = ${digitValues[0]})")
+                        add("D2" to "2nd digit (${getColorBandName(digitBands[vm.rcBand2].name)} = ${digitValues[1]})")
+                        if (bandCount >= 5) add("D3" to "3rd digit (${getColorBandName(digitBands[vm.rcBand3].name)} = ${digitValues[2]})")
+                        add("M" to "Multiplier (${getColorBandName(mBand.name)} = 10^$multiplierExp)")
                         add("T" to "Tolerance (±${fmt(tol)}%)")
                     },
                     steps = steps,
-                    explanation = explanation
+                    explanation = stringResource(R.string.resistor_color_formula_explanation)
                 )
             }
         } else null

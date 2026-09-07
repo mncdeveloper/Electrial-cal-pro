@@ -23,6 +23,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
@@ -65,10 +66,14 @@ fun LedResistorScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
         (voltageAcrossLeds / supplyV!! * 100).coerceIn(0.0, 100.0)
     else null
 
+    val warnSupply = stringResource(R.string.led_resistor_warn_supply_gt_fwd)
+    val warnCurrent = stringResource(R.string.led_resistor_warn_current_gt_100ma)
+    val warnResistance = stringResource(R.string.led_resistor_warn_resistance_lt_10)
+
     val warnings = buildList {
-        if (fwdExceedsSupply) add("Supply voltage must be greater than LED forward voltage")
-        if (currentInAmps != null && currentInAmps > 0.1) add("Current exceeds 100 mA — verify LED rating")
-        if (requiredResistance != null && requiredResistance < 10) add("Very small resistance — verify wiring and LED configuration")
+        if (fwdExceedsSupply) add(warnSupply)
+        if (currentInAmps != null && currentInAmps > 0.1) add(warnCurrent)
+        if (requiredResistance != null && requiredResistance < 10) add(warnResistance)
     }
 
     val formulas = buildList {
@@ -91,36 +96,36 @@ fun LedResistorScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
         hero = {
             HeroHeader(
                 icon = Icons.Outlined.Lightbulb,
-                title = "LED Resistor",
-                subtitle = "Calculate resistor value and minimum wattage required for LEDs",
+                title = stringResource(R.string.tool_led_resistor_title),
+                subtitle = stringResource(R.string.led_resistor_hero_subtitle),
                 color = PremiumBrandColors.ElectricalBlue
             )
         },
         inputs = {
             InputSection(
-                title = "INPUT PARAMETERS",
+                title = stringResource(R.string.header_input_parameters),
                 action = { StarButton(Screen.LED_RESISTOR.name, prefs) }
             ) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(PremiumSpacing.sm)) {
                     Column(Modifier.weight(1f)) {
-                        PremiumInput("Supply Voltage", supplyStr, { vm.ledSupplyV = it }, "V")
+                        PremiumInput(stringResource(R.string.led_resistor_label_supply), supplyStr, { vm.ledSupplyV = it }, "V")
                     }
                     Column(Modifier.weight(1f)) {
-                        PremiumInput("LED Forward V", fwdStr, { vm.ledFwdV = it }, "V")
+                        PremiumInput(stringResource(R.string.led_resistor_label_fwd), fwdStr, { vm.ledFwdV = it }, "V")
                     }
                 }
 
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(PremiumSpacing.sm)) {
                     Column(Modifier.weight(1f)) {
-                        PremiumInput("Target LED Current", currentStr, { vm.ledCurrent = it }, if (currentUnit == 0) "A" else "mA")
+                        PremiumInput(stringResource(R.string.led_resistor_label_current), currentStr, { vm.ledCurrent = it }, if (currentUnit == 0) "A" else "mA")
                     }
                     Column(Modifier.weight(1f)) {
-                        PremiumInput("LEDs in Series", seriesStr, { vm.ledSeriesCount = it }, "")
+                        PremiumInput(stringResource(R.string.led_resistor_label_series), seriesStr, { vm.ledSeriesCount = it }, "")
                     }
                 }
 
                 SegmentSelector(
-                    options = listOf("A (Amps)", "mA (Milliamps)"),
+                    options = listOf(stringResource(R.string.fuse_unit_amps), stringResource(R.string.fuse_unit_milliamps)),
                     selectedIndex = currentUnit,
                     onSelect = { vm.ledCurrentUnit = it }
                 )
@@ -131,7 +136,7 @@ fun LedResistorScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
                         enabled = allValid && !fwdExceedsSupply,
                         modifier = Modifier.weight(1f),
                         shape = RoundedCornerShape(PremiumRadius.small)
-                    ) { Text("Calculate", style = PremiumTheme.typography.label) }
+                    ) { Text(stringResource(R.string.action_calculate), style = PremiumTheme.typography.label) }
                     OutlinedButton(
                         onClick = {
                             vm.ledSupplyV = ""
@@ -142,7 +147,7 @@ fun LedResistorScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
                         },
                         modifier = Modifier.weight(1f),
                         shape = RoundedCornerShape(PremiumRadius.small)
-                    ) { Text("Clear", style = PremiumTheme.typography.label) }
+                    ) { Text(stringResource(R.string.action_clear), style = PremiumTheme.typography.label) }
                 }
 
                 if (warnings.isNotEmpty()) {
@@ -156,22 +161,22 @@ fun LedResistorScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
         },
         results = {
             if (allValid && !fwdExceedsSupply && requiredResistance != null) {
-                ResultSection(title = "CALCULATED RESULT") {
+                ResultSection(title = stringResource(R.string.header_calculated_result)) {
                     GlassResult(
-                        title = "Required Resistance",
+                        title = stringResource(R.string.led_resistor_result_resistance),
                         value = "${fmt(requiredResistance)} Ω",
                         note = "Nearest E12: ${if (nearestStandard != null) UnitConverter.formatResistance(nearestStandard) else "—"}",
-                        reason = "Minimum calculated resistance to limit LED forward current.",
+                        reason = stringResource(R.string.led_resistor_reason_resistance),
                         accent = PremiumBrandColors.ElectricalBlue
                     )
 
                     Spacer(Modifier.height(PremiumSpacing.sm))
 
                     GlassResult(
-                        title = "Power Dissipation",
+                        title = stringResource(R.string.led_resistor_result_power),
                         value = "${fmt(powerDissipation ?: 0.0)} W",
                         note = "Recommended Rating: ${fmt(recommendedWattage ?: 0.0)} W",
-                        reason = "Select a resistor wattage rating higher than actual dissipation.",
+                        reason = stringResource(R.string.led_resistor_reason_power),
                         accent = PremiumBrandColors.ElectricalBlue
                     )
 
@@ -180,14 +185,14 @@ fun LedResistorScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(PremiumSpacing.sm)) {
                         Column(Modifier.weight(1f)) {
                             GlassResult(
-                                title = "Circuit Current",
+                                title = stringResource(R.string.led_resistor_result_circuit_current),
                                 value = UnitConverter.formatCurrent(circuitCurrent ?: 0.0),
                                 accent = PremiumBrandColors.ElectricalBlue
                             )
                         }
                         Column(Modifier.weight(1f)) {
                             GlassResult(
-                                title = "Efficiency",
+                                title = stringResource(R.string.led_resistor_result_efficiency),
                                 value = "${fmt(efficiency ?: 0.0)}%",
                                 accent = PremiumBrandColors.ElectricalBlue
                             )
@@ -199,14 +204,14 @@ fun LedResistorScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(PremiumSpacing.sm)) {
                         Column(Modifier.weight(1f)) {
                             GlassResult(
-                                title = "Vr (Resistor)",
+                                title = stringResource(R.string.led_resistor_result_vr),
                                 value = "${fmt(voltageAcrossResistor ?: 0.0)} V",
                                 accent = PremiumBrandColors.ElectricalBlue
                             )
                         }
                         Column(Modifier.weight(1f)) {
                             GlassResult(
-                                title = "VLEDs (Total)",
+                                title = stringResource(R.string.led_resistor_result_vleds),
                                 value = "${fmt(voltageAcrossLeds ?: 0.0)} V",
                                 accent = PremiumBrandColors.ElectricalBlue
                             )
@@ -237,7 +242,7 @@ fun LedResistorScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
                         "I"  to "Target current (${fmt(currentInAmps ?: 0.0)} A)"
                     ),
                     steps = formulas,
-                    explanation = "The resistor limits current through the LED. Always choose the next standard resistor wattage rating above the calculated power dissipation for reliability."
+                    explanation = stringResource(R.string.led_resistor_formula_explanation)
                 )
             }
         } else null

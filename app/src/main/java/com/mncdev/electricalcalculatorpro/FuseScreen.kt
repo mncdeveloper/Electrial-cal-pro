@@ -27,16 +27,28 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
-private val loadTypes = listOf("Continuous Load (125%)", "Motor Starting (150%)", "Lighting (125%)", "Electronics (110%)", "Motor Heavy Duty (175%)", "Transformer Inrush (125%)", "Control Circuit (150%)")
+@Composable
+private fun getLoadTypes(): List<String> = listOf(
+    stringResource(R.string.fuse_type_continuous),
+    stringResource(R.string.fuse_type_motor_starting),
+    stringResource(R.string.fuse_type_lighting),
+    stringResource(R.string.fuse_type_electronics),
+    stringResource(R.string.fuse_type_motor_heavy),
+    stringResource(R.string.fuse_type_transformer),
+    stringResource(R.string.fuse_type_control)
+)
+
 private val loadMultipliers = listOf(1.25, 1.50, 1.25, 1.10, 1.75, 1.25, 1.50)
 
 private fun fmt(v: Double): String = "%.1f".format(v)
 
 @Composable
 fun FuseScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
+    val loadTypes = getLoadTypes()
     val loadCurrent = vm.fuseLoadCurrent
     val currentUnit = vm.fuseCurrentUnit
     val loadTypeIndex = vm.fuseLoadType
@@ -61,36 +73,42 @@ fun FuseScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
         recommended / currentAmps * 100
     else null
 
+    val warnUndersized = if (recommended != null && currentAmps != null && recommended < currentAmps)
+        stringResource(R.string.fuse_warn_undersized, fmt(currentAmps), fmt(recommended))
+    else null
+
+    val warnOversized = if (safetyMargin != null && safetyMargin > 150)
+        stringResource(R.string.fuse_warn_oversized, fmt(safetyMargin))
+    else null
+
     val warnings = buildList {
-        if (recommended != null && currentAmps != null) {
-            if (recommended < currentAmps) add("Warning: Fuse is undersized — load (${fmt(currentAmps)} A) exceeds fuse rating (${fmt(recommended)} A)")
-        }
-        if (safetyMargin != null && safetyMargin > 150) add("Warning: Fuse may be oversized (${fmt(safetyMargin)}% of load) — consider a tighter rating")
+        if (warnUndersized != null) add(warnUndersized)
+        if (warnOversized != null) add(warnOversized)
     }
 
     UniversalCalculatorShell(
         hero = {
             HeroHeader(
                 icon = Icons.Outlined.Shield,
-                title = "Fuse",
-                subtitle = "Recommend proper fuse size for your load",
+                title = stringResource(R.string.tool_fuse_title),
+                subtitle = stringResource(R.string.fuse_hero_subtitle),
                 color = PremiumBrandColors.ElectricalBlue
             )
         },
         inputs = {
             InputSection(
-                title = "INPUT PARAMETERS",
+                title = stringResource(R.string.header_input_parameters),
                 action = { StarButton(Screen.FUSE.name, prefs) }
             ) {
-                PremiumInput("Load Current", loadCurrent, { vm.fuseLoadCurrent = it }, if (currentUnit == 0) "A" else "mA")
+                PremiumInput(stringResource(R.string.fuse_label_load_current), loadCurrent, { vm.fuseLoadCurrent = it }, if (currentUnit == 0) "A" else "mA")
 
                 SegmentSelector(
-                    options = listOf("A (Amps)", "mA (Milliamps)"),
+                    options = listOf(stringResource(R.string.fuse_unit_amps), stringResource(R.string.fuse_unit_milliamps)),
                     selectedIndex = currentUnit,
                     onSelect = { vm.fuseCurrentUnit = it }
                 )
 
-                LoadTypeDropdown(loadTypeIndex) { vm.fuseLoadType = it }
+                LoadTypeDropdown(loadTypeIndex, loadTypes) { vm.fuseLoadType = it }
 
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(PremiumSpacing.md)) {
                     Button(
@@ -98,7 +116,7 @@ fun FuseScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
                         enabled = loadValid,
                         modifier = Modifier.weight(1f),
                         shape = RoundedCornerShape(PremiumRadius.small)
-                    ) { Text("Calculate", style = PremiumTheme.typography.label) }
+                    ) { Text(stringResource(R.string.action_calculate), style = PremiumTheme.typography.label) }
                     OutlinedButton(
                         onClick = {
                             vm.fuseLoadCurrent = ""
@@ -107,7 +125,7 @@ fun FuseScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
                         },
                         modifier = Modifier.weight(1f),
                         shape = RoundedCornerShape(PremiumRadius.small)
-                    ) { Text("Clear", style = PremiumTheme.typography.label) }
+                    ) { Text(stringResource(R.string.action_clear), style = PremiumTheme.typography.label) }
                 }
 
                 if (warnings.isNotEmpty()) {
@@ -120,21 +138,21 @@ fun FuseScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
             }
         },
         results = {
-            ResultSection(title = "CALCULATED RESULT") {
+            ResultSection(title = stringResource(R.string.header_calculated_result)) {
                 GlassResult(
-                    title = "Recommended Fuse Size",
-                    value = if (recommended != null) "${fmt(recommended)} A" else "Enter valid inputs",
+                    title = stringResource(R.string.fuse_result_recommended),
+                    value = if (recommended != null) "${fmt(recommended)} A" else stringResource(R.string.msg_enter_valid_inputs),
                     note = "${loadTypes[loadTypeIndex]}  •  Minimum needed: ${fmt(minAmps ?: 0.0)} A",
-                    reason = "Standard fuse rating selected to accommodate load current and starting inrush multiplier.",
+                    reason = stringResource(R.string.fuse_reason_recommended),
                     accent = PremiumBrandColors.ElectricalBlue
                 )
 
                 if (nextHigher != null) {
                     Spacer(Modifier.height(PremiumSpacing.sm))
                     GlassResult(
-                        title = "Next Standard Fuse Size",
+                        title = stringResource(R.string.fuse_result_next_higher),
                         value = "${fmt(nextHigher)} A",
-                        note = "Alternative higher standard rating",
+                        note = stringResource(R.string.fuse_note_next_higher),
                         accent = PremiumBrandColors.ElectricalBlue
                     )
                 }
@@ -142,7 +160,7 @@ fun FuseScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
                 if (safetyMargin != null) {
                     Spacer(Modifier.height(PremiumSpacing.sm))
                     GlassResult(
-                        title = "Safety Margin",
+                        title = stringResource(R.string.fuse_result_safety_margin),
                         value = "${fmt(safetyMargin)}%",
                         note = "Fuse rating is ${fmt(safetyMargin)}% of actual load current",
                         accent = PremiumBrandColors.ElectricalBlue
@@ -166,7 +184,7 @@ fun FuseScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
                         add("Recommended: ${fmt(recommended)} A")
                         if (nextHigher != null) add("Alternative: ${fmt(nextHigher)} A")
                     },
-                    explanation = "NEC recommends fuses at 125% of continuous load. Motor loads may need up to 175% for starting current. Always select a standard fuse size at or above the calculated minimum rating."
+                    explanation = stringResource(R.string.fuse_formula_explanation)
                 )
             }
         } else null
@@ -175,14 +193,14 @@ fun FuseScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun LoadTypeDropdown(selectedIndex: Int, onSelect: (Int) -> Unit) {
+private fun LoadTypeDropdown(selectedIndex: Int, loadTypes: List<String>, onSelect: (Int) -> Unit) {
     var expanded by remember { mutableStateOf(false) }
     ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = it }) {
         OutlinedTextField(
-            value = loadTypes[selectedIndex],
+            value = loadTypes.getOrElse(selectedIndex) { "" },
             onValueChange = {},
             readOnly = true,
-            label = { Text("Load Type", style = PremiumTheme.typography.label, color = PremiumTheme.colors.secondaryText) },
+            label = { Text(stringResource(R.string.fuse_label_load_type), style = PremiumTheme.typography.label, color = PremiumTheme.colors.secondaryText) },
             trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded) },
             textStyle = PremiumTheme.typography.body.copy(fontWeight = FontWeight.SemiBold, color = PremiumTheme.colors.primaryText),
             colors = OutlinedTextFieldDefaults.colors(

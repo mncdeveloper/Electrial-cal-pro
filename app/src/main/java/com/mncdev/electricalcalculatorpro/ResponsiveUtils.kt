@@ -19,6 +19,7 @@ class ScreenInfo(
     val isMedium: Boolean,
     val isExpanded: Boolean,
 ) {
+    val isLandscape: Boolean get() = widthDp > heightDp
     val horizontalPadding: Dp get() = when {
         isExpanded -> 48.dp
         isMedium -> 32.dp
