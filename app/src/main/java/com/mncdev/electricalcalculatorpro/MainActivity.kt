@@ -77,6 +77,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.os.LocaleListCompat
 import com.google.android.play.core.review.ReviewManagerFactory
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -90,9 +92,21 @@ class MainActivity : ComponentActivity() {
             val themeManager = remember { ThemeManager(applicationContext) }
             val themeMode by themeManager.themeFlow.collectAsState(initial = ThemeMode.LIGHT)
             ElectricalCalculatorTheme(themeMode) {
-                val prefs = UserPreferences(applicationContext)
+                val prefs = remember { UserPreferences(applicationContext) }
+                val currentSavedLanguage by prefs.languageFlow.collectAsState(initial = "")
                 val vm: CalculatorViewModel = viewModel()
                 var showSplash by remember { mutableStateOf(true) }
+
+                LaunchedEffect(currentSavedLanguage) {
+                    val targetLocales = if (currentSavedLanguage.isBlank()) {
+                        LocaleListCompat.getEmptyLocaleList()
+                    } else {
+                        LocaleListCompat.forLanguageTags(currentSavedLanguage)
+                    }
+                    if (AppCompatDelegate.getApplicationLocales().toLanguageTags() != targetLocales.toLanguageTags()) {
+                        AppCompatDelegate.setApplicationLocales(targetLocales)
+                    }
+                }
 
                 LaunchedEffect(Unit) {
                     delay(3200)
@@ -495,7 +509,7 @@ private fun VoltCalcNavHost(
                     composable(Screen.CAPACITOR.name) { CapacitorScreen(vm, prefs) }
                     composable(Screen.FUSE.name) { FuseScreen(vm, prefs) }
                     composable(Screen.NEC_REFERENCE.name) { NecReferenceScreen() }
-                    composable(Screen.SETTINGS.name) { SettingsScreen(themeManager = themeManager) }
+                    composable(Screen.SETTINGS.name) { SettingsScreen(themeManager = themeManager, prefs = prefs) }
                 }
             }
 

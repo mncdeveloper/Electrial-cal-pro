@@ -3,6 +3,8 @@ package com.mncdev.electricalcalculatorpro
 
 import androidx.annotation.StringRes
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.Animatable
@@ -374,7 +376,8 @@ fun GlassResult(
     note: String = "",
     reason: String = "",
     accent: Color = PremiumBrandColors.ElectricalBlue,
-    animKey: Any = Unit
+    animKey: Any = Unit,
+    contentDescription: String? = null
 ) {
     val parenIndex = value.indexOf('(')
     val primaryValue = if (parenIndex > 0) value.substring(0, parenIndex).trim() else value
@@ -383,7 +386,8 @@ fun GlassResult(
     PremiumGlassCard(
         backgroundColor = PremiumTheme.colors.glass.surfaceColor,
         borderColor = accent.copy(alpha = 0.45f),
-        elevation = PremiumElevation.Level1
+        elevation = PremiumElevation.Level1,
+        modifier = if (contentDescription != null) Modifier.semantics { this.contentDescription = contentDescription } else Modifier
     ) {
         Text(
             title,
@@ -569,9 +573,10 @@ fun GaugeArc(percent: Float, label: String, warn: Float = 3f, danger: Float = 5f
             drawCircle(gaugeColor, stroke / 2 + 2f, Offset(tipX, tipY))
         }
 
+        val gaugeCd = stringResource(R.string.cd_gauge_arc_val, "%.2f%%".format(percent), label)
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = Modifier.padding(top = PremiumSpacing.xs)
+            modifier = Modifier.padding(top = PremiumSpacing.xs).semantics { contentDescription = gaugeCd }
         ) {
             Text(
                 text = "%.2f%%".format(percent),
@@ -600,8 +605,9 @@ fun VisualFillBar(fillPercent: Float, limitPercent: Float, label: String = "") {
         else -> PremiumBrandColors.ErrorRed
     }
     val fillWidth by animateFloatAsState(pct / 100f, tween(600))
+    val barCd = stringResource(R.string.cd_fill_bar_val, "${pct.toInt()}%", "${limit.toInt()}%")
 
-    Column(Modifier.fillMaxWidth()) {
+    Column(Modifier.fillMaxWidth().semantics { contentDescription = barCd }) {
         if (label.isNotEmpty()) {
             Text(
                 label,
@@ -1026,9 +1032,11 @@ fun VoltageDropChart(distances: List<Float>, drops: List<Float>, targetDropPct: 
     val gridColor = PremiumTheme.colors.border
     val textColor = PremiumTheme.colors.secondaryText
     val animProgress = remember { Animatable(0f) }
+    val maxDropVal = drops.maxOrNull()?.toInt()?.toString() ?: "0"
+    val chartCd = stringResource(R.string.cd_chart_axis_val, maxDropVal)
     LaunchedEffect(Unit) { delay(50); animProgress.animateTo(1f, tween(800)) }
 
-    Canvas(Modifier.fillMaxWidth().height(165.dp)) {
+    Canvas(Modifier.fillMaxWidth().height(165.dp).semantics { contentDescription = chartCd }) {
         val maxDist = distances.max().coerceAtLeast(1f)
         val maxDrop = drops.max().coerceAtLeast(targetDropPct).coerceAtLeast(1f)
         val pl = 60f; val pb = 30f; val cw = size.width - pl - 30f; val ch = size.height - pb - 20f
@@ -1164,7 +1172,7 @@ fun <T> UnitSelector(
             value = label(selected),
             onValueChange = {},
             readOnly = true,
-            label = { Text("Unit", style = PremiumTheme.typography.label, color = PremiumTheme.colors.secondaryText) },
+            label = { Text(stringResource(R.string.header_unit), style = PremiumTheme.typography.label, color = PremiumTheme.colors.secondaryText) },
             trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded) },
             textStyle = PremiumTheme.typography.body.copy(fontWeight = FontWeight.SemiBold, color = PremiumTheme.colors.primaryText),
             colors = OutlinedTextFieldDefaults.colors(

@@ -131,7 +131,7 @@ fun CapacitorScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
                 if (isReactance) {
                     GlassResult(
                         title = stringResource(R.string.capacitor_result_reactance),
-                        value = if (reactance != null && reactance.isFinite()) "${fmt(reactance)} Ω" else stringResource(R.string.msg_enter_valid_inputs),
+                        value = if (reactance != null && reactance.isFinite()) stringResource(R.string.capacitor_result_xc_val, fmt(reactance)) else stringResource(R.string.msg_enter_valid_inputs),
                         note = reactanceFormatted,
                         reason = stringResource(R.string.capacitor_reason_reactance),
                         accent = PremiumBrandColors.ElectricalBlue
@@ -140,7 +140,7 @@ fun CapacitorScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
                     GlassResult(
                         title = if (vm.capSeries) stringResource(R.string.capacitor_result_eq_series) else stringResource(R.string.capacitor_result_eq_parallel),
                         value = if (eqCapacitance != null) UnitConverter.formatCapacitance(eqCapacitance) else stringResource(R.string.msg_enter_valid_inputs),
-                        note = "C1 = ${UnitConverter.formatCapacitance(capA ?: 0.0)}  •  C2 = ${UnitConverter.formatCapacitance(capB ?: 0.0)}",
+                        note = stringResource(R.string.capacitor_note_detail, UnitConverter.formatCapacitance(capA ?: 0.0), UnitConverter.formatCapacitance(capB ?: 0.0)),
                         reason = if (vm.capSeries) stringResource(R.string.capacitor_reason_series) else stringResource(R.string.capacitor_reason_parallel),
                         accent = PremiumBrandColors.ElectricalBlue
                     )
@@ -152,14 +152,14 @@ fun CapacitorScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
                 FormulaPanel(
                     formula = "Xc = 1 / (2π × f × C)",
                     variables = listOf(
-                        "Xc" to "Capacitive reactance (${reactanceFormatted})",
-                        "f" to "Frequency (${fmt(frequencyHz ?: 0.0)} Hz)",
-                        "C" to "Capacitance (${UnitConverter.formatCapacitance(capacitanceF ?: 0.0)})"
+                        "Xc" to stringResource(R.string.capacitor_var_xc_val, reactanceFormatted),
+                        "f" to stringResource(R.string.capacitor_var_f_val, fmt(frequencyHz ?: 0.0)),
+                        "C" to stringResource(R.string.capacitor_var_c_val, UnitConverter.formatCapacitance(capacitanceF ?: 0.0))
                     ),
                     steps = listOf(
                         "Xc = 1 / (2 × π × f × C)",
-                        "Xc = 1 / (2 × π × ${fmt(frequencyHz ?: 0.0)} × ${UnitConverter.formatCapacitance(capacitanceF ?: 0.0)})",
-                        "Xc = 1 / ${fmt(2.0 * PI * (frequencyHz ?: 0.0) * (capacitanceF ?: 0.0))}",
+                        stringResource(R.string.capacitor_step_xc_1, fmt(frequencyHz ?: 0.0), UnitConverter.formatCapacitance(capacitanceF ?: 0.0)),
+                        stringResource(R.string.capacitor_step_xc_2, fmt(2.0 * PI * (frequencyHz ?: 0.0) * (capacitanceF ?: 0.0))),
                         "Xc = $reactanceFormatted"
                     ),
                     explanation = stringResource(R.string.capacitor_formula_explanation_reactance)
@@ -171,18 +171,18 @@ fun CapacitorScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
                 FormulaPanel(
                     formula = formulaStr,
                     variables = listOf(
-                        "C1" to "Capacitor A (${UnitConverter.formatCapacitance(capA ?: 0.0)})",
-                        "C2" to "Capacitor B (${UnitConverter.formatCapacitance(capB ?: 0.0)})",
-                        "Ceq" to "Equivalent capacitance (${UnitConverter.formatCapacitance(eqCapacitance)})"
+                        "C1" to stringResource(R.string.capacitor_var_ca_val, UnitConverter.formatCapacitance(capA ?: 0.0)),
+                        "C2" to stringResource(R.string.capacitor_var_cb_val, UnitConverter.formatCapacitance(capB ?: 0.0)),
+                        "Ceq" to stringResource(R.string.capacitor_var_ceq_val, UnitConverter.formatCapacitance(eqCapacitance))
                     ),
                     steps = if (vm.capSeries) listOf(
                         "Ceq = (C1 × C2) / (C1 + C2)",
-                        "Ceq = (${fmt(capA ?: 0.0)} × ${fmt(capB ?: 0.0)}) / (${fmt(capA ?: 0.0)} + ${fmt(capB ?: 0.0)})",
-                        "Ceq = ${fmt((capA ?: 0.0) * (capB ?: 0.0))} / ${fmt((capA ?: 0.0) + (capB ?: 0.0))}",
+                        stringResource(R.string.capacitor_step_ceq_1, fmt(capA ?: 0.0), fmt(capB ?: 0.0), fmt(capA ?: 0.0), fmt(capB ?: 0.0)),
+                        stringResource(R.string.capacitor_step_ceq_2, fmt((capA ?: 0.0) * (capB ?: 0.0)), fmt((capA ?: 0.0) + (capB ?: 0.0))),
                         "Ceq = ${UnitConverter.formatCapacitance(eqCapacitance)}"
                     ) else listOf(
                         "Ceq = C1 + C2",
-                        "Ceq = ${UnitConverter.formatCapacitance(capA ?: 0.0)} + ${UnitConverter.formatCapacitance(capB ?: 0.0)}",
+                        stringResource(R.string.capacitor_step_par_1, UnitConverter.formatCapacitance(capA ?: 0.0), UnitConverter.formatCapacitance(capB ?: 0.0)),
                         "Ceq = ${UnitConverter.formatCapacitance(eqCapacitance)}"
                     ),
                     explanation = if (vm.capSeries)

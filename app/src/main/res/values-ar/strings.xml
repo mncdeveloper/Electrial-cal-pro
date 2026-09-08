@@ -1,0 +1,727 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App Metadata -->
+    <string name="app_name">Electrical Calculator Pro</string>
+    <string name="app_developer">تطوير MNC Developer</string>
+    <string name="app_version">الإصدار 1.2.1</string>
+    <string name="app_copyright">© 2026 MNC Developer. جميع الحقوق محفوظة.</string>
+    <string name="app_website">الموقع الإلكتروني: https://www.mncdeveloper.site/</string>
+    <string name="app_email">البريد الإلكتروني: techmith99@gmail.com</string>
+    <string name="app_description">Electrical Calculator Pro هو مجموعة أدوات هندسة كهربائية احترافية مصممة للكهربائيين والمهندسين والفنيين.</string>
+
+    <!-- Navigation Categories -->
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_essentials">الأساسيات</string>
+    <string name="nav_distribution">التوزيع</string>
+    <string name="nav_loads">الأحمال</string>
+    <string name="nav_tools">الأدوات</string>
+
+    <!-- Converter Categories -->
+    <string name="category_power">القدرة</string>
+    <string name="category_temperature">درجة الحرارة</string>
+    <string name="category_wire_area">مساحة مقطع الموصل</string>
+    <string name="category_energy">الطاقة</string>
+    <string name="category_length">الطول</string>
+
+    <!-- Tool Titles and Subtitles -->
+    <string name="tool_ohms_title">قانون أوم</string>
+    <string name="tool_ohms_subtitle">حساب V أو I أو R أو P</string>
+    <string name="tool_voltage_drop_title">هبوط الجهد</string>
+    <string name="tool_voltage_drop_subtitle">فقد الكابلات والامتثال</string>
+    <string name="tool_power_title">القدرة الكهربائية</string>
+    <string name="tool_power_subtitle">أحادي الوجه وثلاثي الأوجه</string>
+    <string name="tool_wire_size_title">مقاس السلك</string>
+    <string name="tool_wire_size_subtitle">أقل مساحة مقطع للموصل</string>
+    <string name="tool_motor_title">تيار المحرك FLA</string>
+    <string name="tool_motor_subtitle">FLC ودائرة الفرع</string>
+    <string name="tool_ev_charger_title">شاحن المركبات الكهربائية</string>
+    <string name="tool_ev_charger_subtitle">حمل ووقت الشحن</string>
+    <string name="tool_solar_pv_title">الطاقة الشمسية الكهروضوئية</string>
+    <string name="tool_solar_pv_subtitle">حجم المصفوفة والسلاسل</string>
+    <string name="tool_cable_tray_title">مسار الكابلات</string>
+    <string name="tool_cable_tray_subtitle">نسبة الامتلاء</string>
+    <string name="tool_conduit_fill_title">امتلاء القناة</string>
+    <string name="tool_conduit_fill_subtitle">حساب الامتلاء NEC الباب 9</string>
+    <string name="tool_transformer_title">المحول</string>
+    <string name="tool_transformer_subtitle">kVA، الابتدائي/الثانوي، الحجم</string>
+    <string name="tool_grounding_title">التأريض والربط</string>
+    <string name="tool_grounding_subtitle">GEC و EGC وفق NEC 250</string>
+    <string name="tool_short_circuit_title">تيار القصر</string>
+    <string name="tool_short_circuit_subtitle">تيار القصر المتاح</string>
+    <string name="tool_service_load_title">حمل الخدمة</string>
+    <string name="tool_service_load_subtitle">حساب الطلب NEC 220</string>
+    <string name="tool_pfc_title">تصحيح معامل القدرة</string>
+    <string name="tool_pfc_subtitle">تحسين معامل القدرة</string>
+    <string name="tool_unit_converter_title">محول الوحدات</string>
+    <string name="tool_unit_converter_subtitle">الوحدات الكهربائية</string>
+    <string name="tool_nec_reference_title">مرجع NEC</string>
+    <string name="tool_nec_reference_subtitle">جداول وبحث سريع</string>
+    <string name="tool_led_resistor_title">مقاومة LED</string>
+    <string name="tool_led_resistor_subtitle">تحديد تيار LED</string>
+    <string name="tool_resistor_color_title">ألوان المقاومة</string>
+    <string name="tool_resistor_color_subtitle">فك شفرة 4/5/6 نطاقات</string>
+    <string name="tool_capacitor_title">المكثف</string>
+    <string name="tool_capacitor_subtitle">المفاعلة والتوالي/التوازي</string>
+    <string name="tool_fuse_title">المصهر</string>
+    <string name="tool_fuse_subtitle">محدد حجم المصهر</string>
+    <string name="tool_settings_title">الإعدادات</string>
+    <string name="tool_settings_subtitle">تفضيلات التطبيق والمظهر</string>
+
+    <!-- Common Actions &amp; Buttons -->
+    <string name="action_calculate">حساب</string>
+    <string name="action_clear">مسح</string>
+    <string name="action_close">إغلاق</string>
+    <string name="action_copy">نسخ</string>
+    <string name="action_share">مشاركة</string>
+    <string name="action_save">حفظ</string>
+    <string name="action_show_formula">إظهار الصيغة</string>
+    <string name="action_hide_formula">إخفاء الصيغة</string>
+    <string name="action_steps">الخطوات</string>
+    <string name="action_hide_steps">إخفاء الخطوات</string>
+    <string name="action_exit">خروج</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_back">رجوع</string>
+
+    <!-- Common Section Headers -->
+    <string name="header_quick_calculate">حساب سريع</string>
+    <string name="header_pinned">المثبتة</string>
+    <string name="header_safety_tips">السلامة وأفضل الممارسات</string>
+    <string name="header_formula">الصيغة</string>
+    <string name="header_variables">المتغيرات</string>
+    <string name="header_steps">خطوة بخطوة</string>
+    <string name="header_notes">ملاحظات هندسية</string>
+    <string name="header_unit">الوحدة</string>
+    <string name="header_from_unit">من وحدة</string>
+    <string name="header_to_unit">إلى وحدة</string>
+    <string name="header_category">الفئة</string>
+
+    <!-- Settings Menu -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_theme">المظهر</string>
+    <string name="settings_theme_description">تخصيص المظهر البصري</string>
+    <string name="settings_theme_light">الوضع الفاتح</string>
+    <string name="settings_theme_dark">الوضع الداكن</string>
+    <string name="settings_theme_system">الافتراضي للنظام</string>
+    <string name="settings_rate_app">قيم التطبيق</string>
+    <string name="settings_rate_app_desc">قيم Electrical Calculator Pro على متجر Google Play</string>
+    <string name="settings_share_app">مشاركة التطبيق</string>
+    <string name="settings_share_app_desc">شارك التطبيق مع الزملاء والأصدقاء</string>
+    <string name="settings_more_apps">تطبيقات أخرى</string>
+    <string name="settings_more_apps_desc">استكشف أدوات الهندسة والتطوير الخاصة بنا</string>
+    <string name="settings_about">حول التطبيق</string>
+    <string name="settings_about_desc">الإصدار، معلومات المطور والترخيص</string>
+
+    <!-- Language Settings -->
+    <string name="settings_language">اللغة</string>
+    <string name="settings_language_desc">اختر لغة عرض التطبيق</string>
+    <string name="language_system_default">الافتراضي للنظام</string>
+    <string name="language_en">الإنجليزية</string>
+    <string name="language_es">الإسبانية</string>
+    <string name="language_de">الألمانية</string>
+    <string name="language_fr">الفرنسية</string>
+    <string name="language_ar">العربية</string>
+
+    <!-- Common Options &amp; Chips -->
+    <string name="chip_single_phase">أحادي الوجه</string>
+    <string name="chip_three_phase">ثلاثي الأوجه</string>
+    <string name="chip_copper">نحاس</string>
+    <string name="chip_aluminum">ألومنيوم</string>
+
+    <!-- Status Levels -->
+    <string name="status_pass">مقبول</string>
+    <string name="status_warning">تحذير</string>
+    <string name="status_error">خطأ</string>
+
+    <!-- Messages &amp; Search -->
+    <string name="msg_search_placeholder">البحث في الأدوات والصيغ…</string>
+    <string name="msg_search_placeholder_short">بحث…</string>
+    <string name="msg_no_results">لم يتم العثور على نتائج</string>
+    <string name="msg_enter_values">أدخل القيم</string>
+
+    <!-- Exit Dialog -->
+    <string name="dialog_exit_title">الخروج من Electrical Calculator Pro؟</string>
+    <string name="dialog_exit_message">هل أنت تأكد من أنك تريد الخروج؟</string>
+
+    <!-- Accessibility Content Descriptions -->
+    <string name="cd_search">بحث</string>
+    <string name="cd_clear_search">مسح البحث</string>
+    <string name="cd_close">إغلاق</string>
+    <string name="cd_back">رجوع</string>
+    <string name="cd_dark_mode">الوضع الداكن</string>
+    <string name="cd_version">الإصدار</string>
+    <string name="cd_copy">نسخ</string>
+    <string name="cd_share">مشاركة</string>
+    <string name="cd_save">حفظ</string>
+    <string name="cd_logo">Electrical Calculator Pro</string>
+
+    <!-- Safety Tips -->
+    <string name="safety_tip_1">تأكد دائماً من فصل التيار الكهربائي عن الدائرة قبل بدء العمل.</string>
+    <string name="safety_tip_2">اتبع إجراءات قفل وتأمين المصادر (LOTO) لجميع المعدات ذات الطاقة العالية.</string>
+    <string name="safety_tip_3">ارتدِ قفازات معزولة للجهد وملابس مخصصة للوقاية من القوس الكهربائي.</string>
+    <string name="safety_tip_4">حافظ على مسافات الأمان وفقاً لحدود الاقتراب المحددة في معيار NFPA 70E.</string>
+    <string name="safety_tip_5">ابقِ إحدى يديك في جيبك عند قياس الدوائر الكهربائية المغذاة بالتيار.</string>
+
+    <!-- Section Headers (Batch 1) -->
+    <string name="header_input_parameters">معلمات المدخلات</string>
+    <string name="header_calculated_result">النتيجة المحسوبة</string>
+    <string name="header_technical_reference">المرجع الفني</string>
+
+    <!-- Common Input Labels (Batch 1) -->
+    <string name="label_voltage">الجهد</string>
+    <string name="label_current">التيار</string>
+    <string name="label_resistance">المقاومة</string>
+    <string name="label_power">القدرة</string>
+    <string name="label_system_voltage">جهد النظام</string>
+    <string name="label_load_current">تيار الحمل</string>
+    <string name="label_one_way_distance">المسافة في اتجاه واحد</string>
+    <string name="label_conductor_area">مساحة مقطع الموصل</string>
+    <string name="label_max_drop_pct">أقصى هبوط جهد %</string>
+
+    <!-- Common Messages &amp; Prompts (Batch 1) -->
+    <string name="msg_enter_two_values">أدخل أي قيمتين</string>
+    <string name="msg_enter_all_values">أدخل جميع القيم</string>
+    <string name="msg_enter_valid_inputs">أدخل مدخلات صالحة</string>
+
+    <!-- Ohm's Law Specific -->
+    <string name="ohms_hero_subtitle">أدخل أي كميتين؛ يقوم VoltCalc بحساب الكميات المتبقية.</string>
+    <string name="ohms_result_title">النتيجة المحسوبة</string>
+    <string name="ohms_result_note">V = I × R  •  P = V × I</string>
+    <string name="ohms_reason">قانون أوم: V = I × R. صيغ القدرة المشتقة P = V²/R و P = I²R تنتج عن دمج P = V × I مع V = I × R. تطبق هذه العلاقات على الدوائر المقاومية الصرفة (التيار المستمر أو التيار المتردد بمعامل قدرة يساوي 1).</string>
+    <string name="ohms_formula_explanation">يربط قانون أوم بين الجهد والتيار والمقاومة في الدوائر الكهربائية.</string>
+    <string name="ohms_var_v">الجهد (فولت)</string>
+    <string name="ohms_var_i">التيار (أمبير)</string>
+    <string name="ohms_var_r">المقاومة (أوم Ω)</string>
+    <string name="ohms_var_p">القدرة (واط)</string>
+    <string name="ohms_ref_title">قانون أوم والقدرة — مرجع</string>
+    <string name="ohms_ref_text_1">ينص قانون أوم على أن التيار المار عبر موصل بين نقطتين يتناسب طردياً مع الجهد. ينطبق هذا على العديد من المواد عبر نطاق واسع من الجهود والتيارات.</string>
+    <string name="ohms_ref_text_2">ينطبق قانون أوم على الدوائر التي تحتوي على عناصر مقاومية فقط (بدون مكثفات أو محثات)، سواء كان جهد أو تيار التغذية مستمراً (DC) أو متناوباً (AC).</string>
+    <string name="ohms_ref_wheel_header">عجلة الصيغ</string>
+    <string name="ohms_ref_text_3">في الدوائر المقاومية الصرفة، يندمج قانون جول (P = I²R) مع قانون أوم لإنتاج تعبيرات القدرة البديلة هذه.</string>
+
+    <!-- Voltage Drop Specific -->
+    <string name="voltage_drop_hero_subtitle">النحاس والألومنيوم، 1φ و 3φ. وفقاً لملاحظة NEC 210.19(A) التوضيحية.</string>
+    <string name="voltage_drop_status_pass">مقبول — ضمن الهدف 3% (NEC)</string>
+    <string name="voltage_drop_status_warning">تحذير — ضمن الإجمالي 5% (NEC)</string>
+    <string name="voltage_drop_status_error">تنبيه — يتجاوز حد الهبوط 5%</string>
+    <string name="voltage_drop_result_title">هبوط الجهد المقدر (تشغيل عند 75 درجة مئوية)</string>
+    <string name="voltage_drop_note_pass">ضمن الهدف 3% (NEC) عند 75 درجة مئوية</string>
+    <string name="voltage_drop_note_warning">ضمن الإجمالي 5% (NEC) عند 75 درجة مئوية</string>
+    <string name="voltage_drop_note_error">يتجاوز 5% — قم بزيادة مقاس الموصل</string>
+    <string name="voltage_drop_formula_explanation">حساب هبوط الجهد بناءً على NEC 210.19(A) عند درجة حرارة تشغيل للموصل تبلغ 75 درجة مئوية.</string>
+    <string name="voltage_drop_var_i">تيار الحمل</string>
+    <string name="voltage_drop_var_rho">المقاومية النوعية عند 75 درجة مئوية</string>
+    <string name="voltage_drop_var_k">ثابت الوجه</string>
+    <string name="voltage_drop_var_l">المسافة</string>
+    <string name="voltage_drop_var_a">المساحة</string>
+    <string name="voltage_drop_chart_label">هبوط الجهد</string>
+    <string name="voltage_drop_ref_title">مرجع — هبوط الجهد واختيار الكابلات</string>
+    <string name="voltage_drop_ref_text_1">عندما يتحرك التيار الكهربائي عبر السلك، فإنه يواجه مقاومة. هبوط الجهد هو فقدان الجهد الكهربائي الناتج عن هذه المقاومة. يمكن أن يؤدي الهبوط المفرط إلى وميض الأضواء، وضعف أداء السخانات، وخطر ارتفاع حرارة المحركات.</string>
+    <string name="voltage_drop_ref_highlight">موصى به: يجب أن يكون هبوط الجهد أقل من 5% عند الحمل الكامل. يمكن تحقيق ذلك باختيار مقاس السلك المناسب وتقليل استخدام وصلات التمديد.</string>
+    <string name="voltage_drop_ref_causes_header">أربعة أسباب رئيسية لهبوط الجهد:</string>
+    <string name="voltage_drop_ref_cause_1">1. المادة — النحاس لديه مقاومية نوعية أقل من الألومنيوم، مما ينتج عنه هبوط أقل لنفس المقاس.</string>
+    <string name="voltage_drop_ref_cause_2">2. مقاس السلك — الموصلات ذات القطر الأكبر لديها مقاومة أقل. في نظام AWG، كل انخفاض بمقدار 3 درجات يضاعف مساحة المقطع العرضي.</string>
+    <string name="voltage_drop_ref_cause_3">3. الطول — الأسلاك الأقصر تنتج هبوطاً أقل. يصبح الهبوط ملحوظاً في المسارات الطويلة (المباني الملحقة، مضخات الآبار).</string>
+    <string name="voltage_drop_ref_cause_4">4. التيار — يزيد تيار الحمل الأكبر من هبوط الجهد طردياً (Vd ∝ I).</string>
+    <string name="voltage_drop_ref_ampacity_notes">عوامل السعة التياربة: حزم الكابلات تزيد من الحرارة، مما يقلل السعة التياربة ويزيد هبوط الجهد. تؤثر درجة الحرارة المحيطة أيضاً على السعة التياربة (جدول NEC 310.15(B)(1)). يجب أن يضمن اختيار الكابل سعة كافية للتيار دون ارتفاع مفرط في الحرارة وتوفير تأريض مناسب وفق NEC 250.</string>
+    <string name="voltage_drop_ref_awg_notes">مقاسات AWG الشائعة: 18 AWG (0.82 مم²)، 16 (1.3)، 14 (2.1)، 12 (3.3)، 10 (5.3)، 8 (8.4)، 6 (13.3)، 4 (21.2)، 3 (26.7)، 2 (33.6)، 1 (42.4)، 1/0 (53.5)، 2/0 (67.4)، 3/0 (85.0)، 4/0 (107.2). أرقام AWG الأكبر = سلك أرفع.</string>
+
+    <!-- Power Calculator Specific -->
+    <string name="power_hero_subtitle">معامل قدرة unit 1، 1φ و 3φ. يحول أيضاً بين W و kW و BTU/h و HP.</string>
+    <string name="power_result_title">القيمة المحسوبة</string>
+    <string name="power_formula_explanation">حساب القدرة لدوائر %1$s عند معامل قدرة يساوي 1.</string>
+    <string name="power_var_p">القدرة (واط)</string>
+    <string name="power_var_v">الجهد (فولت)</string>
+    <string name="power_var_i">التيار (أمبير)</string>
+    <string name="power_var_k">ثابت الوجه (1 لـ 1φ، √3 لـ 3φ)</string>
+    <string name="power_ref_title">مرجع — الوحدات الكهربائية وقدرة الأجهزة</string>
+    <string name="power_ref_intro">القدرة هي معدل نقل الطاقة. 1 واط = 1 جول في الثانية. ترتبط الطاقة (E) والقدرة (P) عبر الزمن: E = P × t. تقاس الكيلوواط/ساعة (kWh) الطاقة المستهلكة — وهي الأساس لفواتير الكهرباء.</string>
+    <string name="power_ref_conversions_header">تحويلات الوحدات:</string>
+    <string name="power_ref_appliances_header">قدرة الأجهزة الشائعة (تقديرات):</string>
+
+    <!-- Wire Size Specific -->
+    <string name="wire_size_hero_subtitle">أقل مساحة مقطع للموصل بناءً على هبوط الجهد.</string>
+    <string name="wire_size_status_error">تنبيه — الحمل يتجاوز السعة التياربة للموصل</string>
+    <string name="wire_size_status_warning">تحذير — الهبوط يتجاوز الهدف %1$s%%</string>
+    <string name="wire_size_status_pass">مقبول — تم تحقيق السعة التياربة والهدف</string>
+    <string name="wire_size_result_title">الموصل الموصى به</string>
+    <string name="wire_size_var_k">ثابت الوجه (2 لـ 1φ، √3 لـ 3φ)</string>
+    <string name="wire_size_var_rho">المقاومية النوعية (%1$s Ω·مم²/م)</string>
+    <string name="wire_size_var_i">التيار (%1$s أمبير)</string>
+    <string name="wire_size_var_l">المسافة (%1$s متر)</string>
+    <string name="wire_size_var_vd">الهبوط المسموح (%1$s فولت)</string>
+    <string name="wire_size_formula_explanation">أقل مساحة مقطع عرضي (CSA) مطلوبة للموصل بناءً على هبوط الجهد المسموح به.</string>
+
+    <!-- Motor FLA Specific -->
+    <string name="motor_hero_subtitle">تيار الحمل الكامل، تحويل HP/kW.</string>
+    <string name="motor_label_power">قدرة المحرك</string>
+    <string name="motor_label_efficiency">الكفاءة</string>
+    <string name="motor_label_pf">معامل القدرة</string>
+    <string name="motor_result_title">تيار الحمل الكامل والتقييم</string>
+    <string name="motor_formula_explanation">حساب تيار الحمل الكامل لمقومات التيار المتناوب %1$s وفقاً لـ NEC الباب 430.</string>
+    <string name="motor_var_p">القدرة (واط)</string>
+    <string name="motor_var_v">الجهد (فولت)</string>
+    <string name="motor_var_eff">الكفاءة (η)</string>
+    <string name="motor_var_pf">معامل القدرة (PF)</string>
+    <string name="motor_var_k">ثابت الوجه (1 لـ 1φ، √3 لـ 3φ)</string>
+
+    <!-- EV Charger Specific -->
+    <string name="ev_charger_hero_subtitle">حمل ووقت وطاقة شاحن المركبات الكهربائية EVSE وفق NEC 625.42.</string>
+    <string name="ev_charger_label_rating">تقييم الشاحن</string>
+    <string name="ev_charger_label_supply_voltage">جهد التغذية</string>
+    <string name="ev_charger_label_charge_time">وقت الشحن</string>
+    <string name="ev_charger_label_battery_capacity">سعة البطارية</string>
+    <string name="ev_charger_result_title">قدرة الشحن</string>
+    <string name="ev_charger_reason_default">يتطلب NEC 625.42 اعتبار شاحن EVSE حملاً مستمراً (معامل 125%).</string>
+    <string name="ev_charger_formula_explanation">حساب قدرة الشحن المستمر ووقت الشحن لشواحن EVSE وفقاً لـ NEC 625.42.</string>
+    <string name="ev_charger_var_p">القدرة (كيلوواط)</string>
+    <string name="ev_charger_var_v">الجهد (فولت)</string>
+    <string name="ev_charger_var_i">التيار (أمبير)</string>
+    <string name="ev_charger_var_k">ثابت الوجه (1 لـ 1φ، √3 لـ 3φ)</string>
+
+    <!-- Solar PV Specific -->
+    <string name="solar_pv_hero_subtitle">حجم المصفوفة والسلاسل وفق NEC 690.7 و 690.8.</string>
+    <string name="solar_pv_label_panel_wattage">قدرة اللوح</string>
+    <string name="solar_pv_label_num_panels">عدد الألواح</string>
+    <string name="solar_pv_label_voc">Voc (الدائرة المفتوحة)</string>
+    <string name="solar_pv_label_vmp">Vmp (أقصى قدرة)</string>
+    <string name="solar_pv_label_inverter_v">أقصى جهد مدخل للمحول</string>
+    <string name="solar_pv_label_voc_temp">معامل حرارة Voc</string>
+    <string name="solar_pv_label_min_temp">أقل حرارة محيطة</string>
+    <string name="solar_pv_result_title">حجم المصفوفة والجهد</string>
+    <string name="solar_pv_reason_default">يتطلب NEC 690.7 تصحيح الجهد عند أدنى درجة حرارة. يتطلب NEC 690.8 معامل تيار مستمر 125%.</string>
+    <string name="solar_pv_formula_explanation">حساب حجم السلاسل والمصفوفة الشمسية الكهروضوئية وفقاً لإرشادات تصحيح الحرارة في NEC 690.7.</string>
+    <string name="solar_pv_var_ptotal">إجمالي قدرة المصفوفة</string>
+    <string name="solar_pv_var_voc_max">Voc المصحح بالحرارة</string>
+    <string name="solar_pv_var_n">عدد الألواح</string>
+    <string name="solar_pv_var_beta">معامل الحرارة</string>
+
+    <!-- Cable Tray Specific -->
+    <string name="cable_tray_hero_subtitle">نسبة الامتلاء وفق NEC 392.22.</string>
+    <string name="cable_tray_label_width">عرض مسار الكابلات</string>
+    <string name="cable_tray_label_depth">عمق مسار الكابلات</string>
+    <string name="cable_tray_label_num_cables">عدد الكابلات</string>
+    <string name="cable_tray_label_diameter">قطر الكابل</string>
+    <string name="cable_tray_status_pass">مقبول — ضمن حد NEC</string>
+    <string name="cable_tray_status_error">تنبيه — يتجاوز حد الامتلاء 50%</string>
+    <string name="cable_tray_result_title">امتلاء مسار الكابلات</string>
+    <string name="cable_tray_formula_explanation">حساب نسبة امتلاء مسار الكابلات وفقاً لـ NEC 392.22.</string>
+    <string name="cable_tray_var_n">عدد الكابلات</string>
+    <string name="cable_tray_var_r">نصف قطر الكابل (مم)</string>
+    <string name="cable_tray_var_w">عرض المسار (مم)</string>
+    <string name="cable_tray_var_d">عمق المسار (مم)</string>
+
+    <!-- Conduit Fill Specific -->
+    <string name="conduit_fill_hero_subtitle">الباب 9 من NEC — امتلاء القناة والأسلاك.</string>
+    <string name="conduit_fill_label_type">نوع القناة</string>
+    <string name="conduit_fill_label_insulation">عزل الأسلاك</string>
+    <string name="conduit_fill_label_trade_size">المقاس التجاري</string>
+    <string name="conduit_fill_label_conductors">عدد الموصلات</string>
+    <string name="conduit_fill_label_conductor_size">مقاس الموصل</string>
+    <string name="conduit_fill_status_pass">مقبول — ضمن حد NEC</string>
+    <string name="conduit_fill_status_error">تنبيه — القناة ممتلئة للغاية</string>
+    <string name="conduit_fill_result_title">امتلاء القناة</string>
+
+    <!-- Transformer Sizing Specific -->
+    <string name="transformer_hero_subtitle">حجم kVA، تيار الابتدائي/الثانوي، تيار القصر.</string>
+    <string name="transformer_label_kva">قدرة kVA</string>
+    <string name="transformer_label_pri_v">جهد الابتدائي</string>
+    <string name="transformer_label_sec_v">جهد الثانوي</string>
+    <string name="transformer_label_impedance">المعاوقة</string>
+    <string name="transformer_result_title">تقييم المحول %1$s</string>
+    <string name="transformer_formula_explanation">حساب تيار الحمل الكامل الابتدائي/الثانوي وتيار القصر المتاح للمحول وفقاً لـ NEC 450.3.</string>
+
+    <!-- Grounding &amp; Bonding Specific -->
+    <string name="grounding_hero_subtitle">GEC وفق NEC 250.66، EGC وفق NEC 250.122.</string>
+    <string name="grounding_label_service_rating">تقييم الخدمة</string>
+    <string name="grounding_label_ocpd_rating">تقييم الحماية OCPD</string>
+    <string name="grounding_gec_title">موصل إلكترود التأريض (GEC)</string>
+    <string name="grounding_egc_title">موصل تأريض المعدات (EGC)</string>
+    <string name="grounding_gec_reason">NEC 250.66: يتم تحديد مقاس موصل إلكترود التأريض بناءً على أكبر موصل لمدخل الخدمة.</string>
+    <string name="grounding_egc_reason">NEC 250.122: يتم تحديد مقاس موصل تأريض المعدات بناءً على تقييم أداة الحماية من التيار الزائد.</string>
+
+    <!-- Short-Circuit Current Specific -->
+    <string name="short_circuit_hero_subtitle">تيار القصر المتاح وفق NEC 110.24.</string>
+    <string name="short_circuit_label_transformer_kva">قدرة المحول kVA</string>
+    <string name="short_circuit_label_secondary_v">جهد الثانوي</string>
+    <string name="short_circuit_label_impedance">المعاوقة</string>
+    <string name="short_circuit_label_distance">المسافة إلى اللوحة</string>
+    <string name="short_circuit_xfmr_title">تيار القصر عند أطراف المحول</string>
+    <string name="short_circuit_panel_title">تيار القصر المتاح عند اللوحة الرئيسية</string>
+    <string name="short_circuit_xfmr_reason">يتطلب NEC 110.24 وضع علامة ميدانية لتيار القصر المتاح. لمعدات الخدمة، يجب أن تكون العلامة واضحة ومتينة.</string>
+    <string name="short_circuit_panel_reason">حساب العطل نقطة بنقطة مع إدراج معاوقة الموصلات.</string>
+    <string name="short_circuit_formula_explanation">حساب تيار القصر المتاح نقطة بنقطة وفقاً لـ NEC 110.24.</string>
+    <string name="short_circuit_var_xfmr">تيار القصر عند المحول</string>
+    <string name="short_circuit_var_flc">تيار الحمل الكامل الثانوي</string>
+    <string name="short_circuit_var_imp">معاوقة المحول</string>
+
+    <!-- Service Load Specific -->
+    <string name="service_load_hero_subtitle">الطريقة الاختيارية NEC 220.82 للمنازل.</string>
+    <string name="service_load_label_living_area">المساحة السكنية</string>
+    <string name="service_load_label_small_appliance">دوائر الأجهزة الصغيرة (3,000 VA)</string>
+    <string name="service_load_label_laundry">دائرة الغسيل (1,500 VA)</string>
+    <string name="service_load_label_range">الفرن / الموقد</string>
+    <string name="service_load_label_dryer">مجفف الملابس</string>
+    <string name="service_load_label_ac">التكييف المركزي</string>
+    <string name="service_load_label_ac_size">حجم التكييف</string>
+    <string name="service_load_label_heat">التدفئة الكهربائية</string>
+    <string name="service_load_label_heat_size">حجم التدفئة</string>
+    <string name="service_load_result_title">أقل تقييم للخدمة</string>
+    <string name="service_load_reason">حساب اختياري NEC 220.82 للوحدات السكنية. 3 VA/sq ft للإضاءة العامة، معامل طلب 35% للزيادة فوق 3,000 VA. التكييف يحسب بالأكبر بين التدفئة أو التكييف وفق NEC 220.60.</string>
+
+    <!-- PFC Specific -->
+    <string name="pfc_hero_subtitle">حجم بنك المكثفات المطلوب وفق NEC 460.</string>
+    <string name="pfc_label_load_power">قدرة الحمل</string>
+    <string name="pfc_label_current_pf">معامل القدرة الحالي</string>
+    <string name="pfc_label_target_pf">معامل القدرة المستهدف</string>
+    <string name="pfc_result_title">التصحيح المطلوب</string>
+    <string name="pfc_reason_default">يقلل تصحيح معامل القدرة من التيار التفاعلي، ويخفض الفقد، وقد يجنب غرامات شركاء الكهرباء. تأتي بنوك المكثفات بمقاسات قياسية.</string>
+
+    <!-- NEC Reference Specific -->
+    <string name="nec_reference_hero_subtitle">جداول شائعة للاستخدام الميداني.</string>
+    <string name="nec_reference_header_tables">جداول المرجع الفني</string>
+    <string name="nec_reference_card_310_16">NEC 310.16 — السعة التياربة للموصلات (عمود 75°C)</string>
+    <string name="nec_reference_card_250_66">NEC 250.66 — موصل إلكترود التأريض (GEC - نحاس)</string>
+    <string name="nec_reference_card_250_122">NEC 250.122 — موصل تأريض المعدات (EGC - نحاس)</string>
+    <string name="nec_reference_card_430_250">NEC 430.250 — تيار FLC للمحركات 3φ (460V)</string>
+
+    <!-- Capacitor &amp; Reactance Specific -->
+    <string name="capacitor_hero_subtitle">المفاعلة وحسابات التوالي/التوازي</string>
+    <string name="capacitor_mode_reactance">المفاعلة Xc</string>
+    <string name="capacitor_mode_series_parallel">التوالي / التوازي</string>
+    <string name="capacitor_label_capacitance">السعة</string>
+    <string name="capacitor_label_frequency">التردد</string>
+    <string name="capacitor_label_cap_a">المكثف A</string>
+    <string name="capacitor_label_cap_b">المكثف B</string>
+    <string name="capacitor_mode_series">التوالي</string>
+    <string name="capacitor_mode_parallel">التوازي</string>
+    <string name="capacitor_warn_cap_gt_zero">يجب أن تكون السعة أكبر من الصفر</string>
+    <string name="capacitor_warn_freq_gt_zero">يجب أن يكون التردد أكبر من الصفر</string>
+    <string name="capacitor_warn_cap_a_gt_zero">يجب أن يكون المكثف A أكبر من الصفر</string>
+    <string name="capacitor_warn_cap_b_gt_zero">يجب أن يكون المكثف B أكبر من الصفر</string>
+    <string name="capacitor_result_reactance">المفاعلة السعوية</string>
+    <string name="capacitor_result_eq_series">السعة المكافئة (التوالي)</string>
+    <string name="capacitor_result_eq_parallel">السعة المكافئة (التوازي)</string>
+    <string name="capacitor_reason_reactance">تقل المفاعلة السعوية مع زيادة التردد أو السعة.</string>
+    <string name="capacitor_reason_series">في التوالي، Ceq = (C1 × C2) / (C1 + C2).</string>
+    <string name="capacitor_reason_parallel">في التوازي، Ceq = C1 + C2.</string>
+    <string name="capacitor_formula_explanation_reactance">تقل المفاعلة السعوية مع زيادة التردد أو السعة. في التيار المستمر (f = 0)، يعمل المكثف كدائرة مفتوحة (Xc لا نهائية). عند الترددات العالية جداً، يقترب من دائر قصر.</string>
+    <string name="capacitor_formula_explanation_series">في التوالي، تكون السعة الإجمالية دائماً أقل من أصغر مكثف.</string>
+    <string name="capacitor_formula_explanation_parallel">في التوازي، تضاف السعات مباشرة مع زيادة مساحة اللوحات الفعالة.</string>
+
+    <!-- Fuse Rating Specific -->
+    <string name="fuse_hero_subtitle">يوصي بحجم المصهر المناسب لحملك</string>
+    <string name="fuse_label_load_current">تيار الحمل</string>
+    <string name="fuse_unit_amps">A (أمبير)</string>
+    <string name="fuse_unit_milliamps">mA (مللي أمبير)</string>
+    <string name="fuse_label_load_type">نوع الحمل</string>
+    <string name="fuse_warn_undersized">تحذير: المصهر أصغر من المطلوب — الحمل (%1$s A) يتجاوز تقييم المصهر (%2$s A)</string>
+    <string name="fuse_warn_oversized">تحذير: المصهر قد يكون أكبر من المطلوب (%1$s%% من الحمل) — فكر في تقييم أقل</string>
+    <string name="fuse_result_recommended">حجم المصهر الموصى به</string>
+    <string name="fuse_result_next_higher">الحجم القياسي الأعلى التالي</string>
+    <string name="fuse_note_next_higher">خيار قياسي أعلى بديل</string>
+    <string name="fuse_result_safety_margin">هامش الأمان</string>
+    <string name="fuse_reason_recommended">تم اختيار تقييم المصهر القياسي ليستوعب تيار الحمل ومعامل بدء التشغيل.</string>
+    <string name="fuse_formula_explanation">يوصي NEC بمصهرات بنسبة 125% للحمل المستمر. قد تتطلب أحمال المحركات حتى 175% لتيار بدء التشغيل. اختر دائماً حجماً قياسياً عند أو أعلى من الحد الأدنى المحسوب.</string>
+    <string name="fuse_type_continuous">حمل مستمر (125%)</string>
+    <string name="fuse_type_motor_starting">بدء تشغيل المحرك (150%)</string>
+    <string name="fuse_type_lighting">الإضاءة (125%)</string>
+    <string name="fuse_type_electronics">الإلكترونيات (110%)</string>
+    <string name="fuse_type_motor_heavy">محرك خدمة شاقة (175%)</string>
+    <string name="fuse_type_transformer">تيار البدء للمحول (125%)</string>
+    <string name="fuse_type_control">دائرة التحكم (150%)</string>
+
+    <!-- LED Resistor Specific -->
+    <string name="led_resistor_hero_subtitle">حساب قيمة المقاومة والقدرة الأدنى المطلوبة لـ LED</string>
+    <string name="led_resistor_label_supply">جهد التغذية</string>
+    <string name="led_resistor_label_fwd">الجهد الأمامي لـ LED (Vf)</string>
+    <string name="led_resistor_label_current">التيار المستهدف لـ LED</string>
+    <string name="led_resistor_label_series">LEDs على التوالي</string>
+    <string name="led_resistor_warn_supply_gt_fwd">يجب أن يكون جهد التغذية أكبر من الجهد الأمامي لـ LED</string>
+    <string name="led_resistor_warn_current_gt_100ma">التيار يتجاوز 100 mA — تحقق من تقييم LED</string>
+    <string name="led_resistor_warn_resistance_lt_10">مقاومة صغيرة جداً — تحقق من التوصيل وتكوين LED</string>
+    <string name="led_resistor_result_resistance">المقاومة المطلوبة</string>
+    <string name="led_resistor_result_power">تبديد القدرة</string>
+    <string name="led_resistor_result_circuit_current">تيار الدائرة</string>
+    <string name="led_resistor_result_efficiency">الكفاءة</string>
+    <string name="led_resistor_result_vr">Vr (المقاومة)</string>
+    <string name="led_resistor_result_vleds">VLEDs (الإجمالي)</string>
+    <string name="led_resistor_reason_resistance">أقل مقاومة محسوبة للحد من التيار الأمامي لـ LED.</string>
+    <string name="led_resistor_reason_power">اختر تقييم واط للمقاومة أعلى من التبديد الفعلي.</string>
+    <string name="led_resistor_formula_explanation">تحدد المقاومة التيار المار عبر LED. اختر دائماً القدرة القياسية التالية أعلى من التبديد المحسوب للوثوقية.</string>
+
+    <!-- Resistor Color Specific -->
+    <string name="resistor_color_hero_subtitle">فك شفرة مقاومات 4 أو 5 أو 6 نطاقات</string>
+    <string name="resistor_color_header_select">حدد النطاقات والألوان</string>
+    <string name="resistor_color_label_band1">النطاق الأول</string>
+    <string name="resistor_color_label_band2">النطاق الثاني</string>
+    <string name="resistor_color_label_band3">النطاق الثالث</string>
+    <string name="resistor_color_label_multiplier">المعامل</string>
+    <string name="resistor_color_label_tolerance">التفاوت</string>
+    <string name="resistor_color_label_temp_coeff">معامل الحرارة</string>
+    <string name="resistor_color_result_title">المقاومة</string>
+    <string name="resistor_color_label_min">الحد الأدنى</string>
+    <string name="resistor_color_label_max">الحد الأقصى</string>
+    <string name="resistor_color_formula_explanation">تستخدم شفرات ألوان المقاومة معياراً حيث يمثل كل لون رقماً أو معاملاً. النطاقات الأولى هي الأرقام المعنوية، يليها المعامل ثم التفاوت. تعكس الفجوة الأكبر اتجاه القراءة. تضيف المقاومات ذات الستة نطاقات معامل درجة الحرارة.</string>
+
+    <!-- Resistor Color Names (User-Visible Labels) -->
+    <string name="color_none">بدون</string>
+    <string name="color_pink">وردي</string>
+    <string name="color_silver">فضي</string>
+    <string name="color_gold">ذهبي</string>
+    <string name="color_black">أسود</string>
+    <string name="color_brown">بني</string>
+    <string name="color_red">أحمر</string>
+    <string name="color_orange">برتقالي</string>
+    <string name="color_yellow">أصفر</string>
+    <string name="color_green">أخضر</string>
+    <string name="color_blue">أزرق</string>
+    <string name="color_violet">بنفسجي</string>
+    <string name="color_grey">رمادي</string>
+    <string name="color_white">أبيض</string>
+
+    <!-- Unit Converter Specific -->
+    <string name="unit_converter_header_select_units">حدد الفئة والوحدات</string>
+    <string name="unit_converter_label_value">القيمة</string>
+    <string name="unit_converter_msg_enter_value">أدخل قيمة للتحويل</string>
+    <string name="unit_converter_result_title">نتيجة التحويل</string>
+
+    <!-- Dynamic Formatters: Ohm's Law -->
+    <string name="ohms_result_format_rp">R: %1$s Ω  •  P: %2$s W</string>
+    <string name="ohms_result_format_ip">I: %1$s A  •  P: %2$s W</string>
+    <string name="ohms_result_format_vp">V: %1$s V  •  P: %2$s W</string>
+
+    <!-- Dynamic Formatters: Voltage Drop -->
+    <string name="voltage_drop_formula_step">Vd = %1$s × %2$s × %3$s × %4$s ÷ %5$s = %6$s V</string>
+    <string name="voltage_drop_result_val">%1$s V (%2$s%%)</string>
+    <string name="voltage_drop_reason_pass">✓ ملاحظة NEC 210.19(A) التوضيحية: Vd %1$s%% ≤3%% المستهدف. Vd = %2$s V عند %3$s V، %4$s مم² %5$s %6$s عند 75 درجة مئوية.</string>
+    <string name="voltage_drop_reason_warn">⚠️ Vd %1$s%% يتجاوز 3%% (المغذي) ولكن ضمن 5%% (المغذي+الفرعي). ملاحظة NEC 210.19(A) التوضيحية.</string>
+    <string name="voltage_drop_reason_err">⚠️ Vd %1$s%% يتجاوز التوصية الإجمالية 5%%. قم بزيادة مقاس الموصل أو تقليل الطول.</string>
+
+    <!-- Dynamic Formatters: Power -->
+    <string name="power_result_w">%1$s W</string>
+    <string name="power_result_a">%1$s A</string>
+    <string name="power_result_v">%1$s V</string>
+    <string name="power_reason_format">صيغة القدرة لـ %1$s عند معامل قدرة يساوي 1. للأحمال التفاعلية، اضرب في معامل القدرة PF.</string>
+    <string name="power_ref_usage_format">مدخلاتك: %1$s W عند التشغيل 1 ساعة/يوم = %2$s kWh/يوم، %3$s kWh/شهر.</string>
+
+    <!-- Dynamic Formatters: Wire Size -->
+    <string name="wire_size_result_min">الحد الأدنى المطلوب: %1$s مم²</string>
+    <string name="wire_size_result_rec">الموصى به: %1$s مم² %2$s · الهبوط المقدر: %3$s V (%4$s%%)</string>
+    <string name="wire_size_formula_step">A = k × ρ × I × L ÷ Vd\nA = %1$s × %2$s × %3$s × %4$s ÷ %5$s = %6$s مم²</string>
+    <string name="wire_size_reason_nec">NEC 310.16 75°C: %1$s مم² %2$s = %3$s A\n</string>
+    <string name="wire_size_reason_cont">حمل مستمر (125%%): %1$s A. التخفيض عند 30 درجة مئوية: %2$s A.\n</string>
+    <string name="wire_size_reason_overloaded">⚠️ الحمل يتجاوز السعة التياربة! قم بزيادة مقاس الموصل.\n</string>
+    <string name="wire_size_reason_sf">✓ السعة التياربة كافية (هامش الأمان: %1$s×).\n</string>
+    <string name="wire_size_reason_vd">ملاحظة NEC 210.19(A) التوضيحية: هدف الهبوط ≤%1$s%%. الفعلي: %2$s%%.</string>
+    <string name="wire_size_reason_larger"> فكر في موصل بمقاس أكبر.</string>
+
+    <!-- Dynamic Formatters: Motor FLA -->
+    <string name="motor_result_flc_val">FLC: %1$s A\n%2$s kW / %3$s HP</string>
+    <string name="motor_reason_format">تيار الحمل الكامل لمحرك %1$s. توفر جداول NEC 430.248 (1φ) / 430.250 (3φ) قيماً قياسية لـ FLC. قم دائماً بتحديد مقاس موصلات الفرع بنسبة 125%% من FLC وفقاً لـ NEC 430.22.</string>
+
+    <!-- Dynamic Formatters: EV Charger -->
+    <string name="ev_charger_result_kw">%1$s kW</string>
+    <string name="ev_charger_detail_kwh">%1$s kWh/جلسة</string>
+    <string name="ev_charger_detail_hrs">%1$s ساعة للشحن الكامل</string>
+    <string name="ev_charger_detail_breaker">القاطع: %1$s A (125%%)</string>
+    <string name="ev_charger_reason_breaker">NEC 625.42: يعتبر شاحن EVSE حملاً مستمراً. دائرة الفرع = %1$s A (125%% من %2$s A). القاطع القياسي: الحجم الأعلى التالي %3$s A.</string>
+
+    <!-- Dynamic Formatters: Solar PV -->
+    <string name="solar_pv_result_kw">%1$s kW</string>
+    <string name="solar_pv_nec6908_min">أقل موصل NEC 690.8: %1$s A @ 125%%</string>
+    <string name="solar_pv_detail_voc">أقصى Voc: %1$s V</string>
+    <string name="solar_pv_reason_voc">NEC 690.7: أقصى Voc = %1$s V. </string>
+    <string name="solar_pv_reason_exceeds_600">⚠️ يتجاوز حد 600V الشائع.</string>
+    <string name="solar_pv_reason_within_600">✓ ضمن حد 600V.</string>
+
+    <!-- Dynamic Formatters: Cable Tray -->
+    <string name="cable_tray_result_fill">%1$s%% نسبة الامتلاء</string>
+    <string name="cable_tray_detail_carea">مساحة الكابلات: %1$s سم²</string>
+    <string name="cable_tray_detail_tarea">مساحة المسار: %1$s سم²</string>
+
+    <!-- Dynamic Formatters: Conduit Fill -->
+    <string name="conduit_fill_reason_nec">جدول 1 NEC الباب 9: %1$s. مساحة الأسلاك: %2$s in²، القناة: %3$s in².</string>
+    <string name="conduit_fill_result_val">%1$s%%</string>
+    <string name="conduit_fill_limit_val">الحد: %1$s%%</string>
+
+    <!-- Dynamic Formatters: Transformer Sizing -->
+    <string name="transformer_result_val">الابتدائي: %1$s A  /  الثانوي: %2$s A</string>
+    <string name="transformer_detail_val">الثانوي: %1$s A  •  تيار القصر: %2$s A @ %3$s%% Z</string>
+    <string name="transformer_step_ipri">I_pri = kVA × 1000 ÷ (V_pri × k)\nI_pri = %1$s × 1000 ÷ (%2$s × %3$s) = %4$s A</string>
+
+    <!-- Dynamic Formatters: Grounding &amp; Bonding -->
+    <string name="grounding_result_gec">مقاس GEC: %1$s</string>
+    <string name="grounding_note_service">بناءً على مقاس مدخل الخدمة (%1$s A)</string>
+    <string name="grounding_result_egc">مقاس EGC: %1$s</string>
+    <string name="grounding_note_ocpd">بناءً على تقييم الحماية الرئيسية OCPD (%1$s A)</string>
+
+    <!-- Dynamic Formatters: Short-Circuit Current -->
+    <string name="short_circuit_xfmr_val">%1$s A</string>
+    <string name="short_circuit_sec_flc_note">تيار FLC الثانوي: %1$s A @ %2$s%% Z</string>
+    <string name="short_circuit_panel_val">%1$s A</string>
+    <string name="short_circuit_feeder_dist_note">مسافة المغذي: %1$s قدم</string>
+    <string name="short_circuit_step_xfmr">I_sc_xfmr = %1$s A</string>
+    <string name="short_circuit_step_panel">I_sc_panel = %1$s A</string>
+
+    <!-- Dynamic Formatters: Dwelling Service Load -->
+    <string name="service_load_result_val">%1$s kVA / %2$s</string>
+    <string name="service_load_detail_val">عام: %1$s VA  •  فرن: %2$s VA  •  مجفف: %3$s VA  •  تكييف: %4$s VA</string>
+
+    <!-- Dynamic Formatters: Power Factor Correction (PFC) -->
+    <string name="pfc_result_val">%1$s kVAR</string>
+    <string name="pfc_detail_bank">بنك قياسي: %1$s kVAR</string>
+    <string name="pfc_detail_flc">تيار FLC الجديد: %1$s A</string>
+    <string name="pfc_detail_pf">معامل القدرة: %1$s → %2$s</string>
+    <string name="pfc_step_qc">Qc = P × (tan(φ₁) - tan(φ₂))\nQc = %1$s × (tan(%2$s) - tan(%3$s)) = %4$s kVAR</string>
+    <string name="pfc_reason_nec">NEC 460: بنوك المكثفات مخصصة لتصحيح معامل القدرة. المطلوب: %1$s kVAR. البنك القياسي: %2$s kVAR (المقاس القياسي الأقرب). تم تحسين معامل القدرة من %3$s إلى %4$s. تحقق من المحتوى التوافقي قبل التركيب — أضف مفاعلات مفلترة إذا كانت THD &gt; 5%%.</string>
+
+    <!-- Dynamic Formatters: Capacitance &amp; Reactance -->
+    <string name="capacitor_result_xc_val">%1$s Ω</string>
+    <string name="capacitor_note_detail">C1 = %1$s  •  C2 = %2$s</string>
+    <string name="capacitor_var_xc_val">المفاعلة السعوية (%1$s)</string>
+    <string name="capacitor_var_f_val">التردد (%1$s Hz)</string>
+    <string name="capacitor_var_c_val">السعة (%1$s)</string>
+    <string name="capacitor_step_xc_1">Xc = 1 / (2 × π × %1$s × %2$s)</string>
+    <string name="capacitor_step_xc_2">Xc = 1 / %1$s</string>
+    <string name="capacitor_var_ca_val">المكثف A (%1$s)</string>
+    <string name="capacitor_var_cb_val">المكثف B (%1$s)</string>
+    <string name="capacitor_var_ceq_val">السعة المكافئة (%1$s)</string>
+    <string name="capacitor_step_ceq_1">Ceq = (%1$s × %2$s) / (%3$s + %4$s)</string>
+    <string name="capacitor_step_ceq_2">Ceq = %1$s / %2$s</string>
+    <string name="capacitor_step_par_1">Ceq = %1$s + %2$s</string>
+
+    <!-- Dynamic Formatters: Fuse Rating -->
+    <string name="fuse_result_recommended_val">%1$s A</string>
+    <string name="fuse_note_recommended">%1$s  •  الحد الأدنى المطلوب: %2$s A</string>
+    <string name="fuse_result_next_higher_val">%1$s A</string>
+    <string name="fuse_result_safety_margin_val">%1$s%%</string>
+    <string name="fuse_note_safety_margin">تقييم المصهر يشكل %1$s%% من تيار الحمل الفعلي</string>
+    <string name="fuse_var_load_val">تيار الحمل (%1$s A)</string>
+    <string name="fuse_var_factor_val">معامل %1$s: %2$s</string>
+    <string name="fuse_var_selected_val">المصهر القياسي المختار (%1$s A)</string>
+    <string name="fuse_step_min_amps">%1$s × %2$s = %3$s A</string>
+    <string name="fuse_step_select_std">اختر مصهراً قياسياً ≥ %1$s A</string>
+    <string name="fuse_step_recommended">الموصى به: %1$s A</string>
+    <string name="fuse_step_alternative">البديل: %1$s A</string>
+
+    <!-- Dynamic Formatters: LED Resistor -->
+    <string name="led_resistor_step_calc">R = (%1$s − %2$s×%3$s) ÷ %4$s</string>
+    <string name="led_resistor_step_res">R = %1$s ÷ %2$s = %3$s Ω</string>
+    <string name="led_resistor_step_curr">I = %1$s ÷ %2$s = %3$s A</string>
+    <string name="led_resistor_step_power">P = %1$s² × %2$s = %3$s W</string>
+    <string name="led_resistor_result_r_val">%1$s Ω</string>
+    <string name="led_resistor_note_e12">الأقرب في E12: %1$s</string>
+    <string name="led_resistor_result_p_val">%1$s W</string>
+    <string name="led_resistor_note_wattage">القدرة الموصى بها: %1$s W</string>
+    <string name="led_resistor_result_eff_val">%1$s%%</string>
+    <string name="led_resistor_result_vr_val">%1$s V</string>
+    <string name="led_resistor_result_vleds_val">%1$s V</string>
+    <string name="led_resistor_var_vs_val">جهد التغذية (%1$s V)</string>
+    <string name="led_resistor_var_vf_val">الجهد الأمامي لـ LED (%1$s V)</string>
+    <string name="led_resistor_var_n_val">LEDs على التوالي (%1$d)</string>
+    <string name="led_resistor_var_i_val">التيار المستهدف (%1$s A)</string>
+    <string name="led_resistor_canvas_supply">%1$sV</string>
+    <string name="led_resistor_canvas_vf">%1$sV  ×%2$d</string>
+    <string name="led_resistor_canvas_current">%1$s →</string>
+
+    <!-- Dynamic Formatters: Resistor Color Decoder -->
+    <string name="resistor_color_notation">%1$s ±%2$s%%</string>
+    <string name="resistor_color_band_digit">%1$s(%2$d)</string>
+    <string name="resistor_color_step_digits">نطاقات الأرقام: %1$s</string>
+    <string name="resistor_color_step_mult">المعامل: %1$s (×10^%2$d)</string>
+    <string name="resistor_color_step_tol">التفاوت: ±%1$s%% (%2$s)</string>
+    <string name="resistor_color_step_calc">المقاومة = %1$s × 10^%2$d = %3$s Ω</string>
+    <string name="resistor_color_step_rounded">المقرب: %1$s</string>
+    <string name="resistor_color_step_range">النطاق: %1$s – %2$s</string>
+    <string name="resistor_color_step_tc">معامل الحرارة: %1$d ppm/K (%2$s)</string>
+    <string name="resistor_color_note_detail">التفاوت: ±%1$s%%  •  النطاق: %2$s – %3$s</string>
+    <string name="resistor_color_reason_notation">الترميز القياسي: %1$s</string>
+    <string name="resistor_color_card_tol">±%1$s%%</string>
+    <string name="resistor_color_card_tc">معامل الحرارة: %1$d ppm/K</string>
+    <string name="resistor_color_var_d1">الرقم الأول (%1$s = %2$d)</string>
+    <string name="resistor_color_var_d2">الرقم الثاني (%1$s = %2$d)</string>
+    <string name="resistor_color_var_d3">الرقم الثالث (%1$s = %2$d)</string>
+    <string name="resistor_color_var_m">المعامل (%1$s = 10^%2$d)</string>
+    <string name="resistor_color_var_t">التفاوت (±%1$s%%)</string>
+
+    <!-- Dynamic Formatters: Unit Converter -->
+    <string name="unit_converter_result_val">%1$s %2$s = %3$s %4$s</string>
+
+    <!-- Central Plurals (PLU-1 to PLU-7) -->
+    <plurals name="plurals_resistor_band_count">
+        <item quantity="zero">بدون نطاقات</item>
+        <item quantity="one">نطاق واحد (%1$d)</item>
+        <item quantity="two">نطاقان (%1$d)</item>
+        <item quantity="few">%1$d نطاقات</item>
+        <item quantity="many">%1$d نطاقاً</item>
+        <item quantity="other">%1$d نطاق</item>
+    </plurals>
+
+    <plurals name="plurals_led_count">
+        <item quantity="zero">بدون LEDs</item>
+        <item quantity="one">LED واحد (%1$d)</item>
+        <item quantity="two">اثنان LEDs (%1$d)</item>
+        <item quantity="few">%1$d LEDs</item>
+        <item quantity="many">%1$d LED</item>
+        <item quantity="other">%1$d LED</item>
+    </plurals>
+
+    <plurals name="plurals_solar_panel_count">
+        <item quantity="zero">بدون ألواح</item>
+        <item quantity="one">لوح واحد (%1$d)</item>
+        <item quantity="two">لوحان (%1$d)</item>
+        <item quantity="few">%1$d ألواح</item>
+        <item quantity="many">%1$d لوحاً</item>
+        <item quantity="other">%1$d لوح</item>
+    </plurals>
+
+    <plurals name="plurals_solar_string_count">
+        <item quantity="zero">بدون سلاسل</item>
+        <item quantity="one">سلسلة واحدة (%1$d)</item>
+        <item quantity="two">سلسلتان (%1$d)</item>
+        <item quantity="few">%1$d سلاسل</item>
+        <item quantity="many">%1$d سلسلة</item>
+        <item quantity="other">%1$d سلسلة</item>
+    </plurals>
+
+    <plurals name="plurals_cable_count">
+        <item quantity="zero">بدون كابلات</item>
+        <item quantity="one">كابل واحد (%1$d)</item>
+        <item quantity="two">كابلان (%1$d)</item>
+        <item quantity="few">%1$d كابلات</item>
+        <item quantity="many">%1$d كابلاً</item>
+        <item quantity="other">%1$d كابل</item>
+    </plurals>
+
+    <plurals name="plurals_conductor_count">
+        <item quantity="zero">بدون موصلات</item>
+        <item quantity="one">موصل واحد (%1$d)</item>
+        <item quantity="two">موصلان (%1$d)</item>
+        <item quantity="few">%1$d موصلات</item>
+        <item quantity="many">%1$d موصلاً</item>
+        <item quantity="other">%1$d موصل</item>
+    </plurals>
+
+    <plurals name="plurals_search_results">
+        <item quantity="zero">بدون نتائج</item>
+        <item quantity="one">نتيجة واحدة (%1$d)</item>
+        <item quantity="two">نتيجتان (%1$d)</item>
+        <item quantity="few">%1$d نتائج</item>
+        <item quantity="many">%1$d نتيجة</item>
+        <item quantity="other">%1$d نتيجة</item>
+    </plurals>
+
+    <!-- Dynamic Accessibility Descriptors (ACC-01 to ACC-12) -->
+    <string name="cd_gauge_arc_val">%1$s %2$s</string>
+    <string name="cd_fill_bar_val">%1$s من %2$s</string>
+    <string name="cd_chart_axis_val">%1$s بالمائة</string>
+
+    <string name="cd_ohms_result">نتيجة قانون أوم: %1$s</string>
+    <string name="cd_vd_result">نتيجة هبوط الجهد: %1$s فولت، %2$s بالمائة</string>
+    <string name="cd_power_result">نتيجة القدرة: %1$s</string>
+    <string name="cd_wire_size_result">نتيجة مقاس السلك: %1$s</string>
+    <string name="cd_motor_result">نتيجة تيار المحرك FLC: %1$s</string>
+    <string name="cd_ev_result">نتيجة قدرة الشاحن: %1$s</string>
+    <string name="cd_solar_result">نتيجة قدرة المصفوفة الشمسية: %1$s</string>
+    <string name="cd_tray_result">نتيجة امتلاء مسار الكابلات: %1$s</string>
+</resources>

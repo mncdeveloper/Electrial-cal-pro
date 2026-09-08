@@ -14,11 +14,16 @@ private val Context.userStore: DataStore<Preferences> by preferencesDataStore(na
 
 class UserPreferences(private val context: Context) {
     private val pinnedKey = stringPreferencesKey("pinned")
+    private val languageKey = stringPreferencesKey("app_language")
 
     val pinnedFlow: Flow<List<String>> = context.userStore.data.map { prefs ->
         val json = prefs[pinnedKey] ?: "[]"
         val arr = JSONArray(json)
         (0 until arr.length()).map { arr.getString(it) }
+    }
+
+    val languageFlow: Flow<String> = context.userStore.data.map { prefs ->
+        prefs[languageKey] ?: ""
     }
 
     suspend fun togglePinned(screenName: String) {
@@ -28,6 +33,16 @@ class UserPreferences(private val context: Context) {
             val idx = (0 until arr.length()).indexOfFirst { arr.getString(it) == screenName }
             if (idx >= 0) arr.remove(idx) else arr.put(screenName)
             prefs[pinnedKey] = arr.toString()
+        }
+    }
+
+    suspend fun setLanguage(tag: String) {
+        context.userStore.edit { prefs ->
+            if (tag.isBlank()) {
+                prefs.remove(languageKey)
+            } else {
+                prefs[languageKey] = tag
+            }
         }
     }
 }

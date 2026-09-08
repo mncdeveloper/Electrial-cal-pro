@@ -103,7 +103,8 @@ val allTools = listOf(
     Tool(R.string.tool_led_resistor_title, R.string.tool_led_resistor_subtitle, Icons.Outlined.Lightbulb, Screen.LED_RESISTOR, listOf("led", "resistor", "current limiting", "diode")),
     Tool(R.string.tool_resistor_color_title, R.string.tool_resistor_color_subtitle, Icons.Outlined.Palette, Screen.RESISTOR_COLOR, listOf("resistor", "color", "bands", "tolerance", "ppm")),
     Tool(R.string.tool_capacitor_title, R.string.tool_capacitor_subtitle, Icons.Outlined.DoubleArrow, Screen.CAPACITOR, listOf("capacitor", "reactance", "series", "parallel", "xc")),
-    Tool(R.string.tool_fuse_title, R.string.tool_fuse_subtitle, Icons.Outlined.Shield, Screen.FUSE, listOf("fuse", "rating", "protection", "sizing"))
+    Tool(R.string.tool_fuse_title, R.string.tool_fuse_subtitle, Icons.Outlined.Shield, Screen.FUSE, listOf("fuse", "rating", "protection", "sizing")),
+    Tool(R.string.tool_settings_title, R.string.tool_settings_subtitle, Icons.Outlined.Settings, Screen.SETTINGS, listOf("settings", "theme", "dark mode", "about", "version"))
 )
 
 private val safetyTips = listOf(
@@ -311,9 +312,9 @@ fun OhmsScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
     val v = vm.ohmV.toDoubleOrNull(); val i = vm.ohmI.toDoubleOrNull(); val r = vm.ohmR.toDoubleOrNull()
     val hasResult = (v != null && i != null) || (v != null && r != null) || (i != null && r != null)
     val resultText = when {
-        v != null && i != null -> "R: ${format(v / i)} \u03A9  \u2022  P: ${format(v * i)} W"
-        v != null && r != null -> "I: ${format(v / r)} A  \u2022  P: ${format(v * v / r)} W"
-        i != null && r != null -> "V: ${format(i * r)} V  \u2022  P: ${format(i * i * r)} W"
+        v != null && i != null -> stringResource(R.string.ohms_result_format_rp, format(v / i), format(v * i))
+        v != null && r != null -> stringResource(R.string.ohms_result_format_ip, format(v / r), format(v * v / r))
+        i != null && r != null -> stringResource(R.string.ohms_result_format_vp, format(i * r), format(i * i * r))
         else -> stringResource(R.string.msg_enter_two_values)
     }
     val formula = when {
@@ -362,7 +363,8 @@ fun OhmsScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
                     value = resultText,
                     note = stringResource(R.string.ohms_result_note),
                     reason = reason,
-                    accent = PremiumBrandColors.ElectricalBlue
+                    accent = PremiumBrandColors.ElectricalBlue,
+                    contentDescription = stringResource(R.string.cd_ohms_result, resultText)
                 )
             }
         },
@@ -440,14 +442,14 @@ fun VoltageDropScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
     val percent = if (loss != null && v != null && v > 0) loss / v * 100 else null
 
     val formulaSubstituted = if (loss != null) {
-        "Vd = ${format(i!!)} \u00d7 ${format(rhoOp)} \u00d7 ${format(k)} \u00d7 ${format(d!!)} \u00f7 ${format(a!!)} = ${format(loss)} V"
+        stringResource(R.string.voltage_drop_formula_step, format(i!!), format(rhoOp), format(k), format(d!!), format(a!!), format(loss))
     } else null
 
     val reason = when {
         percent == null -> ""
-        percent <= 3 -> "\u2713 NEC 210.19(A) inf. note: Vd ${format(percent)}% \u22643% target. Vd = ${format(loss!!)} V on ${format(v!!)} V, ${format(a!!)} mm\u00B2 $mat $phase at 75\u00B0C."
-        percent <= 5 -> "\u26A0 Vd ${format(percent)}% exceeds 3% (feeder) but within 5% (feeder+branch). NEC 210.19(A) inf. note."
-        else -> "\u26A0 Vd ${format(percent!!)}% exceeds 5% total recommendation. Increase conductor or reduce length."
+        percent <= 3 -> stringResource(R.string.voltage_drop_reason_pass, format(percent), format(loss!!), format(v!!), format(a!!), mat, phase)
+        percent <= 5 -> stringResource(R.string.voltage_drop_reason_warn, format(percent))
+        else -> stringResource(R.string.voltage_drop_reason_err, format(percent!!))
     }
 
     val statusLevel = when {
@@ -494,7 +496,7 @@ fun VoltageDropScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
                 }
                 GlassResult(
                     title = stringResource(R.string.voltage_drop_result_title),
-                    value = if (loss == null) stringResource(R.string.msg_enter_valid_inputs) else "${format(loss)} V (${percent?.let { format(it) } ?: "\u2014"}%)",
+                    value = if (loss == null) stringResource(R.string.msg_enter_valid_inputs) else stringResource(R.string.voltage_drop_result_val, format(loss), percent?.let { format(it) } ?: "\u2014"),
                     note = when {
                         percent == null -> ""
                         percent <= 3 -> stringResource(R.string.voltage_drop_note_pass)
@@ -507,7 +509,8 @@ fun VoltageDropScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
                         StatusLevel.WARNING -> PremiumBrandColors.WarningAmber
                         StatusLevel.ERROR -> PremiumBrandColors.ErrorRed
                         else -> PremiumBrandColors.ElectricalBlue
-                    }
+                    },
+                    contentDescription = stringResource(R.string.cd_vd_result, format(loss ?: 0.0), percent?.let { format(it) } ?: "0")
                 )
             }
         },
@@ -587,14 +590,12 @@ fun VoltageDropScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
                             }
                         }
                         Text(stringResource(R.string.voltage_drop_ref_ampacity_notes), style = PremiumTheme.typography.body, color = PremiumTheme.colors.secondaryText)
-                        Text(stringResource(R.string.voltage_drop_ref_awg_notes), style = PremiumTheme.typography.body, color = PremiumTheme.colors.secondaryText)
                     }
                 }
             }
         }
     )
 }
-
 
 // ─── Power Calculator ───────────────────────────────────────────────────────
 
@@ -604,9 +605,9 @@ fun PowerScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
     val k = if (vm.powerPhase) 1.0 else sqrt(3.0)
     val phase = if (vm.powerPhase) "1\u03C6" else "3\u03C6"
     val result = when {
-        v != null && a != null -> "${format(v * a * k)} W"
-        w != null && v != null && v > 0 -> "${format(w / (v * k))} A"
-        w != null && a != null && a > 0 -> "${format(w / (a * k))} V"
+        v != null && a != null -> stringResource(R.string.power_result_w, format(v * a * k))
+        w != null && v != null && v > 0 -> stringResource(R.string.power_result_a, format(w / (v * k)))
+        w != null && a != null && a > 0 -> stringResource(R.string.power_result_v, format(w / (a * k)))
         else -> stringResource(R.string.msg_enter_two_values)
     }
     val formula = when {
@@ -643,8 +644,9 @@ fun PowerScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
                     title = stringResource(R.string.power_result_title),
                     value = result,
                     note = "P = V \u00d7 I \u00d7 \u221A3 (3\u03C6)",
-                    reason = "Power formula for $phase at unity power factor. For reactive loads, multiply by PF.",
-                    accent = PremiumBrandColors.ElectricalBlue
+                    reason = stringResource(R.string.power_reason_format, phase),
+                    accent = PremiumBrandColors.ElectricalBlue,
+                    contentDescription = stringResource(R.string.cd_power_result, result)
                 )
             }
         },
@@ -704,7 +706,7 @@ fun PowerScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
                                 border = androidx.compose.foundation.BorderStroke(1.dp, PremiumTheme.colors.border),
                                 modifier = Modifier.fillMaxWidth()
                             ) {
-                                Text("Your input: ${format(hw)} W running 1 h/day = ${format(kwhDaily)} kWh/day, ${format(kwhMonthly)} kWh/month.", modifier = Modifier.padding(PremiumSpacing.md), style = PremiumTheme.typography.body, color = PremiumTheme.colors.primaryText, fontWeight = FontWeight.Bold)
+                                Text(stringResource(R.string.power_ref_usage_format, format(hw), format(kwhDaily), format(kwhMonthly)), modifier = Modifier.padding(PremiumSpacing.md), style = PremiumTheme.typography.body, color = PremiumTheme.colors.primaryText, fontWeight = FontWeight.Bold)
                             }
                         }
                     }
@@ -743,6 +745,7 @@ fun WireSizeScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
     var statusLevel by remember { mutableStateOf<StatusLevel?>(null) }
     var statusText by remember { mutableStateOf("") }
 
+    val context = androidx.compose.ui.platform.LocalContext.current
     val enterAllMsg = stringResource(R.string.msg_enter_all_values)
     val statusErrStr = stringResource(R.string.wire_size_status_error)
     val statusWarnStr = stringResource(R.string.wire_size_status_warning, format(maxPct ?: 0.0))
@@ -763,9 +766,9 @@ fun WireSizeScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
         val ampRating = ampacity75C.entries.firstOrNull { it.key >= recommended }?.value ?: 0.0
         val tempFactor = tempCorrection.entries.firstOrNull { it.key >= 30 }?.value ?: 1.0
         val derated = ampRating * tempFactor
-        resultText = "Min. required: ${format(minArea)} mm\u00B2"
-        detailText = "Recommended: ${format(recommended)} mm\u00B2 $mat \u00b7 Est. drop: ${format(actualDrop)} V (${format(actualPct)}%)"
-        formulaText = "A = k \u00d7 \u03C1 \u00d7 I \u00d7 L \u00f7 Vd\nA = ${format(k)} \u00d7 $rho \u00d7 ${format(i)} \u00d7 ${format(d)} \u00f7 ${format(vd)} = ${format(minArea)} mm\u00B2"
+        resultText = context.getString(R.string.wire_size_result_min, format(minArea))
+        detailText = context.getString(R.string.wire_size_result_rec, format(recommended), mat, format(actualDrop), format(actualPct))
+        formulaText = context.getString(R.string.wire_size_formula_step, format(k), rho.toString(), format(i), format(d), format(vd), format(minArea))
         val overloaded = i >= derated
         statusLevel = when {
             overloaded -> StatusLevel.ERROR
@@ -778,12 +781,12 @@ fun WireSizeScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
             else -> statusPassStr
         }
         reasoning = buildString {
-            append("NEC 310.16 75\u00B0C: ${format(recommended)} mm\u00B2 $mat = ${format(ampRating)} A\n")
-            append("Continuous load (125%): ${format(cont125)} A. Derated at 30\u00B0C: ${format(derated)} A.\n")
-            if (overloaded) append("\u26A0 LOAD EXCEEDS AMPACITY! Increase conductor size.\n")
-            else append("\u2713 Ampacity sufficient (safety factor: ${format(derated / i)}\u00d7).\n")
-            append("NEC 210.19(A) inf. note: Vd target \u2264${format(maxPct)}%. Actual: ${format(actualPct)}%.")
-            if (actualPct > maxPct) append(" Consider larger conductor.")
+            append(context.getString(R.string.wire_size_reason_nec, format(recommended), mat, format(ampRating)))
+            append(context.getString(R.string.wire_size_reason_cont, format(cont125), format(derated)))
+            if (overloaded) append(context.getString(R.string.wire_size_reason_overloaded))
+            else append(context.getString(R.string.wire_size_reason_sf, format(derated / i)))
+            append(context.getString(R.string.wire_size_reason_vd, format(maxPct), format(actualPct)))
+            if (actualPct > maxPct) append(context.getString(R.string.wire_size_reason_larger))
         }
     }
 
@@ -825,7 +828,8 @@ fun WireSizeScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
                         StatusLevel.WARNING -> PremiumBrandColors.WarningAmber
                         StatusLevel.ERROR -> PremiumBrandColors.ErrorRed
                         else -> PremiumBrandColors.ElectricalBlue
-                    }
+                    },
+                    contentDescription = stringResource(R.string.cd_wire_size_result, resultText.ifEmpty { stringResource(R.string.msg_enter_all_values) })
                 )
             }
         },
@@ -862,7 +866,7 @@ fun MotorScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
         val effDec = eff / 100.0
         val flc = pWatts / (v * k * effDec * pf)
         val pKw = pWatts / 1000.0; val pHp = pWatts / 746.0
-        "FLC: ${format(flc)} A\n${format(pKw)} kW / ${format(pHp)} HP"
+        stringResource(R.string.motor_result_flc_val, format(flc), format(pKw), format(pHp))
     } else stringResource(R.string.msg_enter_all_values)
 
     val formula = if (p != null && v != null && v > 0 && eff != null && pf != null && pf != 0.0) {
@@ -871,8 +875,8 @@ fun MotorScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
         "I = P \u00f7 (V \u00d7 k \u00d7 \u03B7 \u00d7 PF)\nI = ${format(pWatts)} \u00f7 (${format(v)} \u00d7 ${format(k)} \u00d7 ${format(effDec)} \u00d7 ${format(pf)}) = ${format(flc)} A"
     } else null
 
-    val reason = if (result.startsWith("FLC")) {
-        "Full-load current for $phase motor. NEC Table 430.248 (1\u03C6) / 430.250 (3\u03C6) provides standard FLC values. Always size branch conductors at 125% of FLC per NEC 430.22."
+    val reason = if (result.contains("FLC")) {
+        stringResource(R.string.motor_reason_format, phase)
     } else ""
 
     UniversalCalculatorShell(
@@ -908,7 +912,8 @@ fun MotorScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
                     value = result,
                     note = "FLC = P \u00f7 (V \u00d7 k \u00d7 \u03B7 \u00d7 PF)",
                     reason = reason,
-                    accent = PremiumBrandColors.ElectricalBlue
+                    accent = PremiumBrandColors.ElectricalBlue,
+                    contentDescription = stringResource(R.string.cd_motor_result, result)
                 )
             }
         },
@@ -1010,7 +1015,13 @@ fun UnitConverterScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
             ResultSection(title = stringResource(R.string.header_calculated_result)) {
                 val result = if (value != null) {
                     val converted = cat.convert(value, vm.converterFrom, vm.converterTo)
-                    "${format(value)} ${cat.units.getOrElse(vm.converterFrom) { "" }} = ${format(converted)} ${cat.units.getOrElse(vm.converterTo) { "" }}"
+                    stringResource(
+                        R.string.unit_converter_result_val,
+                        format(value),
+                        cat.units.getOrElse(vm.converterFrom) { "" },
+                        format(converted),
+                        cat.units.getOrElse(vm.converterTo) { "" }
+                    )
                 } else stringResource(R.string.unit_converter_msg_enter_value)
 
                 GlassResult(
@@ -1037,12 +1048,18 @@ fun EvChargerScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
     val energyKwh = if (powerKw != null && hours != null) powerKw * hours else null
     val timeToFullHrs = if (energyKwh != null && batteryKwh != null && energyKwh > 0) batteryKwh / energyKwh else null
 
-    val resultText = if (powerKw != null) "${format(powerKw)} kW" else stringResource(R.string.msg_enter_values)
+    val resultText = if (powerKw != null) stringResource(R.string.ev_charger_result_kw, format(powerKw)) else stringResource(R.string.msg_enter_values)
     val contLoad125 = if (amps != null) amps * 1.25 else null
     val detailText = buildString {
-        if (energyKwh != null) append("${format(energyKwh)} kWh/session")
-        if (timeToFullHrs != null) append(" \u00b7 ${format(timeToFullHrs)} hrs to full")
-        if (contLoad125 != null) append(" \u00b7 Breaker: ${format(contLoad125)} A (125%)")
+        if (energyKwh != null) append(stringResource(R.string.ev_charger_detail_kwh, format(energyKwh)))
+        if (timeToFullHrs != null) {
+            if (isNotEmpty()) append(" \u00b7 ")
+            append(stringResource(R.string.ev_charger_detail_hrs, format(timeToFullHrs)))
+        }
+        if (contLoad125 != null) {
+            if (isNotEmpty()) append(" \u00b7 ")
+            append(stringResource(R.string.ev_charger_detail_breaker, format(contLoad125)))
+        }
     }
 
     val formula = if (powerKw != null) {
@@ -1050,7 +1067,7 @@ fun EvChargerScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
     } else null
 
     val reasoning = if (contLoad125 != null) {
-        "NEC 625.42: EVSE is a continuous load. Branch circuit = ${format(contLoad125)} A (125% of ${format(amps!!)} A). Standard breaker: next size up ${(Math.ceil(contLoad125 / 5) * 5).toInt()} A."
+        stringResource(R.string.ev_charger_reason_breaker, format(contLoad125), format(amps!!), (Math.ceil(contLoad125 / 5) * 5).toInt().toString())
     } else stringResource(R.string.ev_charger_reason_default)
 
     UniversalCalculatorShell(
@@ -1085,7 +1102,8 @@ fun EvChargerScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
                     value = resultText,
                     note = detailText,
                     reason = reasoning,
-                    accent = PremiumBrandColors.ElectricalBlue
+                    accent = PremiumBrandColors.ElectricalBlue,
+                    contentDescription = stringResource(R.string.cd_ev_result, resultText)
                 )
             }
         },
@@ -1128,15 +1146,15 @@ fun SolarPvScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
         } else null
     } else null
 
-    val resultText = if (totalKw != null) "${format(totalKw)} kW" else stringResource(R.string.msg_enter_all_values)
+    val resultText = if (totalKw != null) stringResource(R.string.solar_pv_result_kw, format(totalKw)) else stringResource(R.string.msg_enter_all_values)
     val nec6908 = if (totalKw != null) {
         val contCurrent = totalKw * 1000 / 240.0 * 1.25
-        "NEC 690.8 min conductor: ${format(contCurrent)} A @ 125%"
+        stringResource(R.string.solar_pv_nec6908_min, format(contCurrent))
     } else null
     val detailText = buildString {
-        if (maxVoc != null) append("Max Voc: ${format(maxVoc)} V")
-        if (totalKw != null && panels != null) append(" \u00b7 ${panels} panels")
-        if (stringCount != null) append(" \u00b7 ${stringCount.first}/string, ${stringCount.second} strings")
+        if (maxVoc != null) append(stringResource(R.string.solar_pv_detail_voc, format(maxVoc)))
+        if (totalKw != null && panels != null) append(" \u00b7 " + androidx.compose.ui.res.pluralStringResource(R.plurals.plurals_solar_panel_count, panels, panels))
+        if (stringCount != null) append(" \u00b7 ${stringCount.first}/string, " + androidx.compose.ui.res.pluralStringResource(R.plurals.plurals_solar_string_count, stringCount.second, stringCount.second))
         if (nec6908 != null) append(" | $nec6908")
     }
 
@@ -1146,11 +1164,11 @@ fun SolarPvScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
 
     val reasoning = buildString {
         if (maxVoc != null) {
-            append("NEC 690.7: Max Voc = ${format(maxVoc)} V. ")
-            if (maxVoc > 600) append("\u26A0 Exceeds 600V common limit.")
-            else append("\u2713 Within 600V limit.")
+            append(stringResource(R.string.solar_pv_reason_voc, format(maxVoc)))
+            if (maxVoc > 600) append(stringResource(R.string.solar_pv_reason_exceeds_600))
+            else append(stringResource(R.string.solar_pv_reason_within_600))
         }
-        if (stringCount != null) append(" String sizing: ${stringCount.first} panels/string, ${stringCount.second} strings.")
+        if (stringCount != null) append(" String sizing: ${stringCount.first} panels/string, " + androidx.compose.ui.res.pluralStringResource(R.plurals.plurals_solar_string_count, stringCount.second, stringCount.second) + ".")
         if (nec6908 != null) append(" | $nec6908")
     }
 
@@ -1184,7 +1202,8 @@ fun SolarPvScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
                     value = resultText,
                     note = detailText,
                     reason = reasoning.ifEmpty { stringResource(R.string.solar_pv_reason_default) },
-                    accent = PremiumBrandColors.ElectricalBlue
+                    accent = PremiumBrandColors.ElectricalBlue,
+                    contentDescription = stringResource(R.string.cd_solar_result, resultText)
                 )
             }
         },
@@ -1214,14 +1233,17 @@ fun CableTrayScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
     val count = vm.cableCount.toIntOrNull(); val dia = vm.cableDiameter.toDoubleOrNull().let { if (it != null && it > 0) it else null }
 
     val trayArea = if (w != null && depth != null) w * depth / 100.0 else null
-    val cableArea = if (count != null && dia != null) count * Math.PI * (dia / 2.0).pow(2) / 100.0 else null
+    val cableArea = if (count != null && dia != null) count * Math.PI * ((dia / 2.0) * (dia / 2.0)) / 100.0 else null
     val fill = if (trayArea != null && cableArea != null && trayArea > 0) cableArea / trayArea * 100 else null
 
     val fillLimit50 = fill != null && fill <= 50; val fillLimit40 = fill != null && fill <= 40
-    val resultText = if (fill != null) "${format(fill)}% fill" else stringResource(R.string.msg_enter_values)
+    val resultText = if (fill != null) stringResource(R.string.cable_tray_result_fill, format(fill)) else stringResource(R.string.msg_enter_values)
     val detailText = buildString {
-        if (cableArea != null) append("Cable area: ${format(cableArea)} cm\u00B2")
-        if (trayArea != null) append(" \u00b7 Tray area: ${format(trayArea)} cm\u00B2")
+        if (cableArea != null) append(stringResource(R.string.cable_tray_detail_carea, format(cableArea)))
+        if (trayArea != null) {
+            if (isNotEmpty()) append(" \u00b7 ")
+            append(stringResource(R.string.cable_tray_detail_tarea, format(trayArea)))
+        }
     }
 
     val formula = if (fill != null) {
@@ -1275,7 +1297,8 @@ fun CableTrayScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
                     value = resultText,
                     note = detailText,
                     reason = necLimit,
-                    accent = if (statusLevel == StatusLevel.ERROR) PremiumBrandColors.ErrorRed else PremiumBrandColors.ElectricalBlue
+                    accent = if (statusLevel == StatusLevel.ERROR) PremiumBrandColors.ErrorRed else PremiumBrandColors.ElectricalBlue,
+                    contentDescription = stringResource(R.string.cd_tray_result, resultText)
                 )
             }
         },
@@ -1324,19 +1347,25 @@ fun PfcScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
     val stdBanks = listOf(5.0, 10.0, 15.0, 20.0, 25.0, 30.0, 40.0, 50.0, 60.0, 75.0, 100.0, 150.0, 200.0, 300.0)
     val recommendedBank = if (qcKvar != null) stdBanks.firstOrNull { it >= qcKvar } ?: stdBanks.last() else null
 
-    val resultText = if (qcKvar != null) "${format(qcKvar)} kVAR" else stringResource(R.string.msg_enter_values)
+    val resultText = if (qcKvar != null) stringResource(R.string.pfc_result_val, format(qcKvar)) else stringResource(R.string.msg_enter_values)
     val detailText = buildString {
-        if (recommendedBank != null) append("Std. bank: ${format(recommendedBank)} kVAR")
-        if (newCurrent != null) append(" \u00b7 New FLC: ${format(newCurrent)} A")
-        append(" \u00b7 PF: ${format(pfCur!!)} \u2192 ${format(pfTgt!!)}")
+        if (recommendedBank != null) append(stringResource(R.string.pfc_detail_bank, format(recommendedBank)))
+        if (newCurrent != null) {
+            if (isNotEmpty()) append(" \u00b7 ")
+            append(stringResource(R.string.pfc_detail_flc, format(newCurrent)))
+        }
+        if (pfCur != null && pfTgt != null) {
+            if (isNotEmpty()) append(" \u00b7 ")
+            append(stringResource(R.string.pfc_detail_pf, format(pfCur), format(pfTgt)))
+        }
     }
 
     val formula = if (qcKvar != null) {
-        "Qc = P \u00d7 (tan(\u03C6\u2081) - tan(\u03C6\u2082))\nQc = ${format(loadKw!!)} \u00d7 (tan(${format(kotlin.math.acos(pfCur!!))}) - tan(${format(kotlin.math.acos(pfTgt!!))})) = ${format(qcKvar)} kVAR"
+        stringResource(R.string.pfc_step_qc, format(loadKw!!), format(kotlin.math.acos(pfCur!!)), format(kotlin.math.acos(pfTgt!!)), format(qcKvar))
     } else null
 
     val reasoning = if (qcKvar != null && recommendedBank != null) {
-        "NEC 460: Capacitors sized for PF correction. Required: ${format(qcKvar)} kVAR. Standard bank: ${format(recommendedBank)} kVAR (nearest standard size). PF improved from ${format(pfCur!!)} to ${format(pfTgt!!)}. Verify harmonic content before installation — add detuning reactors if THD > 5%."
+        stringResource(R.string.pfc_reason_nec, format(qcKvar), format(recommendedBank), format(pfCur!!), format(pfTgt!!))
     } else ""
 
     UniversalCalculatorShell(
@@ -1392,14 +1421,30 @@ fun PfcScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
 // ─── Settings ───────────────────────────────────────────────────────────────
 
 @Composable
-fun SettingsScreen(themeManager: ThemeManager? = null) {
+fun SettingsScreen(themeManager: ThemeManager? = null, prefs: UserPreferences? = null) {
     val context = androidx.compose.ui.platform.LocalContext.current
     val scope = rememberCoroutineScope()
     var showAbout by remember { mutableStateOf(false) }
+    var showLanguageDialog by remember { mutableStateOf(false) }
 
     val themeMode by themeManager?.themeFlow?.collectAsState(initial = ThemeMode.LIGHT)
         ?: remember { mutableStateOf(ThemeMode.LIGHT) }
     val isDarkMode = themeMode == ThemeMode.DARK
+
+    val currentLanguageTag by prefs?.languageFlow?.collectAsState(initial = "")
+        ?: remember { mutableStateOf("") }
+
+    val languageOptions = listOf(
+        "" to stringResource(R.string.language_system_default),
+        "en" to stringResource(R.string.language_en),
+        "es" to stringResource(R.string.language_es),
+        "de" to stringResource(R.string.language_de),
+        "fr" to stringResource(R.string.language_fr),
+        "ar" to stringResource(R.string.language_ar)
+    )
+
+    val currentLanguageName = languageOptions.firstOrNull { it.first == currentLanguageTag }?.second
+        ?: stringResource(R.string.language_system_default)
 
     Box(
         modifier = Modifier.fillMaxSize(),
@@ -1420,7 +1465,34 @@ fun SettingsScreen(themeManager: ThemeManager? = null) {
                 color = PremiumTheme.colors.primaryText
             )
 
-            // Section 1: APPEARANCE
+            // Section 1: LANGUAGE
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    text = stringResource(R.string.settings_language).uppercase(),
+                    style = PremiumTheme.typography.label,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = PremiumBrandColors.ElectricalBlue,
+                    modifier = Modifier.padding(start = 4.dp)
+                )
+
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(20.dp),
+                    color = PremiumTheme.colors.surface,
+                    border = BorderStroke(1.dp, PremiumTheme.colors.border.copy(alpha = 0.5f)),
+                    shadowElevation = PremiumElevation.Level1
+                ) {
+                    SettingsActionRow(
+                        icon = Icons.Outlined.Translate,
+                        title = stringResource(R.string.settings_language),
+                        subtitle = currentLanguageName,
+                        onClick = { showLanguageDialog = true }
+                    )
+                }
+            }
+
+            // Section 2: APPEARANCE
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
                     text = "APPEARANCE",
@@ -1622,6 +1694,53 @@ fun SettingsScreen(themeManager: ThemeManager? = null) {
     if (showAbout) {
         AboutDialog(onDismiss = { showAbout = false })
     }
+
+    if (showLanguageDialog) {
+        AlertDialog(
+            onDismissRequest = { showLanguageDialog = false },
+            title = { Text(stringResource(R.string.settings_language), fontWeight = FontWeight.Bold) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    languageOptions.forEach { (tag, name) ->
+                        val isSelected = (tag == currentLanguageTag)
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable {
+                                    scope.launch {
+                                        prefs?.setLanguage(tag)
+                                        showLanguageDialog = false
+                                    }
+                                }
+                                .padding(vertical = 12.dp, horizontal = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Text(
+                                text = name,
+                                style = PremiumTheme.typography.body,
+                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
+                                color = if (isSelected) PremiumBrandColors.ElectricalBlue else PremiumTheme.colors.primaryText
+                            )
+                            if (isSelected) {
+                                Icon(
+                                    imageVector = Icons.Filled.Check,
+                                    contentDescription = null,
+                                    tint = PremiumBrandColors.ElectricalBlue,
+                                    modifier = Modifier.size(20.dp)
+                                )
+                            }
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { showLanguageDialog = false }) {
+                    Text(stringResource(R.string.action_cancel))
+                }
+            }
+        )
+    }
 }
 
 @Composable
@@ -1747,8 +1866,8 @@ fun ConduitFillScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
     val limit = when { n == null -> null; n >= 3 -> 0.40; n == 2 -> 0.31; else -> 0.53 }
     val isOverfill = fillPct != null && limit != null && fillPct > limit
     val status = if (fillPct != null && limit != null) { if (!isOverfill) "\u2713 Within limit" else "\u26A0 OVERFILLED" } else ""
-    val fillStr = if (fillPct != null) "${format(fillPct * 100)}%" else ""
-    val limitStr = if (limit != null) "Limit: ${format(limit * 100)}%" else ""
+    val fillStr = if (fillPct != null) stringResource(R.string.conduit_fill_result_val, format(fillPct * 100)) else ""
+    val limitStr = if (limit != null) stringResource(R.string.conduit_fill_limit_val, format(limit * 100)) else ""
 
     val statusLevel = when {
         fillPct == null -> null
@@ -1811,9 +1930,9 @@ fun ConduitFillScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
                 }
                 GlassResult(
                     title = "Conduit fill",
-                    value = fillStr.ifEmpty { "Enter values" },
+                    value = fillStr.ifEmpty { stringResource(R.string.msg_enter_values) },
                     note = status,
-                    reason = "NEC Ch. 9 Table 1: $limitStr. Wire area: ${format(wireArea)} in\u00B2, Conduit: ${format(conduitAreaMax)} in\u00B2.",
+                    reason = stringResource(R.string.conduit_fill_reason_nec, limitStr, format(wireArea), format(conduitAreaMax)),
                     accent = if (isOverfill) PremiumBrandColors.ErrorRed else PremiumBrandColors.ElectricalBlue
                 )
             }
@@ -1837,11 +1956,8 @@ fun TransformerScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
     val priI = if (kva != null && priV != null && priV > 0) kva * 1000 / (priV * k) else null
     val secI = if (kva != null && secV != null && secV > 0) kva * 1000 / (secV * k) else null
     val scI = if (secI != null && imp != null && imp > 0) secI / (imp / 100) else null
-    val formulaP = if (priI != null) "I_pri = kVA \u00d7 1000 \u00f7 (V_pri \u00d7 k)\nI_pri = ${format(kva!!)} \u00d7 1000 \u00f7 (${format(priV!!)} \u00d7 ${format(k)}) = ${format(priI)} A" else null
-    val detail = buildString {
-        if (secI != null) append("Sec: ${format(secI)} A")
-        if (scI != null) append(" \u00b7 SC: ${format(scI)} A @ ${format(imp!!)}% Z")
-    }
+    val formulaP = if (priI != null) stringResource(R.string.transformer_step_ipri, format(kva!!), format(priV!!), format(k), format(priI)) else null
+    val detail = if (secI != null) stringResource(R.string.transformer_detail_val, format(secI), format(scI ?: 0.0), format(imp ?: 0.0)) else ""
     val reason = "NEC 450.3: transformer protection. Primary OCPD at 125% (or next size). Secondary protection per Sec. 450.3(B). Fault current: I_sc = I_FLC \u00f7 (%Z/100)."
 
     UniversalCalculatorShell(
@@ -1869,7 +1985,7 @@ fun TransformerScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
             ResultSection(title = stringResource(R.string.header_calculated_result)) {
                 GlassResult(
                     title = stringResource(R.string.transformer_result_title, pfName),
-                    value = "Pri: ${format(priI ?: 0.0)} A  /  Sec: ${format(secI ?: 0.0)} A",
+                    value = stringResource(R.string.transformer_result_val, format(priI ?: 0.0), format(secI ?: 0.0)),
                     note = detail,
                     reason = reason,
                     accent = PremiumBrandColors.ElectricalBlue
@@ -1927,16 +2043,16 @@ fun GroundingScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
             ResultSection(title = stringResource(R.string.header_calculated_result)) {
                 GlassResult(
                     title = stringResource(R.string.grounding_gec_title),
-                    value = "GEC size: $gecStr",
-                    note = "Based on service entrance size (${vm.groundServiceSize} A)",
+                    value = stringResource(R.string.grounding_result_gec, gecStr),
+                    note = stringResource(R.string.grounding_note_service, vm.groundServiceSize),
                     reason = stringResource(R.string.grounding_gec_reason),
                     accent = PremiumBrandColors.ElectricalBlue
                 )
                 Spacer(Modifier.height(PremiumSpacing.sm))
                 GlassResult(
                     title = stringResource(R.string.grounding_egc_title),
-                    value = "EGC size: $egcStrBuilder",
-                    note = "Based on main OCPD rating (${vm.groundOcpd} A)",
+                    value = stringResource(R.string.grounding_result_egc, egcStrBuilder),
+                    note = stringResource(R.string.grounding_note_ocpd, vm.groundOcpd),
                     reason = stringResource(R.string.grounding_egc_reason),
                     accent = PremiumBrandColors.ElectricalBlue
                 )
@@ -1958,11 +2074,6 @@ fun ShortCircuitScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
     val z = if (vm.scConductor < condImp.size) condImp[vm.scConductor] else 0.0
     val zTotal = if (d != null && d > 0) z * d / 1000.0 else 0.0
     val scAtPanel = if (scAtXfmr != null && zTotal > 0) scAtXfmr * secV!! / (zTotal * scAtXfmr / 1000 + secV) else null
-
-    val detail = buildString {
-        if (scAtXfmr != null) append("At xfmr: ${format(scAtXfmr)} A")
-        if (scAtPanel != null) append(" \u00b7 At panel: ${format(scAtPanel)} A")
-    }
 
     UniversalCalculatorShell(
         hero = {
@@ -1989,8 +2100,8 @@ fun ShortCircuitScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
             ResultSection(title = stringResource(R.string.header_calculated_result)) {
                 GlassResult(
                     title = stringResource(R.string.short_circuit_xfmr_title),
-                    value = if (scAtXfmr != null) "${format(scAtXfmr)} A" else stringResource(R.string.msg_enter_values),
-                    note = if (flc != null) "Secondary FLC: ${format(flc)} A @ ${format(imp ?: 0.0)}% Z" else "Point-to-point fault current calculation",
+                    value = if (scAtXfmr != null) stringResource(R.string.short_circuit_xfmr_val, format(scAtXfmr)) else stringResource(R.string.msg_enter_values),
+                    note = if (flc != null) stringResource(R.string.short_circuit_sec_flc_note, format(flc), format(imp ?: 0.0)) else stringResource(R.string.short_circuit_xfmr_reason),
                     reason = stringResource(R.string.short_circuit_xfmr_reason),
                     accent = PremiumBrandColors.ElectricalBlue
                 )
@@ -1998,8 +2109,8 @@ fun ShortCircuitScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
                     Spacer(Modifier.height(PremiumSpacing.sm))
                     GlassResult(
                         title = stringResource(R.string.short_circuit_panel_title),
-                        value = "${format(scAtPanel)} A",
-                        note = "Feeder distance: ${format(d ?: 0.0)} ft",
+                        value = stringResource(R.string.short_circuit_panel_val, format(scAtPanel)),
+                        note = stringResource(R.string.short_circuit_feeder_dist_note, format(d ?: 0.0)),
                         reason = stringResource(R.string.short_circuit_panel_reason),
                         accent = PremiumBrandColors.ElectricalBlue
                     )
@@ -2016,8 +2127,8 @@ fun ShortCircuitScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
                         "%Z" to stringResource(R.string.short_circuit_var_imp) + " (${format(imp ?: 0.0)}%)"
                     ),
                     steps = listOfNotNull(
-                        "I_sc_xfmr = ${format(scAtXfmr)} A",
-                        if (scAtPanel != null) "I_sc_panel = ${format(scAtPanel)} A" else null
+                        stringResource(R.string.short_circuit_step_xfmr, format(scAtXfmr)),
+                        if (scAtPanel != null) stringResource(R.string.short_circuit_step_panel, format(scAtPanel)) else null
                     ),
                     explanation = stringResource(R.string.short_circuit_formula_explanation)
                 )
@@ -2047,13 +2158,6 @@ fun ServiceLoadScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
     val totalLoad = demandGen + rangeDemand + dryerDemand + hvacLoad
     val minServiceA = if (vm.slHasAc || vm.slHasHeat) totalLoad / 240.0 else totalLoad / 120.0
     val serviceSize = when { minServiceA <= 100 -> "100 A"; minServiceA <= 125 -> "125 A"; minServiceA <= 150 -> "150 A"; minServiceA <= 200 -> "200 A"; minServiceA <= 300 -> "300 A"; minServiceA <= 400 -> "400 A"; else -> "400 A+" }
-
-    val detail = buildString {
-        append("General: ${format(demandGen)} VA")
-        if (rangeDemand > 0) append(" \u00b7 Range: ${format(rangeDemand)} VA")
-        if (dryerDemand > 0) append(" \u00b7 Dryer: ${format(dryerDemand)} VA")
-        append(" \u00b7 HVAC: ${format(hvacLoad)} VA")
-    }
 
     val serviceAmps = Regex("""\d+""").find(serviceSize)?.value?.toDoubleOrNull()
     val pct = if (serviceAmps != null) (minServiceA / serviceAmps * 100).toFloat() else null
@@ -2124,8 +2228,8 @@ fun ServiceLoadScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
             ResultSection(title = stringResource(R.string.header_calculated_result)) {
                 GlassResult(
                     title = stringResource(R.string.service_load_result_title),
-                    value = "${format(totalLoad / 1000)} kVA / $serviceSize",
-                    note = detail,
+                    value = stringResource(R.string.service_load_result_val, format(totalLoad / 1000), serviceSize),
+                    note = stringResource(R.string.service_load_detail_val, format(demandGen), format(rangeDemand), format(dryerDemand), format(hvacLoad)),
                     reason = stringResource(R.string.service_load_reason),
                     accent = PremiumBrandColors.ElectricalBlue
                 )

@@ -141,8 +141,8 @@ fun FuseScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
             ResultSection(title = stringResource(R.string.header_calculated_result)) {
                 GlassResult(
                     title = stringResource(R.string.fuse_result_recommended),
-                    value = if (recommended != null) "${fmt(recommended)} A" else stringResource(R.string.msg_enter_valid_inputs),
-                    note = "${loadTypes[loadTypeIndex]}  •  Minimum needed: ${fmt(minAmps ?: 0.0)} A",
+                    value = if (recommended != null) stringResource(R.string.fuse_result_recommended_val, fmt(recommended)) else stringResource(R.string.msg_enter_valid_inputs),
+                    note = stringResource(R.string.fuse_note_recommended, loadTypes[loadTypeIndex], fmt(minAmps ?: 0.0)),
                     reason = stringResource(R.string.fuse_reason_recommended),
                     accent = PremiumBrandColors.ElectricalBlue
                 )
@@ -151,7 +151,7 @@ fun FuseScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
                     Spacer(Modifier.height(PremiumSpacing.sm))
                     GlassResult(
                         title = stringResource(R.string.fuse_result_next_higher),
-                        value = "${fmt(nextHigher)} A",
+                        value = stringResource(R.string.fuse_result_next_higher_val, fmt(nextHigher)),
                         note = stringResource(R.string.fuse_note_next_higher),
                         accent = PremiumBrandColors.ElectricalBlue
                     )
@@ -161,8 +161,8 @@ fun FuseScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
                     Spacer(Modifier.height(PremiumSpacing.sm))
                     GlassResult(
                         title = stringResource(R.string.fuse_result_safety_margin),
-                        value = "${fmt(safetyMargin)}%",
-                        note = "Fuse rating is ${fmt(safetyMargin)}% of actual load current",
+                        value = stringResource(R.string.fuse_result_safety_margin_val, fmt(safetyMargin)),
+                        note = stringResource(R.string.fuse_note_safety_margin, fmt(safetyMargin)),
                         accent = PremiumBrandColors.ElectricalBlue
                     )
                 }
@@ -173,16 +173,16 @@ fun FuseScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
                 FormulaPanel(
                     formula = "Fuse ≥ Load × SafetyFactor",
                     variables = listOf(
-                        "Load" to "Load current (${fmt(currentAmps ?: 0.0)} A)",
-                        "SafetyFactor" to "${loadTypes[loadTypeIndex]} factor: ${fmt(loadMultipliers[loadTypeIndex])}",
-                        "Fuse" to "Selected standard fuse (${fmt(recommended)} A)"
+                        "Load" to stringResource(R.string.fuse_var_load_val, fmt(currentAmps ?: 0.0)),
+                        "SafetyFactor" to stringResource(R.string.fuse_var_factor_val, loadTypes[loadTypeIndex], fmt(loadMultipliers[loadTypeIndex])),
+                        "Fuse" to stringResource(R.string.fuse_var_selected_val, fmt(recommended))
                     ),
                     steps = buildList {
                         add("Minimum amps = Load × Safety Factor")
-                        add("${fmt(currentAmps ?: 0.0)} × ${fmt(loadMultipliers[loadTypeIndex])} = ${fmt(minAmps)} A")
-                        add("Select standard fuse ≥ ${fmt(minAmps)} A")
-                        add("Recommended: ${fmt(recommended)} A")
-                        if (nextHigher != null) add("Alternative: ${fmt(nextHigher)} A")
+                        add(stringResource(R.string.fuse_step_min_amps, fmt(currentAmps ?: 0.0), fmt(loadMultipliers[loadTypeIndex]), fmt(minAmps)))
+                        add(stringResource(R.string.fuse_step_select_std, fmt(minAmps)))
+                        add(stringResource(R.string.fuse_step_recommended, fmt(recommended)))
+                        if (nextHigher != null) add(stringResource(R.string.fuse_step_alternative, fmt(nextHigher)))
                     },
                     explanation = stringResource(R.string.fuse_formula_explanation)
                 )

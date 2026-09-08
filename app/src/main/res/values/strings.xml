@@ -111,6 +111,16 @@
     <string name="settings_about">About App</string>
     <string name="settings_about_desc">Version, developer info &amp; license</string>
 
+    <!-- Language Settings -->
+    <string name="settings_language">Language</string>
+    <string name="settings_language_desc">Choose application display language</string>
+    <string name="language_system_default">System default</string>
+    <string name="language_en">English</string>
+    <string name="language_es">Spanish</string>
+    <string name="language_de">German</string>
+    <string name="language_fr">French</string>
+    <string name="language_ar">Arabic</string>
+
     <!-- Common Options & Chips -->
     <string name="chip_single_phase">Single-phase</string>
     <string name="chip_three_phase">Three-phase</string>
@@ -474,4 +484,216 @@
     <string name="unit_converter_label_value">Value</string>
     <string name="unit_converter_msg_enter_value">Enter a value to convert</string>
     <string name="unit_converter_result_title">Conversion result</string>
+
+    <!-- Dynamic Formatters: Ohm's Law -->
+    <string name="ohms_result_format_rp">R: %1$s Ω  •  P: %2$s W</string>
+    <string name="ohms_result_format_ip">I: %1$s A  •  P: %2$s W</string>
+    <string name="ohms_result_format_vp">V: %1$s V  •  P: %2$s W</string>
+
+    <!-- Dynamic Formatters: Voltage Drop -->
+    <string name="voltage_drop_formula_step">Vd = %1$s × %2$s × %3$s × %4$s ÷ %5$s = %6$s V</string>
+    <string name="voltage_drop_result_val">%1$s V (%2$s%%)</string>
+    <string name="voltage_drop_reason_pass">✓ NEC 210.19(A) inf. note: Vd %1$s%% ≤3%% target. Vd = %2$s V on %3$s V, %4$s mm² %5$s %6$s at 75°C.</string>
+    <string name="voltage_drop_reason_warn">⚠️ Vd %1$s%% exceeds 3%% (feeder) but within 5%% (feeder+branch). NEC 210.19(A) inf. note.</string>
+    <string name="voltage_drop_reason_err">⚠️ Vd %1$s%% exceeds 5%% total recommendation. Increase conductor or reduce length.</string>
+
+    <!-- Dynamic Formatters: Power -->
+    <string name="power_result_w">%1$s W</string>
+    <string name="power_result_a">%1$s A</string>
+    <string name="power_result_v">%1$s V</string>
+    <string name="power_reason_format">Power formula for %1$s at unity power factor. For reactive loads, multiply by PF.</string>
+    <string name="power_ref_usage_format">Your input: %1$s W running 1 h/day = %2$s kWh/day, %3$s kWh/month.</string>
+
+    <!-- Dynamic Formatters: Wire Size -->
+    <string name="wire_size_result_min">Min. required: %1$s mm²</string>
+    <string name="wire_size_result_rec">Recommended: %1$s mm² %2$s · Est. drop: %3$s V (%4$s%%)</string>
+    <string name="wire_size_formula_step">A = k × ρ × I × L ÷ Vd\nA = %1$s × %2$s × %3$s × %4$s ÷ %5$s = %6$s mm²</string>
+    <string name="wire_size_reason_nec">NEC 310.16 75°C: %1$s mm² %2$s = %3$s A\n</string>
+    <string name="wire_size_reason_cont">Continuous load (125%%): %1$s A. Derated at 30°C: %2$s A.\n</string>
+    <string name="wire_size_reason_overloaded">⚠️ LOAD EXCEEDS AMPACITY! Increase conductor size.\n</string>
+    <string name="wire_size_reason_sf">✓ Ampacity sufficient (safety factor: %1$s×).\n</string>
+    <string name="wire_size_reason_vd">NEC 210.19(A) inf. note: Vd target ≤%1$s%%. Actual: %2$s%%.</string>
+    <string name="wire_size_reason_larger"> Consider larger conductor.</string>
+
+    <!-- Dynamic Formatters: Motor FLA -->
+    <string name="motor_result_flc_val">FLC: %1$s A\n%2$s kW / %3$s HP</string>
+    <string name="motor_reason_format">Full-load current for %1$s motor. NEC Table 430.248 (1φ) / 430.250 (3φ) provides standard FLC values. Always size branch conductors at 125%% of FLC per NEC 430.22.</string>
+
+    <!-- Dynamic Formatters: EV Charger -->
+    <string name="ev_charger_result_kw">%1$s kW</string>
+    <string name="ev_charger_detail_kwh">%1$s kWh/session</string>
+    <string name="ev_charger_detail_hrs">%1$s hrs to full</string>
+    <string name="ev_charger_detail_breaker">Breaker: %1$s A (125%%)</string>
+    <string name="ev_charger_reason_breaker">NEC 625.42: EVSE is a continuous load. Branch circuit = %1$s A (125%% of %2$s A). Standard breaker: next size up %3$s A.</string>
+
+    <!-- Dynamic Formatters: Solar PV -->
+    <string name="solar_pv_result_kw">%1$s kW</string>
+    <string name="solar_pv_nec6908_min">NEC 690.8 min conductor: %1$s A @ 125%%</string>
+    <string name="solar_pv_detail_voc">Max Voc: %1$s V</string>
+    <string name="solar_pv_reason_voc">NEC 690.7: Max Voc = %1$s V. </string>
+    <string name="solar_pv_reason_exceeds_600">⚠️ Exceeds 600V common limit.</string>
+    <string name="solar_pv_reason_within_600">✓ Within 600V limit.</string>
+
+    <!-- Dynamic Formatters: Cable Tray -->
+    <string name="cable_tray_result_fill">%1$s%% fill</string>
+    <string name="cable_tray_detail_carea">Cable area: %1$s cm²</string>
+    <string name="cable_tray_detail_tarea">Tray area: %1$s cm²</string>
+
+    <!-- Dynamic Formatters: Conduit Fill -->
+    <string name="conduit_fill_reason_nec">NEC Ch. 9 Table 1: %1$s. Wire area: %2$s in², Conduit: %3$s in².</string>
+    <string name="conduit_fill_result_val">%1$s%%</string>
+    <string name="conduit_fill_limit_val">Limit: %1$s%%</string>
+
+    <!-- Dynamic Formatters: Transformer Sizing -->
+    <string name="transformer_result_val">Pri: %1$s A  /  Sec: %2$s A</string>
+    <string name="transformer_detail_val">Sec: %1$s A  •  SC: %2$s A @ %3$s%% Z</string>
+    <string name="transformer_step_ipri">I_pri = kVA × 1000 ÷ (V_pri × k)\nI_pri = %1$s × 1000 ÷ (%2$s × %3$s) = %4$s A</string>
+
+    <!-- Dynamic Formatters: Grounding &amp; Bonding -->
+    <string name="grounding_result_gec">GEC size: %1$s</string>
+    <string name="grounding_note_service">Based on service entrance size (%1$s A)</string>
+    <string name="grounding_result_egc">EGC size: %1$s</string>
+    <string name="grounding_note_ocpd">Based on main OCPD rating (%1$s A)</string>
+
+    <!-- Dynamic Formatters: Short-Circuit Current -->
+    <string name="short_circuit_xfmr_val">%1$s A</string>
+    <string name="short_circuit_sec_flc_note">Secondary FLC: %1$s A @ %2$s%% Z</string>
+    <string name="short_circuit_panel_val">%1$s A</string>
+    <string name="short_circuit_feeder_dist_note">Feeder distance: %1$s ft</string>
+    <string name="short_circuit_step_xfmr">I_sc_xfmr = %1$s A</string>
+    <string name="short_circuit_step_panel">I_sc_panel = %1$s A</string>
+
+    <!-- Dynamic Formatters: Dwelling Service Load -->
+    <string name="service_load_result_val">%1$s kVA / %2$s</string>
+    <string name="service_load_detail_val">General: %1$s VA  •  Range: %2$s VA  •  Dryer: %3$s VA  •  HVAC: %4$s VA</string>
+
+    <!-- Dynamic Formatters: Power Factor Correction (PFC) -->
+    <string name="pfc_result_val">%1$s kVAR</string>
+    <string name="pfc_detail_bank">Std. bank: %1$s kVAR</string>
+    <string name="pfc_detail_flc">New FLC: %1$s A</string>
+    <string name="pfc_detail_pf">PF: %1$s → %2$s</string>
+    <string name="pfc_step_qc">Qc = P × (tan(φ₁) - tan(φ₂))\nQc = %1$s × (tan(%2$s) - tan(%3$s)) = %4$s kVAR</string>
+    <string name="pfc_reason_nec">NEC 460: Capacitors sized for PF correction. Required: %1$s kVAR. Standard bank: %2$s kVAR (nearest standard size). PF improved from %3$s to %4$s. Verify harmonic content before installation — add detuning reactors if THD &gt; 5%%.</string>
+
+    <!-- Dynamic Formatters: Capacitance &amp; Reactance -->
+    <string name="capacitor_result_xc_val">%1$s Ω</string>
+    <string name="capacitor_note_detail">C1 = %1$s  •  C2 = %2$s</string>
+    <string name="capacitor_var_xc_val">Capacitive reactance (%1$s)</string>
+    <string name="capacitor_var_f_val">Frequency (%1$s Hz)</string>
+    <string name="capacitor_var_c_val">Capacitance (%1$s)</string>
+    <string name="capacitor_step_xc_1">Xc = 1 / (2 × π × %1$s × %2$s)</string>
+    <string name="capacitor_step_xc_2">Xc = 1 / %1$s</string>
+    <string name="capacitor_var_ca_val">Capacitor A (%1$s)</string>
+    <string name="capacitor_var_cb_val">Capacitor B (%1$s)</string>
+    <string name="capacitor_var_ceq_val">Equivalent capacitance (%1$s)</string>
+    <string name="capacitor_step_ceq_1">Ceq = (%1$s × %2$s) / (%3$s + %4$s)</string>
+    <string name="capacitor_step_ceq_2">Ceq = %1$s / %2$s</string>
+    <string name="capacitor_step_par_1">Ceq = %1$s + %2$s</string>
+
+    <!-- Dynamic Formatters: Fuse Rating -->
+    <string name="fuse_result_recommended_val">%1$s A</string>
+    <string name="fuse_note_recommended">%1$s  •  Minimum needed: %2$s A</string>
+    <string name="fuse_result_next_higher_val">%1$s A</string>
+    <string name="fuse_result_safety_margin_val">%1$s%%</string>
+    <string name="fuse_note_safety_margin">Fuse rating is %1$s%% of actual load current</string>
+    <string name="fuse_var_load_val">Load current (%1$s A)</string>
+    <string name="fuse_var_factor_val">%1$s factor: %2$s</string>
+    <string name="fuse_var_selected_val">Selected standard fuse (%1$s A)</string>
+    <string name="fuse_step_min_amps">%1$s × %2$s = %3$s A</string>
+    <string name="fuse_step_select_std">Select standard fuse ≥ %1$s A</string>
+    <string name="fuse_step_recommended">Recommended: %1$s A</string>
+    <string name="fuse_step_alternative">Alternative: %1$s A</string>
+
+    <!-- Dynamic Formatters: LED Resistor -->
+    <string name="led_resistor_step_calc">R = (%1$s − %2$s×%3$s) ÷ %4$s</string>
+    <string name="led_resistor_step_res">R = %1$s ÷ %2$s = %3$s Ω</string>
+    <string name="led_resistor_step_curr">I = %1$s ÷ %2$s = %3$s A</string>
+    <string name="led_resistor_step_power">P = %1$s² × %2$s = %3$s W</string>
+    <string name="led_resistor_result_r_val">%1$s Ω</string>
+    <string name="led_resistor_note_e12">Nearest E12: %1$s</string>
+    <string name="led_resistor_result_p_val">%1$s W</string>
+    <string name="led_resistor_note_wattage">Recommended Rating: %1$s W</string>
+    <string name="led_resistor_result_eff_val">%1$s%%</string>
+    <string name="led_resistor_result_vr_val">%1$s V</string>
+    <string name="led_resistor_result_vleds_val">%1$s V</string>
+    <string name="led_resistor_var_vs_val">Supply voltage (%1$s V)</string>
+    <string name="led_resistor_var_vf_val">LED forward voltage (%1$s V)</string>
+    <string name="led_resistor_var_n_val">LEDs in series (%1$d)</string>
+    <string name="led_resistor_var_i_val">Target current (%1$s A)</string>
+    <string name="led_resistor_canvas_supply">%1$sV</string>
+    <string name="led_resistor_canvas_vf">%1$sV  ×%2$d</string>
+    <string name="led_resistor_canvas_current">%1$s →</string>
+
+    <!-- Dynamic Formatters: Resistor Color Decoder -->
+    <string name="resistor_color_notation">%1$s ±%2$s%%</string>
+    <string name="resistor_color_band_digit">%1$s(%2$d)</string>
+    <string name="resistor_color_step_digits">Digit bands: %1$s</string>
+    <string name="resistor_color_step_mult">Multiplier: %1$s (×10^%2$d)</string>
+    <string name="resistor_color_step_tol">Tolerance: ±%1$s%% (%2$s)</string>
+    <string name="resistor_color_step_calc">Resistance = %1$s × 10^%2$d = %3$s Ω</string>
+    <string name="resistor_color_step_rounded">Rounded: %1$s</string>
+    <string name="resistor_color_step_range">Range: %1$s – %2$s</string>
+    <string name="resistor_color_step_tc">Temp. coeff.: %1$d ppm/K (%2$s)</string>
+    <string name="resistor_color_note_detail">Tolerance: ±%1$s%%  •  Range: %2$s – %3$s</string>
+    <string name="resistor_color_reason_notation">Standard Notation: %1$s</string>
+    <string name="resistor_color_card_tol">±%1$s%%</string>
+    <string name="resistor_color_card_tc">Temp. Coeff.: %1$d ppm/K</string>
+    <string name="resistor_color_var_d1">1st digit (%1$s = %2$d)</string>
+    <string name="resistor_color_var_d2">2nd digit (%1$s = %2$d)</string>
+    <string name="resistor_color_var_d3">3rd digit (%1$s = %2$d)</string>
+    <string name="resistor_color_var_m">Multiplier (%1$s = 10^%2$d)</string>
+    <string name="resistor_color_var_t">Tolerance (±%1$s%%)</string>
+
+    <!-- Dynamic Formatters: Unit Converter -->
+    <string name="unit_converter_result_val">%1$s %2$s = %3$s %4$s</string>
+
+    <!-- Central Plurals (PLU-1 to PLU-7) -->
+    <plurals name="plurals_resistor_band_count">
+        <item quantity="one">%1$d Band</item>
+        <item quantity="other">%1$d Bands</item>
+    </plurals>
+
+    <plurals name="plurals_led_count">
+        <item quantity="one">%1$d LED</item>
+        <item quantity="other">%1$d LEDs</item>
+    </plurals>
+
+    <plurals name="plurals_solar_panel_count">
+        <item quantity="one">%1$d panel</item>
+        <item quantity="other">%1$d panels</item>
+    </plurals>
+
+    <plurals name="plurals_solar_string_count">
+        <item quantity="one">%1$d string</item>
+        <item quantity="other">%1$d strings</item>
+    </plurals>
+
+    <plurals name="plurals_cable_count">
+        <item quantity="one">%1$d cable</item>
+        <item quantity="other">%1$d cables</item>
+    </plurals>
+
+    <plurals name="plurals_conductor_count">
+        <item quantity="one">%1$d conductor</item>
+        <item quantity="other">%1$d conductors</item>
+    </plurals>
+
+    <plurals name="plurals_search_results">
+        <item quantity="one">%1$d result</item>
+        <item quantity="other">%1$d results</item>
+    </plurals>
+
+    <!-- Dynamic Accessibility Descriptors (ACC-01 to ACC-12) -->
+    <string name="cd_gauge_arc_val">%1$s %2$s</string>
+    <string name="cd_fill_bar_val">%1$s of %2$s</string>
+    <string name="cd_chart_axis_val">%1$s percent</string>
+
+    <string name="cd_ohms_result">Ohm\'s Law result: %1$s</string>
+    <string name="cd_vd_result">Voltage Drop result: %1$s volts, %2$s percent</string>
+    <string name="cd_power_result">Power result: %1$s</string>
+    <string name="cd_wire_size_result">Wire size result: %1$s</string>
+    <string name="cd_motor_result">Motor FLC result: %1$s</string>
+    <string name="cd_ev_result">EV charger power result: %1$s</string>
+    <string name="cd_solar_result">Solar array power result: %1$s</string>
+    <string name="cd_tray_result">Cable tray fill result: %1$s</string>
 </resources>

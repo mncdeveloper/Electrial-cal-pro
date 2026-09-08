@@ -1,0 +1,706 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App Metadata -->
+    <string name="app_name">Electrical Calculator Pro</string>
+    <string name="app_developer">Développé par MNC Developer</string>
+    <string name="app_version">Version 1.2.1</string>
+    <string name="app_copyright">© 2026 MNC Developer. Tous droits réservés.</string>
+    <string name="app_website">Site web : https://www.mncdeveloper.site/</string>
+    <string name="app_email">E-mail : techmith99@gmail.com</string>
+    <string name="app_description">Electrical Calculator Pro est une boîte à outils d\'ingénierie électrique professionnelle conçue pour les électriciens, ingénieurs et techniciens.</string>
+
+    <!-- Navigation Categories -->
+    <string name="nav_home">Accueil</string>
+    <string name="nav_essentials">Essentiels</string>
+    <string name="nav_distribution">Distribution</string>
+    <string name="nav_loads">Charges</string>
+    <string name="nav_tools">Outils</string>
+
+    <!-- Converter Categories -->
+    <string name="category_power">Puissance</string>
+    <string name="category_temperature">Température</string>
+    <string name="category_wire_area">Section du conducteur</string>
+    <string name="category_energy">Énergie</string>
+    <string name="category_length">Longueur</string>
+
+    <!-- Tool Titles and Subtitles -->
+    <string name="tool_ohms_title">Loi d’Ohm</string>
+    <string name="tool_ohms_subtitle">Résout V, I, R ou P</string>
+    <string name="tool_voltage_drop_title">Chute de tension</string>
+    <string name="tool_voltage_drop_subtitle">Pertes en câble et conformité</string>
+    <string name="tool_power_title">Puissance</string>
+    <string name="tool_power_subtitle">Monophasé et triphasé</string>
+    <string name="tool_wire_size_title">Section de câble</string>
+    <string name="tool_wire_size_subtitle">Section minimale du conducteur</string>
+    <string name="tool_motor_title">Moteur FLA</string>
+    <string name="tool_motor_subtitle">FLC et circuit dérivé</string>
+    <string name="tool_ev_charger_title">Recharge VE</string>
+    <string name="tool_ev_charger_subtitle">Charge et temps de l’IRVE</string>
+    <string name="tool_solar_pv_title">Solaire PV</string>
+    <string name="tool_solar_pv_subtitle">Dimensionment champ et chaînes</string>
+    <string name="tool_cable_tray_title">Chemin de câbles</string>
+    <string name="tool_cable_tray_subtitle">Taux de remplissage</string>
+    <string name="tool_conduit_fill_title">Remplissage conduit</string>
+    <string name="tool_conduit_fill_subtitle">Calcul remplissage NEC Chap. 9</string>
+    <string name="tool_transformer_title">Transformateur</string>
+    <string name="tool_transformer_subtitle">kVA, pri/sec, dimensionnement</string>
+    <string name="tool_grounding_title">Mise à la terre</string>
+    <string name="tool_grounding_subtitle">GEC et EGC selon NEC 250</string>
+    <string name="tool_short_circuit_title">Court-circuit</string>
+    <string name="tool_short_circuit_subtitle">Courant de court-circuit disponible</string>
+    <string name="tool_service_load_title">Charge de service</string>
+    <string name="tool_service_load_subtitle">Calcul de demande NEC 220</string>
+    <string name="tool_pfc_title">Correction FP</string>
+    <string name="tool_pfc_subtitle">Correction du facteur de puissance</string>
+    <string name="tool_unit_converter_title">Convertisseur d’unités</string>
+    <string name="tool_unit_converter_subtitle">Unités électriques</string>
+    <string name="tool_nec_reference_title">Référence NEC</string>
+    <string name="tool_nec_reference_subtitle">Tables et recherche rapide</string>
+    <string name="tool_led_resistor_title">Résistance pour LED</string>
+    <string name="tool_led_resistor_subtitle">Limitation de courant LED</string>
+    <string name="tool_resistor_color_title">Code couleurs</string>
+    <string name="tool_resistor_color_subtitle">Décode 4/5/6 anneaux</string>
+    <string name="tool_capacitor_title">Condensateur</string>
+    <string name="tool_capacitor_subtitle">Réactance et série/parallèle</string>
+    <string name="tool_fuse_title">Fusible</string>
+    <string name="tool_fuse_subtitle">Sélection de calibre de fusible</string>
+    <string name="tool_settings_title">Paramètres</string>
+    <string name="tool_settings_subtitle">Préférences app et thème</string>
+
+    <!-- Common Actions &amp; Buttons -->
+    <string name="action_calculate">Calculer</string>
+    <string name="action_clear">Effacer</string>
+    <string name="action_close">Fermer</string>
+    <string name="action_copy">Copier</string>
+    <string name="action_share">Partager</string>
+    <string name="action_save">Enregistrer</string>
+    <string name="action_show_formula">Afficher la formule</string>
+    <string name="action_hide_formula">Masquer la formule</string>
+    <string name="action_steps">Étapes</string>
+    <string name="action_hide_steps">Masquer les étapes</string>
+    <string name="action_exit">Quitter</string>
+    <string name="action_cancel">Annuler</string>
+    <string name="action_back">Retour</string>
+
+    <!-- Common Section Headers -->
+    <string name="header_quick_calculate">Calcul rapide</string>
+    <string name="header_pinned">Épinglés</string>
+    <string name="header_safety_tips">Sécurité et bonnes pratiques</string>
+    <string name="header_formula">Formule</string>
+    <string name="header_variables">Variables</string>
+    <string name="header_steps">Étape par étape</string>
+    <string name="header_notes">Notes d’ingénierie</string>
+    <string name="header_unit">Unité</string>
+    <string name="header_from_unit">Depuis l’unité</string>
+    <string name="header_to_unit">Vers l’unité</string>
+    <string name="header_category">Catégorie</string>
+
+    <!-- Settings Menu -->
+    <string name="settings_title">Paramètres</string>
+    <string name="settings_theme">Thème</string>
+    <string name="settings_theme_description">Personnaliser l’apparence visuelle</string>
+    <string name="settings_theme_light">Mode clair</string>
+    <string name="settings_theme_dark">Mode sombre</string>
+    <string name="settings_theme_system">Par défaut du système</string>
+    <string name="settings_rate_app">Nous évaluer</string>
+    <string name="settings_rate_app_desc">Évaluez Electrical Calculator Pro sur le Play Store</string>
+    <string name="settings_share_app">Partager l’application</string>
+    <string name="settings_share_app_desc">Partagez avec vos collègues et amis</string>
+    <string name="settings_more_apps">Plus d’applications</string>
+    <string name="settings_more_apps_desc">Découvrez nos outils d’ingénierie et de développement</string>
+    <string name="settings_about">À propos</string>
+    <string name="settings_about_desc">Version, infos développeur et licence</string>
+
+    <!-- Language Settings -->
+    <string name="settings_language">Langue</string>
+    <string name="settings_language_desc">Choisir la langue d\'affichage de l\'application</string>
+    <string name="language_system_default">Par défaut du système</string>
+    <string name="language_en">Anglais</string>
+    <string name="language_es">Espagnol</string>
+    <string name="language_de">Allemand</string>
+    <string name="language_fr">Français</string>
+    <string name="language_ar">Arabe</string>
+
+    <!-- Common Options &amp; Chips -->
+    <string name="chip_single_phase">Monophasé</string>
+    <string name="chip_three_phase">Triphasé</string>
+    <string name="chip_copper">Cuivre</string>
+    <string name="chip_aluminum">Aluminium</string>
+
+    <!-- Status Levels -->
+    <string name="status_pass">VALIDE</string>
+    <string name="status_warning">AVERTISSEMENT</string>
+    <string name="status_error">ERREUR</string>
+
+    <!-- Messages &amp; Search -->
+    <string name="msg_search_placeholder">Rechercher outils, formules…</string>
+    <string name="msg_search_placeholder_short">Rechercher…</string>
+    <string name="msg_no_results">Aucun résultat trouvé</string>
+    <string name="msg_enter_values">Saisir des valeurs</string>
+
+    <!-- Exit Dialog -->
+    <string name="dialog_exit_title">Quitter Electrical Calculator Pro ?</string>
+    <string name="dialog_exit_message">Voulez-vous vraiment quitter ?</string>
+
+    <!-- Accessibility Content Descriptions -->
+    <string name="cd_search">Rechercher</string>
+    <string name="cd_clear_search">Effacer la recherche</string>
+    <string name="cd_close">Fermer</string>
+    <string name="cd_back">Retour</string>
+    <string name="cd_dark_mode">Mode sombre</string>
+    <string name="cd_version">Version</string>
+    <string name="cd_copy">Copier</string>
+    <string name="cd_share">Partager</string>
+    <string name="cd_save">Enregistrer</string>
+    <string name="cd_logo">Electrical Calculator Pro</string>
+
+    <!-- Safety Tips -->
+    <string name="safety_tip_1">Vérifiez toujours que le circuit est hors tension avant d’intervenir.</string>
+    <string name="safety_tip_2">Respectez les procédures de consignation (LOTO) pour tous les équipements haute énergie.</string>
+    <string name="safety_tip_3">Portez des gants isolants et des vêtements de protection contre les arcs électriques.</string>
+    <string name="safety_tip_4">Respectez les distances de sécurité selon les limites d’approche NFPA 70E.</string>
+    <string name="safety_tip_5">Gardez une main dans la poche lors des mesures sur circuits sous tension.</string>
+
+    <!-- Section Headers (Batch 1) -->
+    <string name="header_input_parameters">PARAMÈTRES D’ENTRÉE</string>
+    <string name="header_calculated_result">RÉSULTAT CALCULÉ</string>
+    <string name="header_technical_reference">RÉFÉRENCE TECHNIQUE</string>
+
+    <!-- Common Input Labels (Batch 1) -->
+    <string name="label_voltage">Tension</string>
+    <string name="label_current">Courant</string>
+    <string name="label_resistance">Résistance</string>
+    <string name="label_power">Puissance</string>
+    <string name="label_system_voltage">Tension du système</string>
+    <string name="label_load_current">Courant de charge</string>
+    <string name="label_one_way_distance">Distance aller simple</string>
+    <string name="label_conductor_area">Section du conducteur</string>
+    <string name="label_max_drop_pct">Chute max. %</string>
+
+    <!-- Common Messages &amp; Prompts (Batch 1) -->
+    <string name="msg_enter_two_values">Saisissez deux valeurs quelconques</string>
+    <string name="msg_enter_all_values">Saisissez toutes les valeurs</string>
+    <string name="msg_enter_valid_inputs">Saisissez des valeurs valides</string>
+
+    <!-- Ohm's Law Specific -->
+    <string name="ohms_hero_subtitle">Saisissez deux grandeurs quelconques ; VoltCalc calcule le reste.</string>
+    <string name="ohms_result_title">Résultat calculé</string>
+    <string name="ohms_result_note">V = I × R  •  P = V × I</string>
+    <string name="ohms_reason">Loi d’Ohm : V = I × R. Les formules de puissance dérivées P = V²/R et P = I²R découlent de la combinaison de P = V × I avec V = I × R. Ces relations sont valables pour les circuits purement résistifs (CC ou CA avec facteur de puissance égal à 1).</string>
+    <string name="ohms_formula_explanation">La loi d’Ohm relie la tension, le courant et la résistance dans les circuits électriques.</string>
+    <string name="ohms_var_v">Tension (Volts)</string>
+    <string name="ohms_var_i">Courant (Ampères)</string>
+    <string name="ohms_var_r">Résistance (Ohms Ω)</string>
+    <string name="ohms_var_p">Puissance (Watts)</string>
+    <string name="ohms_ref_title">Loi d’Ohm et Puissance — Référence</string>
+    <string name="ohms_ref_text_1">La loi d’Ohm énonce que le courant traversant un conducteur entre deux points est directement proportionnel à la tension. Cela s’applique à de nombreux matériaux sur une large plage de tensions et courants.</string>
+    <string name="ohms_ref_text_2">La loi d’Ohm s’applique aux circuits contenant uniquement des éléments résistifs (sans condensateurs ni inductances), que la tension soit continue (CC) ou alternative (CA).</string>
+    <string name="ohms_ref_wheel_header">Roue des formules</string>
+    <string name="ohms_ref_text_3">Dans les circuits purement résistifs, la loi de Joule (P = I²R) se combine à la loi d’Ohm pour produire ces expressions de puissance alternatives.</string>
+
+    <!-- Voltage Drop Specific -->
+    <string name="voltage_drop_hero_subtitle">Cuivre et aluminium, 1φ et 3φ. Selon note inf. NEC 210.19(A).</string>
+    <string name="voltage_drop_status_pass">VALIDE — Dans la limite cible de 3% (NEC)</string>
+    <string name="voltage_drop_status_warning">AVERTISSEMENT — Dans la limite totale de 5% (NEC)</string>
+    <string name="voltage_drop_status_error">ALERTE — Dépasse la limite de chute de 5%</string>
+    <string name="voltage_drop_result_title">Chute de tension estimée (fonctionnement à 75°C)</string>
+    <string name="voltage_drop_note_pass">Dans la cible de 3% (NEC) à 75°C</string>
+    <string name="voltage_drop_note_warning">Dans la limite totale de 5% (NEC) à 75°C</string>
+    <string name="voltage_drop_note_error">Dépasse 5% — augmentez la section du conducteur</string>
+    <string name="voltage_drop_formula_explanation">Calcul de chute de tension basé sur NEC 210.19(A) à une température de fonctionnement de conducteur de 75°C.</string>
+    <string name="voltage_drop_var_i">Courant de charge</string>
+    <string name="voltage_drop_var_rho">Résistivité à 75°C</string>
+    <string name="voltage_drop_var_k">Constante de phase</string>
+    <string name="voltage_drop_var_l">Distance</string>
+    <string name="voltage_drop_var_a">Section</string>
+    <string name="voltage_drop_chart_label">Chute de tension</string>
+    <string name="voltage_drop_ref_title">Référence — Chute de tension et choix des câbles</string>
+    <string name="voltage_drop_ref_text_1">Lorsqu’un courant électrique circule dans un fil, il rencontre une résistance. La chute de tension est la perte de potentiel provoquée par cette résistance. Une chute excessive peut faire vaciller les éclairages, réduire l’efficacité des chauffages et faire surchauffer les moteurs.</string>
+    <string name="voltage_drop_ref_highlight">Recommandation : La chute de tension doit être inférieure à 5% à pleine charge. Cela s’obtient en choisissant la bonne section de câble et en minimisant la longueur des rallonges.</string>
+    <string name="voltage_drop_ref_causes_header">Quatre causes principales de la chute de tension :</string>
+    <string name="voltage_drop_ref_cause_1">1. Matériau — Le cuivre a une résistivité inférieure à celle de l’aluminium, entraînant moins de chute à section égale.</string>
+    <string name="voltage_drop_ref_cause_2">2. Section du câble — Les conducteurs de plus grand diamètre présentent moins de résistance. En AWG, réduire de 3 calibres double la section.</string>
+    <string name="voltage_drop_ref_cause_3">3. Longueur — Les câbles plus courts réduisent la chute. La chute devient significative sur de longs parcours (dépendances, pompes).</string>
+    <string name="voltage_drop_ref_cause_4">4. Courant — Un courant de charge plus élevé augmente proportionnellement la chute (Vd ∝ I).</string>
+    <string name="voltage_drop_ref_ampacity_notes">Facteurs d’intensité admissible : Le regroupement des câbles accumule la chaleur, réduisant l’intensité admissible et augmentant la chute de tension. La température ambiante influence également l’intensité (Tableau NEC 310.15(B)(1)). Le choix des câbles doit garantir une capacité suffisante sans surchauffe et assurer une mise à la terre adéquate selon NEC 250.</string>
+    <string name="voltage_drop_ref_awg_notes">Tailles AWG typiques : 18 AWG (0,82 mm²), 16 (1,3), 14 (2,1), 12 (3,3), 10 (5,3), 8 (8,4), 6 (13,3), 4 (21,2), 3 (26,7), 2 (33,6), 1 (42,4), 1/0 (53,5), 2/0 (67,4), 3/0 (85,0), 4/0 (107,2). Numéro AWG plus grand = câble plus fin.</string>
+
+    <!-- Power Calculator Specific -->
+    <string name="power_hero_subtitle">FP égal à 1, 1φ et 3φ. Convertit aussi entre W, kW, BTU/h et HP.</string>
+    <string name="power_result_title">Valeur calculée</string>
+    <string name="power_formula_explanation">Calcul de puissance pour circuits %1$s avec un facteur de puissance égal à 1.</string>
+    <string name="power_var_p">Puissance (Watts)</string>
+    <string name="power_var_v">Tension (Volts)</string>
+    <string name="power_var_i">Courant (Ampères)</string>
+    <string name="power_var_k">Facteur de phase (1 pour 1φ, √3 pour 3φ)</string>
+    <string name="power_ref_title">Référence — Unités électriques et puissance des appareils</string>
+    <string name="power_ref_intro">La puissance est le taux de transfert d’énergie. 1 watt = 1 joule par seconde. L’énergie (E) et la puissance (P) sont liées par le temps : E = P × t. Les kilowatts-heures (kWh) mesurent l’énergie consommée — base de la facturation électrique.</string>
+    <string name="power_ref_conversions_header">Conversions d’unités :</string>
+    <string name="power_ref_appliances_header">Puissances typiques des appareils (estimations) :</string>
+
+    <!-- Wire Size Specific -->
+    <string name="wire_size_hero_subtitle">Section minimale du conducteur basée sur la chute de tension.</string>
+    <string name="wire_size_status_error">ALERTE — La charge dépasse la capacité du conducteur</string>
+    <string name="wire_size_status_warning">AVERTISSEMENT — La chute dépasse la cible de %1$s%%</string>
+    <string name="wire_size_status_pass">VALIDE — Capacité et cible de chute respectées</string>
+    <string name="wire_size_result_title">Conducteur recommandé</string>
+    <string name="wire_size_var_k">Facteur de phase (2 pour 1φ, √3 pour 3φ)</string>
+    <string name="wire_size_var_rho">Résistivité (%1$s Ω·mm²/m)</string>
+    <string name="wire_size_var_i">Courant (%1$s A)</string>
+    <string name="wire_size_var_l">Distance (%1$s m)</string>
+    <string name="wire_size_var_vd">Chute admissible (%1$s V)</string>
+    <string name="wire_size_formula_explanation">Section transversale (CSA) minimale requise du conducteur selon la chute de tension admissible.</string>
+
+    <!-- Motor FLA Specific -->
+    <string name="motor_hero_subtitle">Courant à pleine charge, conversion HP/kW.</string>
+    <string name="motor_label_power">Puissance du moteur</string>
+    <string name="motor_label_efficiency">Rendement</string>
+    <string name="motor_label_pf">Facteur de puissance</string>
+    <string name="motor_result_title">Courant à pleine charge et calibre</string>
+    <string name="motor_formula_explanation">Calcul du courant à pleine charge pour moteurs CA %1$s selon NEC Chapitre 430.</string>
+    <string name="motor_var_p">Puissance (Watts)</string>
+    <string name="motor_var_v">Tension (Volts)</string>
+    <string name="motor_var_eff">Rendement (η)</string>
+    <string name="motor_var_pf">Facteur de puissance (FP)</string>
+    <string name="motor_var_k">Facteur de phase (1 pour 1φ, √3 pour 3φ)</string>
+
+    <!-- EV Charger Specific -->
+    <string name="ev_charger_hero_subtitle">Charge IRVE, énergie et temps de charge selon NEC 625.42.</string>
+    <string name="ev_charger_label_rating">Calibre du chargeur</string>
+    <string name="ev_charger_label_supply_voltage">Tension d’alimentation</string>
+    <string name="ev_charger_label_charge_time">Temps de charge</string>
+    <string name="ev_charger_label_battery_capacity">Capacité de la batterie</string>
+    <string name="ev_charger_result_title">Puissance de charge</string>
+    <string name="ev_charger_reason_default">NEC 625.42 exige que l’IRVE soit considérée comme une charge continue (majoration de 125%).</string>
+    <string name="ev_charger_formula_explanation">Calcul de puissance de charge continue et temps de charge pour IRVE selon NEC 625.42.</string>
+    <string name="ev_charger_var_p">Puissance (kW)</string>
+    <string name="ev_charger_var_v">Tension (Volts)</string>
+    <string name="ev_charger_var_i">Courant (Ampères)</string>
+    <string name="ev_charger_var_k">Facteur de phase (1 pour 1φ, √3 pour 3φ)</string>
+
+    <!-- Solar PV Specific -->
+    <string name="solar_pv_hero_subtitle">Dimensionnement du champ solaire selon NEC 690.7 et 690.8.</string>
+    <string name="solar_pv_label_panel_wattage">Puissance du panneau</string>
+    <string name="solar_pv_label_num_panels">Nombre de panneaux</string>
+    <string name="solar_pv_label_voc">Voc (circuit ouvert)</string>
+    <string name="solar_pv_label_vmp">Vmp (puissance max)</string>
+    <string name="solar_pv_label_inverter_v">Tension max de l’onduleur</string>
+    <string name="solar_pv_label_voc_temp">Coeff temp de Voc</string>
+    <string name="solar_pv_label_min_temp">Temp ambiante min</string>
+    <string name="solar_pv_result_title">Taille du champ et tension</string>
+    <string name="solar_pv_reason_default">NEC 690.7 exige une correction de tension pour la température minimale. NEC 690.8 exige un facteur continu de 125%.</string>
+    <string name="solar_pv_formula_explanation">Dimensionnement des chaînes et du champ PV selon les directives de correction en température du NEC 690.7.</string>
+    <string name="solar_pv_var_ptotal">Puissance totale du champ</string>
+    <string name="solar_pv_var_voc_max">Voc corrigée en température</string>
+    <string name="solar_pv_var_n">Nombre de panneaux</string>
+    <string name="solar_pv_var_beta">Coefficient de temp</string>
+
+    <!-- Cable Tray Specific -->
+    <string name="cable_tray_hero_subtitle">Taux de remplissage selon NEC 392.22.</string>
+    <string name="cable_tray_label_width">Largeur du chemin de câbles</string>
+    <string name="cable_tray_label_depth">Profondeur du chemin de câbles</string>
+    <string name="cable_tray_label_num_cables">Nombre de câbles</string>
+    <string name="cable_tray_label_diameter">Diamètre de câble</string>
+    <string name="cable_tray_status_pass">VALIDE — Dans la limite NEC</string>
+    <string name="cable_tray_status_error">ALERTE — Dépasse 50% de remplissage</string>
+    <string name="cable_tray_result_title">Remplissage du chemin de câbles</string>
+    <string name="cable_tray_formula_explanation">Calcul du taux de remplissage du chemin de câbles selon NEC 392.22.</string>
+    <string name="cable_tray_var_n">Nombre de câbles</string>
+    <string name="cable_tray_var_r">Rayon du câble (mm)</string>
+    <string name="cable_tray_var_w">Largeur du chemin (mm)</string>
+    <string name="cable_tray_var_d">Profondeur du chemin (mm)</string>
+
+    <!-- Conduit Fill Specific -->
+    <string name="conduit_fill_hero_subtitle">NEC Chapitre 9 — Remplissage conduit et câbles.</string>
+    <string name="conduit_fill_label_type">Type de conduit</string>
+    <string name="conduit_fill_label_insulation">Isolant des conducteurs</string>
+    <string name="conduit_fill_label_trade_size">Taille commerciale</string>
+    <string name="conduit_fill_label_conductors">Nombre de conducteurs</string>
+    <string name="conduit_fill_label_conductor_size">Taille de conducteur</string>
+    <string name="conduit_fill_status_pass">VALIDE — Dans la limite NEC</string>
+    <string name="conduit_fill_status_error">ALERTE — Conduit surrempli</string>
+    <string name="conduit_fill_result_title">Remplissage du conduit</string>
+
+    <!-- Transformer Sizing Specific -->
+    <string name="transformer_hero_subtitle">Dimensionnement kVA, courant pri/sec, courant de court-circuit.</string>
+    <string name="transformer_label_kva">Puissance en kVA</string>
+    <string name="transformer_label_pri_v">Tension primaire</string>
+    <string name="transformer_label_sec_v">Tension secondaire</string>
+    <string name="transformer_label_impedance">Impédance</string>
+    <string name="transformer_result_title">Caractéristiques transformateur %1$s</string>
+    <string name="transformer_formula_explanation">Calcul du courant FLC primaire/secondaire et du courant de court-circuit disponible selon NEC 450.3.</string>
+
+    <!-- Grounding &amp; Bonding Specific -->
+    <string name="grounding_hero_subtitle">GEC selon NEC 250.66, EGC selon NEC 250.122.</string>
+    <string name="grounding_label_service_rating">Calibre du branchement</string>
+    <string name="grounding_label_ocpd_rating">Calibre de la protection</string>
+    <string name="grounding_gec_title">Conducteur de prise de terre (GEC)</string>
+    <string name="grounding_egc_title">Conducteur de protection (EGC)</string>
+    <string name="grounding_gec_reason">NEC 250.66 : Le conducteur de prise de terre est dimensionné selon le plus grand conducteur de branchement.</string>
+    <string name="grounding_egc_reason">NEC 250.122 : Le conducteur de protection des équipements est dimensionné selon le calibre du disjoncteur.</string>
+
+    <!-- Short-Circuit Current Specific -->
+    <string name="short_circuit_hero_subtitle">Courant de court-circuit disponible selon NEC 110.24.</string>
+    <string name="short_circuit_label_transformer_kva">kVA du transformateur</string>
+    <string name="short_circuit_label_secondary_v">Tension secondaire</string>
+    <string name="short_circuit_label_impedance">Impédance</string>
+    <string name="short_circuit_label_distance">Distance au tableau</string>
+    <string name="short_circuit_xfmr_title">Courant de court-circuit aux bornes du transformateur</string>
+    <string name="short_circuit_panel_title">Courant de court-circuit disponible au tableau principal</string>
+    <string name="short_circuit_xfmr_reason">NEC 110.24 exige le marquage sur site du courant de court-circuit disponible. Le marquage doit être lisible et durable.</string>
+    <string name="short_circuit_panel_reason">Calcul de court-circuit point à point intégrant l’impédance des conducteurs.</string>
+    <string name="short_circuit_formula_explanation">Calcul du courant de court-circuit disponible point à point selon NEC 110.24.</string>
+    <string name="short_circuit_var_xfmr">Courant de court-circuit au transformateur</string>
+    <string name="short_circuit_var_flc">Courant à pleine charge secondaire</string>
+    <string name="short_circuit_var_imp">Impédance du transformateur</string>
+
+    <!-- Service Load Specific -->
+    <string name="service_load_hero_subtitle">Méthode optionnelle NEC 220.82 pour logements.</string>
+    <string name="service_load_label_living_area">Surface habitable</string>
+    <string name="service_load_label_small_appliance">2 circuits petits appareils (3 000 VA)</string>
+    <string name="service_load_label_laundry">Circuit buanderie (1 500 VA)</string>
+    <string name="service_load_label_range">Cuisinière / four</string>
+    <string name="service_load_label_dryer">Sèche-linge</string>
+    <string name="service_load_label_ac">Climatisation centrale</string>
+    <string name="service_load_label_ac_size">Puissance A/C</string>
+    <string name="service_load_label_heat">Chauffage électrique</string>
+    <string name="service_load_label_heat_size">Puissance de chauffage</string>
+    <string name="service_load_result_title">Calibre de service minimal</string>
+    <string name="service_load_reason">Calcul optionnel NEC 220.82 pour logements. 3 VA/sq ft pour éclairage général, facteur de demande de 35% sur l’excédent de 3 000 VA. CVC dimensionné selon la plus grande valeur entre chauffage et climatisation selon NEC 220.60.</string>
+
+    <!-- PFC Specific -->
+    <string name="pfc_hero_subtitle">Taille de la batterie de condensateurs selon NEC 460.</string>
+    <string name="pfc_label_load_power">Puissance de charge</string>
+    <string name="pfc_label_current_pf">FP actuel</string>
+    <string name="pfc_label_target_pf">FP cible</string>
+    <string name="pfc_result_title">Correction requise</string>
+    <string name="pfc_reason_default">La correction du facteur de puissance réduit le courant réactif, diminue les pertes et évite les pénalités du réseau. Les batteries de condensateurs existent en tailles commerciales.</string>
+
+    <!-- NEC Reference Specific -->
+    <string name="nec_reference_hero_subtitle">Tables courantes pour une utilisation sur le terrain.</string>
+    <string name="nec_reference_header_tables">TABLES DE RÉFÉRENCE DU CODE</string>
+    <string name="nec_reference_card_310_16">NEC 310.16 — Courant admissible des conducteurs (Colonne 75°C)</string>
+    <string name="nec_reference_card_250_66">NEC 250.66 — Conducteur de prise de terre (GEC - Cu)</string>
+    <string name="nec_reference_card_250_122">NEC 250.122 — Conducteur de protection (EGC - Cu)</string>
+    <string name="nec_reference_card_430_250">NEC 430.250 — FLC des moteurs 3φ (460V)</string>
+
+    <!-- Capacitor &amp; Reactance Specific -->
+    <string name="capacitor_hero_subtitle">Réactance et calculs en série/parallèle</string>
+    <string name="capacitor_mode_reactance">Réactance Xc</string>
+    <string name="capacitor_mode_series_parallel">Série / Parallèle</string>
+    <string name="capacitor_label_capacitance">Capacité</string>
+    <string name="capacitor_label_frequency">Fréquence</string>
+    <string name="capacitor_label_cap_a">Condensateur A</string>
+    <string name="capacitor_label_cap_b">Condensateur B</string>
+    <string name="capacitor_mode_series">Série</string>
+    <string name="capacitor_mode_parallel">Parallèle</string>
+    <string name="capacitor_warn_cap_gt_zero">La capacité doit être supérieure à zéro</string>
+    <string name="capacitor_warn_freq_gt_zero">La fréquence doit être supérieure à zéro</string>
+    <string name="capacitor_warn_cap_a_gt_zero">Le condensateur A doit être supérieur à zéro</string>
+    <string name="capacitor_warn_cap_b_gt_zero">Le condensateur B doit être supérieur à zéro</string>
+    <string name="capacitor_result_reactance">Réactance capacitive</string>
+    <string name="capacitor_result_eq_series">Capacité équivalente (Série)</string>
+    <string name="capacitor_result_eq_parallel">Capacité équivalente (Parallèle)</string>
+    <string name="capacitor_reason_reactance">La réactance capacitive diminue lorsque la fréquence ou la capacité augmente.</string>
+    <string name="capacitor_reason_series">En série, Ceq = (C1 × C2) / (C1 + C2).</string>
+    <string name="capacitor_reason_parallel">En parallèle, Ceq = C1 + C2.</string>
+    <string name="capacitor_formula_explanation_reactance">La réactance capacitive diminue lorsque la fréquence ou la capacité augmente. En CC (f = 0), un condensateur agit comme un circuit ouvert (Xc infinie). À très haute fréquence, il se comporte comme un court-circuit.</string>
+    <string name="capacitor_formula_explanation_series">En série, la capacité totale est toujours inférieure à celle du plus petit condensateur.</string>
+    <string name="capacitor_formula_explanation_parallel">En parallèle, les capacités s’additionnent directement par augmentation de la surface effective des plaques.</string>
+
+    <!-- Fuse Rating Specific -->
+    <string name="fuse_hero_subtitle">Recommande le calibre de fusible adapté à votre charge</string>
+    <string name="fuse_label_load_current">Courant de charge</string>
+    <string name="fuse_unit_amps">A (Ampères)</string>
+    <string name="fuse_unit_milliamps">mA (Milliampères)</string>
+    <string name="fuse_label_load_type">Type de charge</string>
+    <string name="fuse_warn_undersized">Avertissement : Le fusible est sous-dimensionné — la charge (%1$s A) dépasse le calibre (%2$s A)</string>
+    <string name="fuse_warn_oversized">Avertissement : Le fusible peut être surdimensionné (%1$s%% de la charge) — envisagez une valeur inférieure</string>
+    <string name="fuse_result_recommended">Calibre de fusible recommandé</string>
+    <string name="fuse_result_next_higher">Calibre commercial supérieur suivant</string>
+    <string name="fuse_note_next_higher">Option alternative commerciale supérieure</string>
+    <string name="fuse_result_safety_margin">Marge de sécurité</string>
+    <string name="fuse_reason_recommended">Calibre commercial de fusible sélectionné pour tolérer le courant de charge et le multiplicateur de démarrage.</string>
+    <string name="fuse_formula_explanation">Le NEC recommande des fusibles à 125% pour les charges continues. Les charges moteurs peuvent nécessiter jusqu’à 175% pour le courant de démarrage. Choisissez toujours un calibre commercial supérieur ou égal au minimum calculé.</string>
+    <string name="fuse_type_continuous">Charge continue (125%)</string>
+    <string name="fuse_type_motor_starting">Démarrage moteur (150%)</string>
+    <string name="fuse_type_lighting">Éclairage (125%)</string>
+    <string name="fuse_type_electronics">Électronique (110%)</string>
+    <string name="fuse_type_motor_heavy">Moteur service sévère (175%)</string>
+    <string name="fuse_type_transformer">Appel de courant transformateur (125%)</string>
+    <string name="fuse_type_control">Circuit de commande (150%)</string>
+
+    <!-- LED Resistor Specific -->
+    <string name="led_resistor_hero_subtitle">Calcule la valeur de résistance et la puissance minimale requise pour les LED</string>
+    <string name="led_resistor_label_supply">Tension d’alimentation</string>
+    <string name="led_resistor_label_fwd">Tension directe LED (Vf)</string>
+    <string name="led_resistor_label_current">Courant cible LED</string>
+    <string name="led_resistor_label_series">LED en série</string>
+    <string name="led_resistor_warn_supply_gt_fwd">La tension d’alimentation doit être supérieure à la tension directe de la LED</string>
+    <string name="led_resistor_warn_current_gt_100ma">Le courant dépasse 100 mA — vérifiez les caractéristiques de la LED</string>
+    <string name="led_resistor_warn_resistance_lt_10">Très faible résistance — vérifiez le câblage et la configuration des LED</string>
+    <string name="led_resistor_result_resistance">Résistance requise</string>
+    <string name="led_resistor_result_power">Dissipation de puissance</string>
+    <string name="led_resistor_result_circuit_current">Courant du circuit</string>
+    <string name="led_resistor_result_efficiency">Rendement</string>
+    <string name="led_resistor_result_vr">Vr (Résistance)</string>
+    <string name="led_resistor_result_vleds">VLED (Total)</string>
+    <string name="led_resistor_reason_resistance">Résistance minimale calculée pour limiter le courant direct de la LED.</string>
+    <string name="led_resistor_reason_power">Choisissez une puissance commerciale supérieure à la dissipation réelle.</string>
+    <string name="led_resistor_formula_explanation">La résistance limite le courant à travers la LED. Choisissez toujours la puissance commerciale immédiatement supérieure à la dissipation calculée pour une fiabilité maximale.</string>
+
+    <!-- Resistor Color Specific -->
+    <string name="resistor_color_hero_subtitle">Décode les résistances à 4, 5 ou 6 anneaux</string>
+    <string name="resistor_color_header_select">SÉLECTIONNER LES ANNEAUX ET COULEURS</string>
+    <string name="resistor_color_label_band1">1er anneau</string>
+    <string name="resistor_color_label_band2">2e anneau</string>
+    <string name="resistor_color_label_band3">3e anneau</string>
+    <string name="resistor_color_label_multiplier">Multiplicateur</string>
+    <string name="resistor_color_label_tolerance">Tolérance</string>
+    <string name="resistor_color_label_temp_coeff">Coeff. Temp.</string>
+    <string name="resistor_color_result_title">Résistance</string>
+    <string name="resistor_color_label_min">Min</string>
+    <string name="resistor_color_label_max">Max</string>
+    <string name="resistor_color_formula_explanation">Le code couleur des résistances utilise une norme où chaque couleur représente un chiffre ou un multiplicateur. Les premiers anneaux indiquent les chiffres significatifs, suivis du multiplicateur et de la tolérance. Un espace plus large indique le sens de lecture. Les résistances à 6 anneaux ajoutent le coefficient de température.</string>
+
+    <!-- Resistor Color Names (User-Visible Labels) -->
+    <string name="color_none">Aucun</string>
+    <string name="color_pink">Rose</string>
+    <string name="color_silver">Argent</string>
+    <string name="color_gold">Or</string>
+    <string name="color_black">Noir</string>
+    <string name="color_brown">Marron</string>
+    <string name="color_red">Rouge</string>
+    <string name="color_orange">Orange</string>
+    <string name="color_yellow">Jaune</string>
+    <string name="color_green">Vert</string>
+    <string name="color_blue">Bleu</string>
+    <string name="color_violet">Violet</string>
+    <string name="color_grey">Gris</string>
+    <string name="color_white">Blanc</string>
+
+    <!-- Unit Converter Specific -->
+    <string name="unit_converter_header_select_units">SÉLECTIONNER LA CATÉGORIE ET LES UNITÉS</string>
+    <string name="unit_converter_label_value">Valeur</string>
+    <string name="unit_converter_msg_enter_value">Saisissez une valeur à convertir</string>
+    <string name="unit_converter_result_title">Résultat de conversion</string>
+
+    <!-- Dynamic Formatters: Ohm's Law -->
+    <string name="ohms_result_format_rp">R: %1$s Ω  •  P: %2$s W</string>
+    <string name="ohms_result_format_ip">I: %1$s A  •  P: %2$s W</string>
+    <string name="ohms_result_format_vp">V: %1$s V  •  P: %2$s W</string>
+
+    <!-- Dynamic Formatters: Voltage Drop -->
+    <string name="voltage_drop_formula_step">Vd = %1$s × %2$s × %3$s × %4$s ÷ %5$s = %6$s V</string>
+    <string name="voltage_drop_result_val">%1$s V (%2$s%%)</string>
+    <string name="voltage_drop_reason_pass">✓ Note inf. NEC 210.19(A) : Vd %1$s%% ≤3%% cible. Vd = %2$s V sous %3$s V, %4$s mm² %5$s %6$s à 75°C.</string>
+    <string name="voltage_drop_reason_warn">⚠️ Vd %1$s%% dépasse 3%% (principal), mais dans la limite de 5%% (principal+dérivé). Note inf. NEC 210.19(A).</string>
+    <string name="voltage_drop_reason_err">⚠️ Vd %1$s%% dépasse la recommandation totale de 5%%. Augmentez la section du conducteur ou réduisez la longueur.</string>
+
+    <!-- Dynamic Formatters: Power -->
+    <string name="power_result_w">%1$s W</string>
+    <string name="power_result_a">%1$s A</string>
+    <string name="power_result_v">%1$s V</string>
+    <string name="power_reason_format">Formule de puissance pour circuits %1$s avec facteur de puissance égal à 1. Pour les charges réactives, multipliez par le FP.</string>
+    <string name="power_ref_usage_format">Votre saisie : %1$s W fonctionnant 1 h/jour = %2$s kWh/jour, %3$s kWh/mois.</string>
+
+    <!-- Dynamic Formatters: Wire Size -->
+    <string name="wire_size_result_min">Min. requise : %1$s mm²</string>
+    <string name="wire_size_result_rec">Recommandé : %1$s mm² %2$s · Chute est. : %3$s V (%4$s%%)</string>
+    <string name="wire_size_formula_step">A = k × ρ × I × L ÷ Vd\nA = %1$s × %2$s × %3$s × %4$s ÷ %5$s = %6$s mm²</string>
+    <string name="wire_size_reason_nec">NEC 310.16 75°C : %1$s mm² %2$s = %3$s A\n</string>
+    <string name="wire_size_reason_cont">Charge continue (125%%) : %1$s A. Correction à 30°C : %2$s A.\n</string>
+    <string name="wire_size_reason_overloaded">⚠️ LA CHARGE DÉPASSE L\'INTENSITÉ ADMISSIBLE ! Augmentez la section du conducteur.\n</string>
+    <string name="wire_size_reason_sf">✓ Intensité admissible suffisante (facteur de sécurité : %1$s×).\n</string>
+    <string name="wire_size_reason_vd">Note inf. NEC 210.19(A) : Cible Vd ≤%1$s%%. Réel : %2$s%%.</string>
+    <string name="wire_size_reason_larger"> Envisagez un conducteur de plus grande section.</string>
+
+    <!-- Dynamic Formatters: Motor FLA -->
+    <string name="motor_result_flc_val">FLC : %1$s A\n%2$s kW / %3$s HP</string>
+    <string name="motor_reason_format">Courant à pleine charge pour moteur %1$s. Les tables NEC 430.248 (1φ) / 430.250 (3φ) fournissent les valeurs FLC standards. Dimensionnez toujours les conducteurs du circuit dérivé à 125%% du FLC selon NEC 430.22.</string>
+
+    <!-- Dynamic Formatters: EV Charger -->
+    <string name="ev_charger_result_kw">%1$s kW</string>
+    <string name="ev_charger_detail_kwh">%1$s kWh/session</string>
+    <string name="ev_charger_detail_hrs">%1$s h pour charge complète</string>
+    <string name="ev_charger_detail_breaker">Disjoncteur : %1$s A (125%%)</string>
+    <string name="ev_charger_reason_breaker">NEC 625.42 : L\'IRVE est une charge continue. Circuit dérivé = %1$s A (125%% de %2$s A). Disjoncteur commercial : calibre supérieur suivant %3$s A.</string>
+
+    <!-- Dynamic Formatters: Solar PV -->
+    <string name="solar_pv_result_kw">%1$s kW</string>
+    <string name="solar_pv_nec6908_min">Conducteur min. NEC 690.8 : %1$s A @ 125%%</string>
+    <string name="solar_pv_detail_voc">Max Voc : %1$s V</string>
+    <string name="solar_pv_reason_voc">NEC 690.7 : Voc max = %1$s V. </string>
+    <string name="solar_pv_reason_exceeds_600">⚠️ Dépasse la limite usuelle de 600V.</string>
+    <string name="solar_pv_reason_within_600">✓ Dans la limite de 600V.</string>
+
+    <!-- Dynamic Formatters: Cable Tray -->
+    <string name="cable_tray_result_fill">%1$s%% de remplissage</string>
+    <string name="cable_tray_detail_carea">Surface câbles : %1$s cm²</string>
+    <string name="cable_tray_detail_tarea">Surface chemin : %1$s cm²</string>
+
+    <!-- Dynamic Formatters: Conduit Fill -->
+    <string name="conduit_fill_reason_nec">Tableau 1 NEC Chap. 9 : %1$s. Surface conducteurs : %2$s in², Conduit : %3$s in².</string>
+    <string name="conduit_fill_result_val">%1$s%%</string>
+    <string name="conduit_fill_limit_val">Limite : %1$s%%</string>
+
+    <!-- Dynamic Formatters: Transformer Sizing -->
+    <string name="transformer_result_val">Pri : %1$s A  /  Sec : %2$s A</string>
+    <string name="transformer_detail_val">Sec : %1$s A  •  SC : %2$s A @ %3$s%% Z</string>
+    <string name="transformer_step_ipri">I_pri = kVA × 1000 ÷ (V_pri × k)\nI_pri = %1$s × 1000 ÷ (%2$s × %3$s) = %4$s A</string>
+
+    <!-- Dynamic Formatters: Grounding &amp; Bonding -->
+    <string name="grounding_result_gec">Calibre GEC : %1$s</string>
+    <string name="grounding_note_service">Basé sur la capacité du branchement (%1$s A)</string>
+    <string name="grounding_result_egc">Calibre EGC : %1$s</string>
+    <string name="grounding_note_ocpd">Basé sur le calibre de la protection OCPD (%1$s A)</string>
+
+    <!-- Dynamic Formatters: Short-Circuit Current -->
+    <string name="short_circuit_xfmr_val">%1$s A</string>
+    <string name="short_circuit_sec_flc_note">FLC secondaire : %1$s A @ %2$s%% Z</string>
+    <string name="short_circuit_panel_val">%1$s A</string>
+    <string name="short_circuit_feeder_dist_note">Distance au tableau : %1$s ft</string>
+    <string name="short_circuit_step_xfmr">I_sc_xfmr = %1$s A</string>
+    <string name="short_circuit_step_panel">I_sc_panel = %1$s A</string>
+
+    <!-- Dynamic Formatters: Dwelling Service Load -->
+    <string name="service_load_result_val">%1$s kVA / %2$s</string>
+    <string name="service_load_detail_val">Général : %1$s VA  •  Cuisinière : %2$s VA  •  Sèche-linge : %3$s VA  •  CVC : %4$s VA</string>
+
+    <!-- Dynamic Formatters: Power Factor Correction (PFC) -->
+    <string name="pfc_result_val">%1$s kVAR</string>
+    <string name="pfc_detail_bank">Batterie std : %1$s kVAR</string>
+    <string name="pfc_detail_flc">Nouveau FLC : %1$s A</string>
+    <string name="pfc_detail_pf">FP : %1$s → %2$s</string>
+    <string name="pfc_step_qc">Qc = P × (tan(φ₁) - tan(φ₂))\nQc = %1$s × (tan(%2$s) - tan(%3$s)) = %4$s kVAR</string>
+    <string name="pfc_reason_nec">NEC 460 : Batteries de condensateurs dimensionnées pour la correction du FP. Requis : %1$s kVAR. Batterie commerciale : %2$s kVAR (taille commerciale la plus proche). FP amélioré de %3$s à %4$s. Vérifiez le taux d\'harmoniques avant installation — ajoutez des inductances de filtrage si THD &gt; 5%%.</string>
+
+    <!-- Dynamic Formatters: Capacitance &amp; Reactance -->
+    <string name="capacitor_result_xc_val">%1$s Ω</string>
+    <string name="capacitor_note_detail">C1 = %1$s  •  C2 = %2$s</string>
+    <string name="capacitor_var_xc_val">Réactance capacitive (%1$s)</string>
+    <string name="capacitor_var_f_val">Fréquence (%1$s Hz)</string>
+    <string name="capacitor_var_c_val">Capacité (%1$s)</string>
+    <string name="capacitor_step_xc_1">Xc = 1 / (2 × π × %1$s × %2$s)</string>
+    <string name="capacitor_step_xc_2">Xc = 1 / %1$s</string>
+    <string name="capacitor_var_ca_val">Condensateur A (%1$s)</string>
+    <string name="capacitor_var_cb_val">Condensateur B (%1$s)</string>
+    <string name="capacitor_var_ceq_val">Capacité équivalente (%1$s)</string>
+    <string name="capacitor_step_ceq_1">Ceq = (%1$s × %2$s) / (%3$s + %4$s)</string>
+    <string name="capacitor_step_ceq_2">Ceq = %1$s / %2$s</string>
+    <string name="capacitor_step_par_1">Ceq = %1$s + %2$s</string>
+
+    <!-- Dynamic Formatters: Fuse Rating -->
+    <string name="fuse_result_recommended_val">%1$s A</string>
+    <string name="fuse_note_recommended">%1$s  •  Minimum requis : %2$s A</string>
+    <string name="fuse_result_next_higher_val">%1$s A</string>
+    <string name="fuse_result_safety_margin_val">%1$s%%</string>
+    <string name="fuse_note_safety_margin">Le calibre du fusible représente %1$s%% du courant de charge réel</string>
+    <string name="fuse_var_load_val">Courant de charge (%1$s A)</string>
+    <string name="fuse_var_factor_val">Facteur %1$s : %2$s</string>
+    <string name="fuse_var_selected_val">Fusible commercial sélectionné (%1$s A)</string>
+    <string name="fuse_step_min_amps">%1$s × %2$s = %3$s A</string>
+    <string name="fuse_step_select_std">Sélectionner un fusible commercial ≥ %1$s A</string>
+    <string name="fuse_step_recommended">Recommandé : %1$s A</string>
+    <string name="fuse_step_alternative">Alternative : %1$s A</string>
+
+    <!-- Dynamic Formatters: LED Resistor -->
+    <string name="led_resistor_step_calc">R = (%1$s − %2$s×%3$s) ÷ %4$s</string>
+    <string name="led_resistor_step_res">R = %1$s ÷ %2$s = %3$s Ω</string>
+    <string name="led_resistor_step_curr">I = %1$s ÷ %2$s = %3$s A</string>
+    <string name="led_resistor_step_power">P = %1$s² × %2$s = %3$s W</string>
+    <string name="led_resistor_result_r_val">%1$s Ω</string>
+    <string name="led_resistor_note_e12">E12 le plus proche : %1$s</string>
+    <string name="led_resistor_result_p_val">%1$s W</string>
+    <string name="led_resistor_note_wattage">Puissance recommandée : %1$s W</string>
+    <string name="led_resistor_result_eff_val">%1$s%%</string>
+    <string name="led_resistor_result_vr_val">%1$s V</string>
+    <string name="led_resistor_result_vleds_val">%1$s V</string>
+    <string name="led_resistor_var_vs_val">Tension d\'alimentation (%1$s V)</string>
+    <string name="led_resistor_var_vf_val">Tension directe LED (%1$s V)</string>
+    <string name="led_resistor_var_n_val">LED en série (%1$d)</string>
+    <string name="led_resistor_var_i_val">Courant cible (%1$s A)</string>
+    <string name="led_resistor_canvas_supply">%1$sV</string>
+    <string name="led_resistor_canvas_vf">%1$sV  ×%2$d</string>
+    <string name="led_resistor_canvas_current">%1$s →</string>
+
+    <!-- Dynamic Formatters: Resistor Color Decoder -->
+    <string name="resistor_color_notation">%1$s ±%2$s%%</string>
+    <string name="resistor_color_band_digit">%1$s(%2$d)</string>
+    <string name="resistor_color_step_digits">Anneaux de chiffres : %1$s</string>
+    <string name="resistor_color_step_mult">Multiplicateur : %1$s (×10^%2$d)</string>
+    <string name="resistor_color_step_tol">Tolérance : ±%1$s%% (%2$s)</string>
+    <string name="resistor_color_step_calc">Résistance = %1$s × 10^%2$d = %3$s Ω</string>
+    <string name="resistor_color_step_rounded">Arrondi : %1$s</string>
+    <string name="resistor_color_step_range">Plage : %1$s – %2$s</string>
+    <string name="resistor_color_step_tc">Coeff. temp. : %1$d ppm/K (%2$s)</string>
+    <string name="resistor_color_note_detail">Tolérance : ±%1$s%%  •  Plage : %2$s – %3$s</string>
+    <string name="resistor_color_reason_notation">Notation standard : %1$s</string>
+    <string name="resistor_color_card_tol">±%1$s%%</string>
+    <string name="resistor_color_card_tc">Coeff. Temp. : %1$d ppm/K</string>
+    <string name="resistor_color_var_d1">1er chiffre (%1$s = %2$d)</string>
+    <string name="resistor_color_var_d2">2e chiffre (%1$s = %2$d)</string>
+    <string name="resistor_color_var_d3">3e chiffre (%1$s = %2$d)</string>
+    <string name="resistor_color_var_m">Multiplicateur (%1$s = 10^%2$d)</string>
+    <string name="resistor_color_var_t">Tolérance (±%1$s%%)</string>
+
+    <!-- Dynamic Formatters: Unit Converter -->
+    <string name="unit_converter_result_val">%1$s %2$s = %3$s %4$s</string>
+
+    <!-- Central Plurals (PLU-1 to PLU-7) -->
+    <plurals name="plurals_resistor_band_count">
+        <item quantity="one">%1$d anneau</item>
+        <item quantity="many">%1$d anneaux</item>
+        <item quantity="other">%1$d anneaux</item>
+    </plurals>
+
+    <plurals name="plurals_led_count">
+        <item quantity="one">%1$d LED</item>
+        <item quantity="many">%1$d LED</item>
+        <item quantity="other">%1$d LED</item>
+    </plurals>
+
+    <plurals name="plurals_solar_panel_count">
+        <item quantity="one">%1$d panneau</item>
+        <item quantity="many">%1$d panneaux</item>
+        <item quantity="other">%1$d panneaux</item>
+    </plurals>
+
+    <plurals name="plurals_solar_string_count">
+        <item quantity="one">%1$d chaîne</item>
+        <item quantity="many">%1$d chaînes</item>
+        <item quantity="other">%1$d chaînes</item>
+    </plurals>
+
+    <plurals name="plurals_cable_count">
+        <item quantity="one">%1$d câble</item>
+        <item quantity="many">%1$d câbles</item>
+        <item quantity="other">%1$d câbles</item>
+    </plurals>
+
+    <plurals name="plurals_conductor_count">
+        <item quantity="one">%1$d conducteur</item>
+        <item quantity="many">%1$d conducteurs</item>
+        <item quantity="other">%1$d conducteurs</item>
+    </plurals>
+
+    <plurals name="plurals_search_results">
+        <item quantity="one">%1$d résultat</item>
+        <item quantity="many">%1$d résultats</item>
+        <item quantity="other">%1$d résultats</item>
+    </plurals>
+
+    <!-- Dynamic Accessibility Descriptors (ACC-01 to ACC-12) -->
+    <string name="cd_gauge_arc_val">%1$s %2$s</string>
+    <string name="cd_fill_bar_val">%1$s sur %2$s</string>
+    <string name="cd_chart_axis_val">%1$s pour cent</string>
+
+    <string name="cd_ohms_result">Résultat Loi d’Ohm : %1$s</string>
+    <string name="cd_vd_result">Résultat Chute de Tension : %1$s volts, %2$s pour cent</string>
+    <string name="cd_power_result">Résultat de Puissance : %1$s</string>
+    <string name="cd_wire_size_result">Résultat Section de Câble : %1$s</string>
+    <string name="cd_motor_result">Résultat Moteur FLC : %1$s</string>
+    <string name="cd_ev_result">Résultat Puissance Chargeur VE : %1$s</string>
+    <string name="cd_solar_result">Résultat Puissance Champ Solaire : %1$s</string>
+    <string name="cd_tray_result">Résultat Remplissage Chemin de Câbles : %1$s</string>
+</resources>

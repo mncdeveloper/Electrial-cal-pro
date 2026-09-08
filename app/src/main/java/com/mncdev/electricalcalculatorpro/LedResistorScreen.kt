@@ -79,16 +79,16 @@ fun LedResistorScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
     val formulas = buildList {
         if (voltageAcrossResistor != null && currentInAmps != null) {
             add("R = (Vs − N×Vf) ÷ I")
-            add("R = (${fmt(supplyV!!)} − $seriesCount×${fmt(fwdV!!)}) ÷ ${fmt(currentInAmps)}")
-            add("R = ${fmt(voltageAcrossResistor)} ÷ ${fmt(currentInAmps)} = ${fmt(requiredResistance ?: 0.0)} Ω")
+            add(stringResource(R.string.led_resistor_step_calc, fmt(supplyV!!), seriesCount.toString(), fmt(fwdV!!), fmt(currentInAmps)))
+            add(stringResource(R.string.led_resistor_step_res, fmt(voltageAcrossResistor), fmt(currentInAmps), fmt(requiredResistance ?: 0.0)))
         }
         if (circuitCurrent != null && nearestStandard != null) {
             add("Actual I = Vr ÷ Rstd")
-            add("I = ${fmt(voltageAcrossResistor ?: 0.0)} ÷ ${fmt(nearestStandard)} = ${fmt(circuitCurrent)} A")
+            add(stringResource(R.string.led_resistor_step_curr, fmt(voltageAcrossResistor ?: 0.0), fmt(nearestStandard), fmt(circuitCurrent)))
         }
         if (powerDissipation != null) {
             add("P = I² × R")
-            add("P = ${fmt(circuitCurrent ?: 0.0)}² × ${fmt(nearestStandard ?: 0.0)} = ${fmt(powerDissipation)} W")
+            add(stringResource(R.string.led_resistor_step_power, fmt(circuitCurrent ?: 0.0), fmt(nearestStandard ?: 0.0), fmt(powerDissipation)))
         }
     }
 
@@ -164,8 +164,8 @@ fun LedResistorScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
                 ResultSection(title = stringResource(R.string.header_calculated_result)) {
                     GlassResult(
                         title = stringResource(R.string.led_resistor_result_resistance),
-                        value = "${fmt(requiredResistance)} Ω",
-                        note = "Nearest E12: ${if (nearestStandard != null) UnitConverter.formatResistance(nearestStandard) else "—"}",
+                        value = stringResource(R.string.led_resistor_result_r_val, fmt(requiredResistance)),
+                        note = stringResource(R.string.led_resistor_note_e12, if (nearestStandard != null) UnitConverter.formatResistance(nearestStandard) else "—"),
                         reason = stringResource(R.string.led_resistor_reason_resistance),
                         accent = PremiumBrandColors.ElectricalBlue
                     )
@@ -174,8 +174,8 @@ fun LedResistorScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
 
                     GlassResult(
                         title = stringResource(R.string.led_resistor_result_power),
-                        value = "${fmt(powerDissipation ?: 0.0)} W",
-                        note = "Recommended Rating: ${fmt(recommendedWattage ?: 0.0)} W",
+                        value = stringResource(R.string.led_resistor_result_p_val, fmt(powerDissipation ?: 0.0)),
+                        note = stringResource(R.string.led_resistor_note_wattage, fmt(recommendedWattage ?: 0.0)),
                         reason = stringResource(R.string.led_resistor_reason_power),
                         accent = PremiumBrandColors.ElectricalBlue
                     )
@@ -193,7 +193,7 @@ fun LedResistorScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
                         Column(Modifier.weight(1f)) {
                             GlassResult(
                                 title = stringResource(R.string.led_resistor_result_efficiency),
-                                value = "${fmt(efficiency ?: 0.0)}%",
+                                value = stringResource(R.string.led_resistor_result_eff_val, fmt(efficiency ?: 0.0)),
                                 accent = PremiumBrandColors.ElectricalBlue
                             )
                         }
@@ -205,14 +205,14 @@ fun LedResistorScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
                         Column(Modifier.weight(1f)) {
                             GlassResult(
                                 title = stringResource(R.string.led_resistor_result_vr),
-                                value = "${fmt(voltageAcrossResistor ?: 0.0)} V",
+                                value = stringResource(R.string.led_resistor_result_vr_val, fmt(voltageAcrossResistor ?: 0.0)),
                                 accent = PremiumBrandColors.ElectricalBlue
                             )
                         }
                         Column(Modifier.weight(1f)) {
                             GlassResult(
                                 title = stringResource(R.string.led_resistor_result_vleds),
-                                value = "${fmt(voltageAcrossLeds ?: 0.0)} V",
+                                value = stringResource(R.string.led_resistor_result_vleds_val, fmt(voltageAcrossLeds ?: 0.0)),
                                 accent = PremiumBrandColors.ElectricalBlue
                             )
                         }
@@ -236,10 +236,10 @@ fun LedResistorScreen(vm: CalculatorViewModel, prefs: UserPreferences?) {
                 FormulaPanel(
                     formula = "R = (Vs − N×Vf) ÷ I",
                     variables = listOf(
-                        "Vs" to "Supply voltage (${fmt(supplyV ?: 0.0)} V)",
-                        "Vf" to "LED forward voltage (${fmt(fwdV ?: 0.0)} V)",
-                        "N"  to "LEDs in series ($seriesCount)",
-                        "I"  to "Target current (${fmt(currentInAmps ?: 0.0)} A)"
+                        "Vs" to stringResource(R.string.led_resistor_var_vs_val, fmt(supplyV ?: 0.0)),
+                        "Vf" to stringResource(R.string.led_resistor_var_vf_val, fmt(fwdV ?: 0.0)),
+                        "N"  to stringResource(R.string.led_resistor_var_n_val, seriesCount),
+                        "I"  to stringResource(R.string.led_resistor_var_i_val, fmt(currentInAmps ?: 0.0))
                     ),
                     steps = formulas,
                     explanation = stringResource(R.string.led_resistor_formula_explanation)
@@ -258,6 +258,10 @@ private fun LedCircuitDiagram(
     seriesCount: Int
 ) {
     val accent = PremiumBrandColors.ElectricalBlue
+    val supplyText = stringResource(R.string.led_resistor_canvas_supply, fmt(supplyV))
+    val vfText = stringResource(R.string.led_resistor_canvas_vf, fmt(ledFwdV), seriesCount)
+    val currentText = stringResource(R.string.led_resistor_canvas_current, UnitConverter.formatCurrent(currentA))
+
     Canvas(Modifier.fillMaxWidth().height(130.dp).padding(horizontal = PremiumSpacing.lg)) {
         val w = size.width
         val h = size.height
@@ -281,7 +285,7 @@ private fun LedCircuitDiagram(
             })
             paint.color = 0xFF888888.toInt()
             paint.textSize = 18f
-            drawText("${fmt(supplyV)}V", leftX, midY + 80f, paint)
+            drawText(supplyText, leftX, midY + 80f, paint)
         }
 
         drawLine(accent, Offset(leftX, midY - 12f), Offset(leftX + 15f, midY - 12f), 2f)
@@ -328,7 +332,7 @@ private fun LedCircuitDiagram(
         drawContext.canvas.nativeCanvas.apply {
             paint.color = 0xFF888888.toInt()
             paint.textSize = 16f
-            drawText("${fmt(ledFwdV)}V  ×$seriesCount", ltx, midY + 40f, paint)
+            drawText(vfText, ltx, midY + 40f, paint)
         }
 
         val ex = rightX
@@ -339,7 +343,7 @@ private fun LedCircuitDiagram(
         drawContext.canvas.nativeCanvas.apply {
             paint.color = 0xFF20A464.toInt()
             paint.textSize = 16f
-            drawText("${UnitConverter.formatCurrent(currentA)} →", ex - 20f, midY - 24f, paint)
+            drawText(currentText, ex - 20f, midY - 24f, paint)
         }
     }
 }
