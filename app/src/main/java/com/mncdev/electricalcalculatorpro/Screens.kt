@@ -1927,6 +1927,24 @@ private fun moreApps(context: android.content.Context) {
     }
 }
 
+private fun openWebsite(context: android.content.Context) {
+    val websiteUrl = "https://www.mncdeveloper.site/"
+    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(websiteUrl))
+    val activity = context.findActivity()
+    if (activity == null) {
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    }
+    try {
+        if (activity != null) {
+            activity.startActivity(intent)
+        } else {
+            context.startActivity(intent)
+        }
+    } catch (_: Exception) {
+        Toast.makeText(context, "Unable to open website", Toast.LENGTH_SHORT).show()
+    }
+}
+
 @Composable
 private fun AboutDialog(onDismiss: () -> Unit) {
     val context = LocalContext.current
@@ -1944,7 +1962,7 @@ private fun AboutDialog(onDismiss: () -> Unit) {
                     text = stringResource(R.string.app_website),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.clickable { moreApps(context) }
+                    modifier = Modifier.clickable { openWebsite(context) }
                 )
                 Text(
                     text = stringResource(R.string.app_email),
