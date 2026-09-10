@@ -710,4 +710,18 @@
     <string name="cd_ev_result">Résultat Puissance Chargeur VE : %1$s</string>
     <string name="cd_solar_result">Résultat Puissance Champ Solaire : %1$s</string>
     <string name="cd_tray_result">Résultat Remplissage Chemin de Câbles : %1$s</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_slide1_title">Votre boîte à outils électrique</string>
+    <string name="onboarding_slide1_subtitle">Des calculs électriques professionnels, à portée de main.</string>
+    <string name="onboarding_slide2_title">Calculez en toute confiance</string>
+    <string name="onboarding_slide2_subtitle">Réglez rapidement chute de tension, section de câble, puissance, moteurs et plus.</string>
+    <string name="onboarding_slide3_title">Tout au même endroit</string>
+    <string name="onboarding_slide3_subtitle">Explorez essentiels, distribution, charges et outils depuis un espace simple.</string>
+    <string name="onboarding_slide4_title">Prêt à commencer ?</string>
+    <string name="onboarding_slide4_subtitle">Découvrez de puissants outils électriques conçus pour vos calculs quotidiens.</string>
+    <string name="action_skip">Passer</string>
+    <string name="action_next">Suivant</string>
+    <string name="action_get_started">Commencer</string>
+    <string name="onboarding_page_indicator">Page %1$d sur %2$d</string>
 </resources>

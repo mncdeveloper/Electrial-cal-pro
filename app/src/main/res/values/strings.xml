@@ -703,4 +703,18 @@
     <string name="cd_ev_result">EV charger power result: %1$s</string>
     <string name="cd_solar_result">Solar array power result: %1$s</string>
     <string name="cd_tray_result">Cable tray fill result: %1$s</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_slide1_title">Your Electrical Toolkit</string>
+    <string name="onboarding_slide1_subtitle">Professional electrical calculations, right at your fingertips.</string>
+    <string name="onboarding_slide2_title">Calculate With Confidence</string>
+    <string name="onboarding_slide2_subtitle">Quickly solve voltage drop, wire size, power, motor and other electrical calculations.</string>
+    <string name="onboarding_slide3_title">Everything In One Place</string>
+    <string name="onboarding_slide3_subtitle">Explore Essentials, Distribution, Loads and Tools from one simple workspace.</string>
+    <string name="onboarding_slide4_title">Ready to Get Started?</string>
+    <string name="onboarding_slide4_subtitle">Explore powerful electrical tools designed for everyday calculations.</string>
+    <string name="action_skip">Skip</string>
+    <string name="action_next">Next</string>
+    <string name="action_get_started">Get Started</string>
+    <string name="onboarding_page_indicator">Page %1$d of %2$d</string>
 </resources>

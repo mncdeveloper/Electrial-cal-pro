@@ -140,14 +140,18 @@ class MainActivity : ComponentActivity() {
             val currentSavedLanguage by prefs.languageFlow.collectAsState(initial = initialLanguage)
 
             val localizedContext = remember(currentSavedLanguage) {
-                if (currentSavedLanguage.isBlank()) applicationContext
+                if (currentSavedLanguage.isBlank()) this@MainActivity
                 else {
                     val locale = Locale.forLanguageTag(currentSavedLanguage)
                     Locale.setDefault(locale)
                     val config = Configuration(resources.configuration)
                     config.setLocale(locale)
                     config.setLayoutDirection(locale)
-                    createConfigurationContext(config)
+                    val configContext = createConfigurationContext(config)
+                    object : android.content.ContextWrapper(this@MainActivity) {
+                        override fun getResources(): android.content.res.Resources = configContext.resources
+                        override fun getAssets(): android.content.res.AssetManager = configContext.assets
+                    }
                 }
             }
             val localizedConfiguration = remember(localizedContext) {
@@ -159,8 +163,10 @@ class MainActivity : ComponentActivity() {
                 LocalConfiguration provides localizedConfiguration
             ) {
                 ElectricalCalculatorTheme(themeMode) {
+                    val scope = rememberCoroutineScope()
                     val vm: CalculatorViewModel = viewModel()
                     var showSplash by remember { mutableStateOf(true) }
+                    val onboardingCompletedState by prefs.onboardingCompletedFlow.collectAsState(initial = null)
 
                     LaunchedEffect(currentSavedLanguage) {
                         val activeTags = getActiveAppLanguage(applicationContext)
@@ -170,12 +176,21 @@ class MainActivity : ComponentActivity() {
                     }
 
                     LaunchedEffect(Unit) {
-                        delay(3200)
+                        delay(1200)
                         showSplash = false
                     }
 
                     Box(Modifier.fillMaxSize()) {
-                        VoltCalcNavHost(themeManager, prefs, vm)
+                        if (onboardingCompletedState == false) {
+                            OnboardingScreen(
+                                onComplete = {
+                                    scope.launch { prefs.setOnboardingCompleted(true) }
+                                }
+                            )
+                        } else {
+                            VoltCalcNavHost(themeManager, prefs, vm)
+                        }
+
                         AnimatedVisibility(
                             visible = showSplash,
                             exit = fadeOut(animationSpec = tween(300, easing = EaseInOutCubic))
@@ -189,256 +204,50 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-// ─── Premium Animated Splash Screen (Blueprint to Reality) ──────────────────
-
-private val BlueprintColor = Color(0xFF2563EB)
-private val SecondaryCyan = Color(0xFF38BDF8)
-private val PrimaryTextColor = Color(0xFF111827)
-private val SecondaryTextColor = Color(0xFF6B7280)
-private val AccentColor = Color(0xFFE0F2FE)
+// ─── Premium Animated Loading Screen ─────────────────────────────────────────
 
 @Composable
 private fun PremiumSplash() {
     val screen = rememberScreenInfo()
-
-    // Animation States
-    val bgAlpha = remember { Animatable(0f) }                    // Stage 1: background
-    val gridAlpha = remember { Animatable(0f) }                  // Stage 2: grid
-    val drawProgress = remember { Animatable(0f) }               // Stage 3: symbols
-    val traceProgress = remember { Animatable(0f) }              // Stage 4: traces + pulse
-    val transformAlpha = remember { Animatable(1f) }             // Stage 5: dissolve (1→0)
-    val titleReveal = remember { Animatable(0f) }                // Stage 6: title
-    val subtitleAlpha = remember { Animatable(0f) }              // Stage 7: subtitle
-
-    // All stages launch in parallel with spec-aligned delays
-    LaunchedEffect(Unit) {
-        launch {
-            // Stage 1 (0ms): Background fade in, 300ms
-            bgAlpha.animateTo(1f, tween(300))
-            // Stage 2 (300ms): Blueprint grid fades in, 400ms
-            gridAlpha.animateTo(1f, tween(400))
-        }
-        launch {
-            // Stage 3 (800ms): Engineering symbols draw, 800ms
-            delay(800)
-            drawProgress.animateTo(1f, tween(800, easing = LinearEasing))
-        }
-        launch {
-            // Stage 4 (1600ms): Circuit connections form, 400ms
-            delay(1600)
-            traceProgress.animateTo(1f, tween(400, easing = LinearEasing))
-        }
-        launch {
-            // Stage 5 (2000ms): Blueprint dissolves, 400ms
-            delay(2000)
-            transformAlpha.animateTo(0f, tween(400, easing = EaseInOutCubic))
-        }
-        launch {
-            // Stage 6 (2200ms): App name reveals with fade+scale+blur, 600ms
-            delay(2200)
-            titleReveal.animateTo(1f, tween(600, easing = FastOutSlowInEasing))
-        }
-        launch {
-            // Stage 7 (2700ms): Subtitle fades in, 400ms
-            delay(2700)
-            subtitleAlpha.animateTo(1f, tween(400, easing = EaseInOutCubic))
-        }
-    }
-
-    // Stage 8: Ambient glow — slow breathing, persists after dissolve
-    val infiniteTransition = rememberInfiniteTransition()
-    val ambientGlow by infiniteTransition.animateFloat(
-        initialValue = 0.12f, targetValue = 0.25f,
-        animationSpec = infiniteRepeatable(animation = tween(5000, easing = EaseInOutCubic), repeatMode = RepeatMode.Reverse)
+    val composition by rememberLottieComposition(LottieCompositionSpec.Asset("bolt_loading.json"))
+    val progress by animateLottieCompositionAsState(
+        composition = composition,
+        iterations = LottieConstants.IterateForever
     )
+
+    val lottieSize = if (screen.isCompact) 130.dp else 160.dp
+    val titleSize = if (screen.isCompact) 28.sp else 32.sp
 
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.White.copy(alpha = bgAlpha.value)),
+            .background(PremiumTheme.colors.background),
         contentAlignment = Alignment.Center
     ) {
-        // Stage 1: Very light blue background (always on, behind everything)
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(AccentColor.copy(alpha = 0.3f * bgAlpha.value))
-        )
-
-        // Stage 2: Drafting Grid with Tiny Dots
-        Canvas(Modifier.fillMaxSize()) {
-            val w = size.width; val h = size.height
-            val baseAlpha = gridAlpha.value
-            val dissolve = transformAlpha.value
-            // After dissolve, leave 10% residual for "ambient blueprint"
-            val alpha = baseAlpha * (0.1f + 0.9f * dissolve) * 0.4f
-            if (alpha < 0.01f) return@Canvas
-
-            val spacing = 24.dp.toPx()
-            val gridColor = BlueprintColor.copy(alpha = alpha * 0.25f)
-            for (x in 0..(w / spacing).toInt()) {
-                drawLine(gridColor, Offset(x * spacing, 0f), Offset(x * spacing, h), 0.5.dp.toPx())
-            }
-            for (y in 0..(h / spacing).toInt()) {
-                drawLine(gridColor, Offset(0f, y * spacing), Offset(w, y * spacing), 0.5.dp.toPx())
-            }
-
-            val dotColor = BlueprintColor.copy(alpha = alpha * 0.12f)
-            val dotSpacing = 8.dp.toPx()
-            for (x in 0..(w / dotSpacing).toInt()) {
-                for (y in 0..(h / dotSpacing).toInt()) {
-                    if (x % 3 == 0 && y % 3 == 0) {
-                        drawCircle(dotColor, 0.4.dp.toPx(), Offset(x * dotSpacing, y * dotSpacing))
-                    }
-                }
-            }
-        }
-
-        // Stage 3 & 4: Blueprint Symbols, PCB Traces, and Electric Pulse
-        Canvas(Modifier.fillMaxSize()) {
-            val w = size.width; val h = size.height
-            val cx = w / 2; val cy = h * 0.42f
-            val dissolve = transformAlpha.value
-            val prog = drawProgress.value
-            val tProg = traceProgress.value
-
-            val symAlpha = dissolve * 0.8f
-            val symBase = BlueprintColor.copy(alpha = symAlpha * 0.3f)
-
-            // --- Resistor (zigzag) — Top Left ---
-            val resistorPath = Path().apply {
-                moveTo(-30f, 0f); lineTo(-20f, -10f); lineTo(-10f, 10f)
-                lineTo(0f, -10f); lineTo(10f, 10f); lineTo(20f, -10f); lineTo(30f, 0f)
-            }
-            // --- Capacitor (parallel lines) — Top Right ---
-            val capacitorPath = Path().apply {
-                moveTo(-5f, -15f); lineTo(-5f, 15f); moveTo(5f, -15f); lineTo(5f, 15f)
-            }
-            // --- Ground symbol — Bottom Left ---
-            val groundPath = Path().apply {
-                moveTo(-15f, 0f); lineTo(15f, 0f); moveTo(-10f, 8f)
-                lineTo(10f, 8f); moveTo(-5f, 16f); lineTo(5f, 16f)
-            }
-            // --- Switch symbol — Bottom Right ---
-            val switchPath = Path().apply {
-                moveTo(-30f, 0f); lineTo(0f, -20f); moveTo(10f, 0f); lineTo(40f, 0f)
-            }
-
-            val symbolEntries = listOf(
-                Offset(-120.dp.toPx(), -80.dp.toPx()) to resistorPath,
-                Offset(120.dp.toPx(), -60.dp.toPx()) to capacitorPath,
-                Offset(-100.dp.toPx(), 80.dp.toPx()) to groundPath,
-                Offset(100.dp.toPx(), 60.dp.toPx()) to switchPath,
-            )
-
-            val bgStyle = Stroke(1.5.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
-            // Static faint background of all symbols
-            symbolEntries.forEach { (pos, path) ->
-                withTransform({ translate(cx + pos.x, cy + pos.y) }) {
-                    drawPath(path, symBase, style = bgStyle)
-                }
-            }
-
-            // Animated stroke overlay (stage 3)
-            if (prog > 0) {
-                val dashOn = 1600f * prog
-                val animStyle = Stroke(2.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round,
-                    pathEffect = PathEffect.dashPathEffect(floatArrayOf(dashOn, 1600f), 0f))
-                symbolEntries.forEach { (pos, path) ->
-                    withTransform({ translate(cx + pos.x, cy + pos.y) }) {
-                        drawPath(path, BlueprintColor.copy(alpha = symAlpha), style = animStyle)
-                    }
-                }
-            }
-
-            // Stage 4: PCB Traces connecting symbols toward center
-            if (tProg > 0) {
-                val tracePaths = listOf(
-                    Pair(Offset(-90.dp.toPx(), -80.dp.toPx()), Offset(-20.dp.toPx(), -40.dp.toPx())),
-                    Pair(Offset(115.dp.toPx(), -60.dp.toPx()), Offset(20.dp.toPx(), -40.dp.toPx())),
-                    Pair(Offset(-100.dp.toPx(), 80.dp.toPx()), Offset(-20.dp.toPx(), 40.dp.toPx())),
-                    Pair(Offset(140.dp.toPx(), 60.dp.toPx()), Offset(20.dp.toPx(), 30.dp.toPx())),
-                )
-
-                tracePaths.forEach { (start, end) ->
-                    val path = Path().apply { moveTo(cx + start.x, cy + start.y); lineTo(cx + end.x, cy + end.y) }
-                    val dashOn = 300f * tProg
-                    val traceDash = PathEffect.dashPathEffect(floatArrayOf(dashOn, 300f), 0f)
-                    drawPath(path, BlueprintColor.copy(alpha = dissolve * 0.5f * tProg),
-                        style = Stroke(1.5.dp.toPx(), cap = StrokeCap.Round, pathEffect = traceDash))
-                }
-
-                // Electric Pulse — one tiny cyan dot travels along the top-left trace
-                val pulsePos = tProg
-                val pulseX = cx + (-90.dp.toPx() + 70.dp.toPx() * pulsePos)
-                val pulseY = cy + (-80.dp.toPx() + 40.dp.toPx() * pulsePos)
-                val pulseColor = SecondaryCyan.copy(alpha = dissolve * 0.9f)
-                drawCircle(pulseColor, 3.dp.toPx(), Offset(pulseX, pulseY))
-                drawCircle(pulseColor.copy(alpha = 0.3f), 7.dp.toPx(), Offset(pulseX, pulseY))
-            }
-        }
-
-        // Stage 8: Ambient Glow — slow breathing behind center
-        Box(
-            modifier = Modifier
-                .size(400.dp)
-                .graphicsLayer { alpha = ambientGlow * (0.1f + 0.9f * transformAlpha.value) }
-                .background(Brush.radialGradient(colors = listOf(AccentColor.copy(alpha = 0.3f), Color.Transparent)))
-        )
-
-        // Stage 6 & 7: Typography
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 32.dp)
+            verticalArrangement = Arrangement.Center,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 24.dp)
         ) {
-            Spacer(Modifier.weight(0.42f))
-
-            // Application Name (Hero)
-            Text(
-                "Electrical Calculator Pro",
-                fontSize = if (screen.isCompact) 36.sp else 40.sp,
-                fontWeight = FontWeight.Bold,
-                color = PrimaryTextColor,
-                textAlign = TextAlign.Center,
-                lineHeight = 46.sp,
-                letterSpacing = (-0.5).sp,
-                modifier = Modifier
-                    .fillMaxWidth(0.9f)
-                    .graphicsLayer {
-                        alpha = titleReveal.value
-                        scaleX = 0.97f + (0.03f * titleReveal.value)
-                        scaleY = 0.97f + (0.03f * titleReveal.value)
-                    }
-                    .blur(if (titleReveal.value < 1f) (8.dp * (1f - titleReveal.value)) else 0.dp)
+            LottieAnimation(
+                composition = composition,
+                progress = { progress },
+                modifier = Modifier.size(lottieSize)
             )
 
-            Spacer(Modifier.height(56.dp))
+            Spacer(Modifier.height(24.dp))
 
-            // Subtitle
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier.graphicsLayer { alpha = subtitleAlpha.value }
-            ) {
-                Text(
-                    "Powered by",
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.Medium,
-                    color = SecondaryTextColor,
-                    textAlign = TextAlign.Center,
-                    letterSpacing = 1.5.sp
-                )
-                Spacer(Modifier.height(4.dp))
-                Text(
-                    "MNC Developer",
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = PrimaryTextColor,
-                    textAlign = TextAlign.Center,
-                    letterSpacing = 0.8.sp
-                )
-            }
-
-            Spacer(Modifier.weight(0.58f))
+            Text(
+                text = stringResource(R.string.app_name),
+                style = PremiumTheme.typography.headline.copy(
+                    fontSize = titleSize,
+                    fontWeight = FontWeight.Bold,
+                    color = PremiumTheme.colors.primaryText
+                ),
+                textAlign = TextAlign.Center
+            )
         }
     }
 }
@@ -488,6 +297,7 @@ private fun VoltCalcNavHost(
     }
 
     Scaffold(
+        contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
             TopAppBar(
                 title = {
@@ -535,7 +345,7 @@ private fun VoltCalcNavHost(
                     containerColor = PremiumTheme.colors.surface,
                     titleContentColor = PremiumTheme.colors.primaryText
                 ),
-                modifier = Modifier.height(if (screenInfo.isCompact && screenInfo.isLandscape) 44.dp else 56.dp),
+                modifier = if (screenInfo.isCompact && screenInfo.isLandscape) Modifier.height(44.dp) else Modifier,
                 windowInsets = if (screenInfo.isCompact && screenInfo.isLandscape) WindowInsets(0, 0, 0, 0) else WindowInsets.statusBars
             )
         }
@@ -560,7 +370,6 @@ private fun VoltCalcNavHost(
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxHeight()
-                        .padding(bottom = if (!screenInfo.isLandscape) 80.dp else 0.dp)
                 ) {
                     composable(Screen.DASHBOARD.name) { Dashboard(onOpen = { navController.navigate(it.name) }, vm = vm, prefs = prefs) }
                     composable(Screen.OHMS.name) { OhmsScreen(vm, prefs) }

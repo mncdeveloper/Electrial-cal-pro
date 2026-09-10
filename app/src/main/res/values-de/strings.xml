@@ -703,4 +703,18 @@
     <string name="cd_ev_result">EV-Ladeleistung Ergebnis: %1$s</string>
     <string name="cd_solar_result">PV-Generatorkapazität Ergebnis: %1$s</string>
     <string name="cd_tray_result">Kabelrinnenbelegung Ergebnis: %1$s</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_slide1_title">Ihr Elektro-Werkzeugsatz</string>
+    <string name="onboarding_slide1_subtitle">Professionelle Elektro-Berechnungen direkt zur Hand.</string>
+    <string name="onboarding_slide2_title">Mit Vertrauen berechnen</string>
+    <string name="onboarding_slide2_subtitle">Spannungsabfall, Kabelquerschnitt, Leistung, Motoren und mehr schnell berechnen.</string>
+    <string name="onboarding_slide3_title">Alles an einem Ort</string>
+    <string name="onboarding_slide3_subtitle">Entdecken Sie Grundlagen, Verteilung, Lasten und Werkzeuge in einem einfachen Bereich.</string>
+    <string name="onboarding_slide4_title">Bereit zum Starten?</string>
+    <string name="onboarding_slide4_subtitle">Entdecken Sie leistungsstarke Elektrowerkzeuge für tägliche Berechnungen.</string>
+    <string name="action_skip">Überspringen</string>
+    <string name="action_next">Weiter</string>
+    <string name="action_get_started">Jetzt starten</string>
+    <string name="onboarding_page_indicator">Seite %1$d von %2$d</string>
 </resources>

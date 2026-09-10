@@ -710,4 +710,18 @@
     <string name="cd_ev_result">Resultado Potencia Cargador VE: %1$s</string>
     <string name="cd_solar_result">Resultado Potencia Campo Solar: %1$s</string>
     <string name="cd_tray_result">Resultado Ocupación Bandeja de Cables: %1$s</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_slide1_title">Tu kit de herramientas eléctricas</string>
+    <string name="onboarding_slide1_subtitle">Cálculos eléctricos profesionales, al alcance de tu mano.</string>
+    <string name="onboarding_slide2_title">Calcula con confianza</string>
+    <string name="onboarding_slide2_subtitle">Resuelve rápidamente caída de voltaje, calibre de cable, potencia, motores y más.</string>
+    <string name="onboarding_slide3_title">Todo en un solo lugar</string>
+    <string name="onboarding_slide3_subtitle">Explora esenciales, distribución, cargas y herramientas desde un solo espacio.</string>
+    <string name="onboarding_slide4_title">¿Listo para comenzar?</string>
+    <string name="onboarding_slide4_subtitle">Explora potentes herramientas eléctricas diseñadas para el trabajo diario.</string>
+    <string name="action_skip">Omitir</string>
+    <string name="action_next">Siguiente</string>
+    <string name="action_get_started">Comenzar</string>
+    <string name="onboarding_page_indicator">Página %1$d de %2$d</string>
 </resources>

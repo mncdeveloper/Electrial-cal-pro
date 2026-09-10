@@ -17,8 +17,11 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -49,8 +52,10 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import android.app.Activity
+import android.content.ContextWrapper
 import android.content.Intent
 import android.net.Uri
+import android.widget.Toast
 import com.google.android.play.core.review.ReviewManagerFactory
 import kotlinx.coroutines.launch
 import kotlin.math.sqrt
@@ -147,11 +152,19 @@ fun Dashboard(
     val columnsCount = screenInfo.gridColumns
     val toolRows = remember(filteredTools, columnsCount) { filteredTools.chunked(columnsCount) }
 
+    val navBarBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    val bottomContentPadding = if (!screenInfo.isLandscape) navBarBottom + 96.dp else navBarBottom + 16.dp
+
     Column(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = screenInfo.horizontalPadding)
+            .padding(
+                start = screenInfo.horizontalPadding,
+                end = screenInfo.horizontalPadding,
+                top = 0.dp,
+                bottom = bottomContentPadding
+            )
     ) {
         Spacer(Modifier.height(8.dp))
         SearchBar(vm.searchQuery, { vm.searchQuery = it }, { }, if (vm.searchQuery.isBlank()) stringResource(R.string.msg_search_placeholder) else stringResource(R.string.msg_search_placeholder_short))
@@ -1446,6 +1459,10 @@ fun SettingsScreen(themeManager: ThemeManager? = null, prefs: UserPreferences? =
     val currentLanguageName = languageOptions.firstOrNull { it.first == currentLanguageTag }?.second
         ?: stringResource(R.string.language_system_default)
 
+    val screenInfo = rememberScreenInfo()
+    val navBarBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    val bottomContentPadding = if (!screenInfo.isLandscape) navBarBottom + 96.dp else navBarBottom + 16.dp
+
     Box(
         modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.TopCenter
@@ -1455,7 +1472,12 @@ fun SettingsScreen(themeManager: ThemeManager? = null, prefs: UserPreferences? =
                 .widthIn(max = 600.dp)
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp, vertical = 16.dp),
+                .padding(
+                    start = 20.dp,
+                    end = 20.dp,
+                    top = 16.dp,
+                    bottom = bottomContentPadding
+                ),
             verticalArrangement = Arrangement.spacedBy(20.dp)
         ) {
             Text(
@@ -1798,30 +1820,116 @@ private fun SettingsActionRow(
     }
 }
 
+private fun android.content.Context.findActivity(): Activity? {
+    var ctx = this
+    while (ctx is ContextWrapper) {
+        if (ctx is Activity) return ctx
+        ctx = ctx.baseContext
+    }
+    return null
+}
+
 private fun rateApp(context: android.content.Context) {
+    val activity = context.findActivity()
+    if (activity == null) {
+        openPlayStore(context)
+        return
+    }
     try {
         val manager = ReviewManagerFactory.create(context)
         manager.requestReviewFlow().addOnCompleteListener { task ->
-            if (task.isSuccessful) manager.launchReviewFlow(context as Activity, task.result)
-            else openPlayStore(context)
+            try {
+                if (task.isSuccessful && task.result != null) {
+                    manager.launchReviewFlow(activity, task.result)
+                } else {
+                    openPlayStore(context)
+                }
+            } catch (_: Exception) {
+                openPlayStore(context)
+            }
         }
-    } catch (_: Exception) { openPlayStore(context) }
+    } catch (_: Exception) {
+        openPlayStore(context)
+    }
 }
 
 private fun openPlayStore(context: android.content.Context) {
-    context.startActivity(Intent(Intent.ACTION_VIEW).apply { data = Uri.parse("https://play.google.com/store/apps/details?id=com.mncdev.electricalcalculatorpro") })
+    val appId = context.packageName
+    val marketUri = Uri.parse("market://details?id=$appId")
+    val webUri = Uri.parse("https://play.google.com/store/apps/details?id=$appId")
+    val activity = context.findActivity()
+
+    val marketIntent = Intent(Intent.ACTION_VIEW, marketUri).apply {
+        if (activity == null) addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    }
+    val webIntent = Intent(Intent.ACTION_VIEW, webUri).apply {
+        if (activity == null) addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    }
+
+    try {
+        if (activity != null) {
+            activity.startActivity(marketIntent)
+        } else {
+            context.startActivity(marketIntent)
+        }
+    } catch (_: Exception) {
+        try {
+            if (activity != null) {
+                activity.startActivity(webIntent)
+            } else {
+                context.startActivity(webIntent)
+            }
+        } catch (_: Exception) {
+            Toast.makeText(context, "Unable to open Play Store", Toast.LENGTH_SHORT).show()
+        }
+    }
 }
 
 private fun shareApp(context: android.content.Context) {
-    context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply { type = "text/plain"; putExtra(Intent.EXTRA_TEXT, "Check out Electrical Calculator Pro \u2014 professional electrical calculator for Android!\nhttps://play.google.com/store/apps/details?id=com.mncdev.electricalcalculatorpro") }, "Share Electrical Calculator Pro"))
+    val shareIntent = Intent(Intent.ACTION_SEND).apply {
+        type = "text/plain"
+        putExtra(
+            Intent.EXTRA_TEXT,
+            "Check out Electrical Calculator Pro \u2014 professional electrical calculator for Android!\nhttps://play.google.com/store/apps/details?id=${context.packageName}"
+        )
+    }
+    val chooserIntent = Intent.createChooser(shareIntent, "Share Electrical Calculator Pro")
+    val activity = context.findActivity()
+    if (activity == null) {
+        chooserIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    }
+    try {
+        if (activity != null) {
+            activity.startActivity(chooserIntent)
+        } else {
+            context.startActivity(chooserIntent)
+        }
+    } catch (_: Exception) {
+        Toast.makeText(context, "Unable to share app", Toast.LENGTH_SHORT).show()
+    }
 }
 
 private fun moreApps(context: android.content.Context) {
-    context.startActivity(Intent(Intent.ACTION_VIEW).apply { data = Uri.parse("https://play.google.com/store/apps/dev?id=6332864007738524197") })
+    val developerUrl = "https://play.google.com/store/apps/dev?id=6332864007738524197"
+    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(developerUrl))
+    val activity = context.findActivity()
+    if (activity == null) {
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    }
+    try {
+        if (activity != null) {
+            activity.startActivity(intent)
+        } else {
+            context.startActivity(intent)
+        }
+    } catch (_: Exception) {
+        Toast.makeText(context, "Unable to open developer page", Toast.LENGTH_SHORT).show()
+    }
 }
 
 @Composable
 private fun AboutDialog(onDismiss: () -> Unit) {
+    val context = LocalContext.current
     AlertDialog(
         onDismissRequest = onDismiss,
         icon = { Icon(painterResource(R.drawable.ic_logo), stringResource(R.string.cd_logo), modifier = Modifier.size(48.dp), tint = Color.Unspecified) },
@@ -1832,8 +1940,28 @@ private fun AboutDialog(onDismiss: () -> Unit) {
                 Text(stringResource(R.string.app_description), style = MaterialTheme.typography.bodyMedium)
                 Text(stringResource(R.string.app_version), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text(stringResource(R.string.app_copyright), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text(stringResource(R.string.app_website), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary, modifier = Modifier.clickable { /* TODO: open website */ })
-                Text(stringResource(R.string.app_email), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary, modifier = Modifier.clickable { /* TODO: open email */ })
+                Text(
+                    text = stringResource(R.string.app_website),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.clickable { moreApps(context) }
+                )
+                Text(
+                    text = stringResource(R.string.app_email),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.clickable {
+                        val emailIntent = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:support@mncdev.com"))
+                        val activity = context.findActivity()
+                        if (activity == null) emailIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        try {
+                            if (activity != null) activity.startActivity(emailIntent)
+                            else context.startActivity(emailIntent)
+                        } catch (_: Exception) {
+                            Toast.makeText(context, "Unable to open email client", Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                )
             }
         },
         confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_close)) } }

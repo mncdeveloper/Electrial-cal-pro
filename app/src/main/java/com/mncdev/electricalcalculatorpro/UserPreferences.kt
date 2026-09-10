@@ -3,6 +3,7 @@ package com.mncdev.electricalcalculatorpro
 import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
@@ -15,6 +16,7 @@ private val Context.userStore: DataStore<Preferences> by preferencesDataStore(na
 class UserPreferences(private val context: Context) {
     private val pinnedKey = stringPreferencesKey("pinned")
     private val languageKey = stringPreferencesKey("app_language")
+    private val onboardingCompletedKey = booleanPreferencesKey("onboarding_completed")
 
     val pinnedFlow: Flow<List<String>> = context.userStore.data.map { prefs ->
         val json = prefs[pinnedKey] ?: "[]"
@@ -24,6 +26,10 @@ class UserPreferences(private val context: Context) {
 
     val languageFlow: Flow<String> = context.userStore.data.map { prefs ->
         prefs[languageKey] ?: ""
+    }
+
+    val onboardingCompletedFlow: Flow<Boolean> = context.userStore.data.map { prefs ->
+        prefs[onboardingCompletedKey] ?: false
     }
 
     suspend fun togglePinned(screenName: String) {
@@ -43,6 +49,12 @@ class UserPreferences(private val context: Context) {
             } else {
                 prefs[languageKey] = tag
             }
+        }
+    }
+
+    suspend fun setOnboardingCompleted(completed: Boolean = true) {
+        context.userStore.edit { prefs ->
+            prefs[onboardingCompletedKey] = completed
         }
     }
 }

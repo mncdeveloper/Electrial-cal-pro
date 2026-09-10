@@ -731,4 +731,18 @@
     <string name="cd_ev_result">نتيجة قدرة الشاحن: %1$s</string>
     <string name="cd_solar_result">نتيجة قدرة المصفوفة الشمسية: %1$s</string>
     <string name="cd_tray_result">نتيجة امتلاء مسار الكابلات: %1$s</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_slide1_title">مجموعتك الكهربائية</string>
+    <string name="onboarding_slide1_subtitle">حسابات كهربائية احترافية، في متناول يديك.</string>
+    <string name="onboarding_slide2_title">احسب بثقة</string>
+    <string name="onboarding_slide2_subtitle">احسب هبوط الجهد وحجم السلك والقدرة والمحركات والحسابات الأخرى بسرعة.</string>
+    <string name="onboarding_slide3_title">كل شيء في مكان واحد</string>
+    <string name="onboarding_slide3_subtitle">استكشف الأساسيات والتوزيع والأحمال والأدوات من مساحة عمل واحدة.</string>
+    <string name="onboarding_slide4_title">جاهز للبدء؟</string>
+    <string name="onboarding_slide4_subtitle">استكشف أدوات كهربائية قوية مصممة للحسابات اليومية.</string>
+    <string name="action_skip">تخطي</string>
+    <string name="action_next">التالي</string>
+    <string name="action_get_started">البدء</string>
+    <string name="onboarding_page_indicator">الصفحة %1$d من %2$d</string>
 </resources>

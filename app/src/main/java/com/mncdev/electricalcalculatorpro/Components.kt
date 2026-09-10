@@ -39,7 +39,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.widthIn
@@ -841,12 +843,21 @@ fun UniversalCalculatorShell(
 ) {
     val screenInfo = rememberScreenInfo()
     val isExpanded = screenInfo.isExpanded
+    val isLandscape = screenInfo.isLandscape
+
+    val navBarBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    val bottomContentPadding = if (!isLandscape) navBarBottom + 96.dp else navBarBottom + 16.dp
 
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
-            .background(PremiumTheme.colors.background)
-            .padding(horizontal = screenInfo.horizontalPadding, vertical = PremiumSpacing.lg),
+            .background(PremiumTheme.colors.background),
+        contentPadding = PaddingValues(
+            start = screenInfo.horizontalPadding,
+            end = screenInfo.horizontalPadding,
+            top = PremiumSpacing.lg,
+            bottom = bottomContentPadding
+        ),
         verticalArrangement = Arrangement.spacedBy(screenInfo.contentSpacing)
     ) {
         item(key = "shell_hero") { hero() }
@@ -1499,6 +1510,7 @@ fun CategoryLauncherPanel(
             .widthIn(max = panelWidth)
             .fillMaxWidth(if (!isLandscape && screenInfo.isCompact) 0.92f else 1f)
             .heightIn(max = maxPanelHeight)
+            .windowInsetsPadding(WindowInsets.navigationBars)
             .padding(
                 start = if (isLandscape) (if (screenInfo.isExpanded) 84.dp else 68.dp) else 0.dp,
                 bottom = if (!isLandscape) 12.dp else 0.dp
