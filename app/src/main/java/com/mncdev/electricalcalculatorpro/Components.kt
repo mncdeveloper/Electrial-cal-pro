@@ -1260,7 +1260,7 @@ fun EnhancedResultCard(
                 TextButton(onClick = { showSteps = !showSteps }) {
                     Icon(if (showSteps) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(PremiumSpacing.xs))
-                    Text(if (showSteps) "Hide steps" else "Steps", style = PremiumTheme.typography.label)
+                    Text(if (showSteps) stringResource(R.string.action_hide_steps) else stringResource(R.string.action_steps), style = PremiumTheme.typography.label)
                 }
             }
             if (onCopy != null) IconButton(onClick = onCopy) { Icon(Icons.Filled.ContentCopy, "Copy", modifier = Modifier.size(18.dp), tint = PremiumTheme.colors.secondaryText) }

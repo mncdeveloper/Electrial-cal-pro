@@ -1495,7 +1495,7 @@ fun SettingsScreen(themeManager: ThemeManager? = null, prefs: UserPreferences? =
             // Section 2: APPEARANCE
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
-                    text = "APPEARANCE",
+                    text = stringResource(R.string.settings_section_appearance),
                     style = PremiumTheme.typography.label,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,
@@ -1565,10 +1565,10 @@ fun SettingsScreen(themeManager: ThemeManager? = null, prefs: UserPreferences? =
                 }
             }
 
-            // Section 2: ABOUT
+            // Section 3: ABOUT
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
-                    text = "ABOUT",
+                    text = stringResource(R.string.settings_section_about),
                     style = PremiumTheme.typography.label,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,
@@ -1623,7 +1623,7 @@ fun SettingsScreen(themeManager: ThemeManager? = null, prefs: UserPreferences? =
                                 )
                                 Spacer(Modifier.height(2.dp))
                                 Text(
-                                    text = "Professional Toolkit V2",
+                                    text = stringResource(R.string.settings_about_version_subtitle),
                                     style = PremiumTheme.typography.technicalCaption,
                                     fontSize = 11.sp,
                                     color = PremiumTheme.colors.secondaryText
@@ -1640,10 +1640,10 @@ fun SettingsScreen(themeManager: ThemeManager? = null, prefs: UserPreferences? =
                 }
             }
 
-            // Section 3: SUPPORT & MORE
+            // Section 4: SUPPORT & MORE
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
-                    text = "SUPPORT & MORE",
+                    text = stringResource(R.string.settings_section_support),
                     style = PremiumTheme.typography.label,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,
@@ -1709,6 +1709,7 @@ fun SettingsScreen(themeManager: ThemeManager? = null, prefs: UserPreferences? =
                                 .clickable {
                                     scope.launch {
                                         prefs?.setLanguage(tag)
+                                        setAppLanguage(context, tag)
                                         showLanguageDialog = false
                                     }
                                 }
@@ -2297,7 +2298,7 @@ fun NecReferenceScreen() {
 
                 Spacer(Modifier.height(PremiumSpacing.sm))
 
-                InfoCard("Conduit Fill Limits (3+ Wires, 40% Max)") {
+                InfoCard(stringResource(R.string.nec_reference_card_conduit_fill_limits)) {
                     Column(verticalArrangement = Arrangement.spacedBy(PremiumSpacing.xs)) {
                         Text("1/2\" EMT: max 4 #12 THHN  |  3/4\" EMT: max 7 #12 THHN", style = PremiumTheme.typography.body, color = PremiumTheme.colors.primaryText)
                         Text("1\" EMT: max 12 #12 THHN  |  1-1/4\" EMT: max 21 #12 THHN", style = PremiumTheme.typography.body, color = PremiumTheme.colors.primaryText)

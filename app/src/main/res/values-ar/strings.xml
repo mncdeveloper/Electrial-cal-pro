@@ -121,6 +121,13 @@
     <string name="language_fr">الفرنسية</string>
     <string name="language_ar">العربية</string>
 
+    <!-- Settings Sections -->
+    <string name="settings_section_appearance">المظهر</string>
+    <string name="settings_section_about">حول التطبيق</string>
+    <string name="settings_about_version_subtitle">Professional Toolkit V2</string>
+    <string name="settings_section_support">الدعم والمزيد</string>
+    <string name="nec_reference_card_conduit_fill_limits">حدود امتلاء القناة (3+ أسلاك، 40% كحد أقصى)</string>
+
     <!-- Common Options &amp; Chips -->
     <string name="chip_single_phase">أحادي الوجه</string>
     <string name="chip_three_phase">ثلاثي الأوجه</string>

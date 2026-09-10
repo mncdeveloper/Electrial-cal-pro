@@ -77,12 +77,56 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.compose.ui.platform.LocalConfiguration
+import com.airbnb.lottie.compose.LottieAnimation
+import com.airbnb.lottie.compose.LottieCompositionSpec
+import com.airbnb.lottie.compose.LottieConstants
+import com.airbnb.lottie.compose.animateLottieCompositionAsState
+import com.airbnb.lottie.compose.rememberLottieComposition
+import androidx.compose.ui.platform.LocalContext
+import android.content.res.Configuration
+import java.util.Locale
+import android.app.LocaleManager
+import android.content.Context
+import android.os.Build
+import android.os.LocaleList
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
 import com.google.android.play.core.review.ReviewManagerFactory
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
+fun getActiveAppLanguage(context: Context): String {
+    return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        val localeManager = context.getSystemService(Context.LOCALE_SERVICE) as? LocaleManager
+        localeManager?.applicationLocales?.toLanguageTags() ?: ""
+    } else {
+        AppCompatDelegate.getApplicationLocales().toLanguageTags()
+    }
+}
+
+fun setAppLanguage(context: Context, languageTag: String) {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        val localeManager = context.getSystemService(Context.LOCALE_SERVICE) as? LocaleManager
+        val targetLocales = if (languageTag.isBlank()) {
+            LocaleList.getEmptyLocaleList()
+        } else {
+            LocaleList.forLanguageTags(languageTag)
+        }
+        if (localeManager != null && localeManager.applicationLocales.toLanguageTags() != targetLocales.toLanguageTags()) {
+            localeManager.applicationLocales = targetLocales
+        }
+    } else {
+        val targetLocales = if (languageTag.isBlank()) {
+            LocaleListCompat.getEmptyLocaleList()
+        } else {
+            LocaleListCompat.forLanguageTags(languageTag)
+        }
+        if (AppCompatDelegate.getApplicationLocales().toLanguageTags() != targetLocales.toLanguageTags()) {
+            AppCompatDelegate.setApplicationLocales(targetLocales)
+        }
+    }
+}
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -91,35 +135,53 @@ class MainActivity : ComponentActivity() {
         setContent {
             val themeManager = remember { ThemeManager(applicationContext) }
             val themeMode by themeManager.themeFlow.collectAsState(initial = ThemeMode.LIGHT)
-            ElectricalCalculatorTheme(themeMode) {
-                val prefs = remember { UserPreferences(applicationContext) }
-                val currentSavedLanguage by prefs.languageFlow.collectAsState(initial = "")
-                val vm: CalculatorViewModel = viewModel()
-                var showSplash by remember { mutableStateOf(true) }
+            val prefs = remember { UserPreferences(applicationContext) }
+            val initialLanguage = remember { getActiveAppLanguage(applicationContext) }
+            val currentSavedLanguage by prefs.languageFlow.collectAsState(initial = initialLanguage)
 
-                LaunchedEffect(currentSavedLanguage) {
-                    val targetLocales = if (currentSavedLanguage.isBlank()) {
-                        LocaleListCompat.getEmptyLocaleList()
-                    } else {
-                        LocaleListCompat.forLanguageTags(currentSavedLanguage)
-                    }
-                    if (AppCompatDelegate.getApplicationLocales().toLanguageTags() != targetLocales.toLanguageTags()) {
-                        AppCompatDelegate.setApplicationLocales(targetLocales)
-                    }
+            val localizedContext = remember(currentSavedLanguage) {
+                if (currentSavedLanguage.isBlank()) applicationContext
+                else {
+                    val locale = Locale.forLanguageTag(currentSavedLanguage)
+                    Locale.setDefault(locale)
+                    val config = Configuration(resources.configuration)
+                    config.setLocale(locale)
+                    config.setLayoutDirection(locale)
+                    createConfigurationContext(config)
                 }
+            }
+            val localizedConfiguration = remember(localizedContext) {
+                localizedContext.resources.configuration
+            }
 
-                LaunchedEffect(Unit) {
-                    delay(3200)
-                    showSplash = false
-                }
+            CompositionLocalProvider(
+                LocalContext provides localizedContext,
+                LocalConfiguration provides localizedConfiguration
+            ) {
+                ElectricalCalculatorTheme(themeMode) {
+                    val vm: CalculatorViewModel = viewModel()
+                    var showSplash by remember { mutableStateOf(true) }
 
-                Box(Modifier.fillMaxSize()) {
-                    VoltCalcNavHost(themeManager, prefs, vm)
-                    AnimatedVisibility(
-                        visible = showSplash,
-                        exit = fadeOut(animationSpec = tween(300, easing = EaseInOutCubic))
-                    ) {
-                        PremiumSplash()
+                    LaunchedEffect(currentSavedLanguage) {
+                        val activeTags = getActiveAppLanguage(applicationContext)
+                        if (activeTags != currentSavedLanguage) {
+                            setAppLanguage(applicationContext, currentSavedLanguage)
+                        }
+                    }
+
+                    LaunchedEffect(Unit) {
+                        delay(3200)
+                        showSplash = false
+                    }
+
+                    Box(Modifier.fillMaxSize()) {
+                        VoltCalcNavHost(themeManager, prefs, vm)
+                        AnimatedVisibility(
+                            visible = showSplash,
+                            exit = fadeOut(animationSpec = tween(300, easing = EaseInOutCubic))
+                        ) {
+                            PremiumSplash()
+                        }
                     }
                 }
             }
@@ -381,6 +443,21 @@ private fun PremiumSplash() {
     }
 }
 
+@Composable
+private fun HeaderLottieLogo(modifier: Modifier = Modifier) {
+    val composition by rememberLottieComposition(LottieCompositionSpec.Asset("bolt_loading.json"))
+    val progress by animateLottieCompositionAsState(
+        composition = composition,
+        iterations = LottieConstants.IterateForever
+    )
+
+    LottieAnimation(
+        composition = composition,
+        progress = { progress },
+        modifier = modifier
+    )
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun VoltCalcNavHost(
@@ -448,11 +525,8 @@ private fun VoltCalcNavHost(
                             modifier = Modifier.padding(start = 16.dp, end = 4.dp),
                             contentAlignment = Alignment.Center
                         ) {
-                            Icon(
-                                painter = painterResource(R.drawable.ic_logo),
-                                contentDescription = null,
-                                tint = Color.Unspecified,
-                                modifier = Modifier.size(if (screenInfo.isCompact && screenInfo.isLandscape) 24.dp else 28.dp)
+                            HeaderLottieLogo(
+                                modifier = Modifier.size(if (screenInfo.isCompact && screenInfo.isLandscape) 28.dp else 32.dp)
                             )
                         }
                     }

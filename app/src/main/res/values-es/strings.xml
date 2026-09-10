@@ -121,6 +121,13 @@
     <string name="language_fr">Francés</string>
     <string name="language_ar">Árabe</string>
 
+    <!-- Settings Sections -->
+    <string name="settings_section_appearance">APARIENCIA</string>
+    <string name="settings_section_about">ACERCA DE</string>
+    <string name="settings_about_version_subtitle">Professional Toolkit V2</string>
+    <string name="settings_section_support">SOPORTE Y MÁS</string>
+    <string name="nec_reference_card_conduit_fill_limits">Límites de ocupación de tubo (3+ cables, 40% máx)</string>
+
     <!-- Common Options &amp; Chips -->
     <string name="chip_single_phase">Monofásica</string>
     <string name="chip_three_phase">Trifásica</string>

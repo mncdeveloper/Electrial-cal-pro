@@ -121,6 +121,13 @@
     <string name="language_fr">French</string>
     <string name="language_ar">Arabic</string>
 
+    <!-- Settings Sections -->
+    <string name="settings_section_appearance">APPEARANCE</string>
+    <string name="settings_section_about">ABOUT</string>
+    <string name="settings_about_version_subtitle">Professional Toolkit V2</string>
+    <string name="settings_section_support">SUPPORT &amp; MORE</string>
+    <string name="nec_reference_card_conduit_fill_limits">Conduit Fill Limits (3+ Wires, 40% Max)</string>
+
     <!-- Common Options & Chips -->
     <string name="chip_single_phase">Single-phase</string>
     <string name="chip_three_phase">Three-phase</string>

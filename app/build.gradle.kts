@@ -48,6 +48,7 @@ dependencies {
     implementation("androidx.datastore:datastore-preferences:1.1.3")
     implementation("com.google.android.play:review-ktx:2.0.2")
     implementation("androidx.fragment:fragment-ktx:1.9.0")
+    implementation("com.airbnb.android:lottie-compose:6.6.2")
     debugImplementation("androidx.compose.ui:ui-tooling")
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.jetbrains.kotlin:kotlin-test:2.1.21")
