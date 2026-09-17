@@ -1,0 +1,724 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App Metadata -->
+    <string name="app_name">Electrical Calculator Pro</string>
+    <string name="app_developer">Dikembangkan oleh MNC Developer</string>
+    <string name="app_version">Versi 2.1.0</string>
+    <string name="app_copyright">© 2026 MNC Developer. Hak cipta dilindungi undang-undang.</string>
+    <string name="app_website">Situs web: https://www.mncdeveloper.site/</string>
+    <string name="app_email">Email: techmith99@gmail.com</string>
+    <string name="app_description">Electrical Calculator Pro adalah perangkat teknik listrik tingkat profesional yang dirancang untuk teknisi listrik, insinyur, dan teknisi.</string>
+
+    <!-- Rate Us Prompt -->
+    <string name="rate_us_title">Menyukai Electrical Calculator Pro?</string>
+    <string name="rate_us_description">Jika aplikasi ini membantu Anda, mohon luangkan waktu sejenak untuk memberikan ulasan di Play Store. Masukan Anda sangat berarti bagi kami!</string>
+    <string name="rate_us_action_ok">Beri Ulasan</string>
+    <string name="rate_us_action_later">Nanti Saja</string>
+
+    <!-- Navigation Categories -->
+    <string name="nav_home">Beranda</string>
+    <string name="nav_essentials">Esensial</string>
+    <string name="nav_distribution">Distribusi</string>
+    <string name="nav_loads">Beban</string>
+    <string name="nav_tools">Alat</string>
+
+    <!-- Converter Categories -->
+    <string name="category_power">Daya</string>
+    <string name="category_temperature">Suhu</string>
+    <string name="category_wire_area">Luas Penampang Kabel</string>
+    <string name="category_energy">Energi</string>
+    <string name="category_length">Panjang</string>
+
+    <!-- Tool Titles and Subtitles -->
+    <string name="tool_ohms_title">Hukum Ohm</string>
+    <string name="tool_ohms_subtitle">Hitung V, I, R atau P</string>
+    <string name="tool_voltage_drop_title">Drop Tegangan</string>
+    <string name="tool_voltage_drop_subtitle">Rugi kabel &amp; kepatuhan</string>
+    <string name="tool_power_title">Daya</string>
+    <string name="tool_power_subtitle">Satu &amp; tiga fasa</string>
+    <string name="tool_wire_size_title">Ukuran Kabel</string>
+    <string name="tool_wire_size_subtitle">Luas penampang minimal konduktor</string>
+    <string name="tool_motor_title">Motor FLA</string>
+    <string name="tool_motor_subtitle">FLC &amp; sirkuit cabang</string>
+    <string name="tool_ev_charger_title">Pengisi Daya EV</string>
+    <string name="tool_ev_charger_subtitle">Beban &amp; waktu EVSE</string>
+    <string name="tool_solar_pv_title">Solar PV</string>
+    <string name="tool_solar_pv_subtitle">Ukuran susunan &amp; string</string>
+    <string name="tool_cable_tray_title">Cable Tray</string>
+    <string name="tool_cable_tray_subtitle">Persentase pengisian</string>
+    <string name="tool_conduit_fill_title">Pengisian Conduit</string>
+    <string name="tool_conduit_fill_subtitle">Kalkulasi pengisian NEC Bab 9</string>
+    <string name="tool_transformer_title">Transformator</string>
+    <string name="tool_transformer_subtitle">kVA, pri/sek, ukuran</string>
+    <string name="tool_grounding_title">Grounding</string>
+    <string name="tool_grounding_subtitle">GEC &amp; EGC sesuai NEC 250</string>
+    <string name="tool_short_circuit_title">Hubung Singkat</string>
+    <string name="tool_short_circuit_subtitle">Arus gangguan yang tersedia</string>
+    <string name="tool_service_load_title">Beban Layanan</string>
+    <string name="tool_service_load_subtitle">Kalkulasi kebutuhan NEC 220</string>
+    <string name="tool_pfc_title">PFC</string>
+    <string name="tool_pfc_subtitle">Koreksi faktor daya</string>
+    <string name="tool_unit_converter_title">Konverter Satuan</string>
+    <string name="tool_unit_converter_subtitle">Satuan listrik</string>
+    <string name="tool_nec_reference_title">Referensi NEC</string>
+    <string name="tool_nec_reference_subtitle">Tabel &amp; pencarian cepat</string>
+    <string name="tool_led_resistor_title">Resistor LED</string>
+    <string name="tool_led_resistor_subtitle">Pembatas arus LED</string>
+    <string name="tool_resistor_color_title">Warna Resistor</string>
+    <string name="tool_resistor_color_subtitle">Dekode 4/5/6 gelang</string>
+    <string name="tool_capacitor_title">Kapasitor</string>
+    <string name="tool_capacitor_subtitle">Reaktansi &amp; seri/paralel</string>
+    <string name="tool_fuse_title">Sekring</string>
+    <string name="tool_fuse_subtitle">Pemilih ukuran sekring</string>
+    <string name="tool_settings_title">Pengaturan</string>
+    <string name="tool_settings_subtitle">Preferensi aplikasi &amp; tema</string>
+
+    <!-- Common Actions & Buttons -->
+    <string name="action_calculate">Hitung</string>
+    <string name="action_clear">Bersihkan</string>
+    <string name="action_close">Tutup</string>
+    <string name="action_copy">Salin</string>
+    <string name="action_share">Bagikan</string>
+    <string name="action_save">Simpan</string>
+    <string name="action_show_formula">Tampilkan Rumus</string>
+    <string name="action_hide_formula">Sembunyikan Rumus</string>
+    <string name="action_steps">Langkah-langkah</string>
+    <string name="action_hide_steps">Sembunyikan langkah</string>
+    <string name="action_exit">Keluar</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_back">Kembali</string>
+
+    <!-- Common Section Headers -->
+    <string name="header_quick_calculate">Kalkulasi Cepat</string>
+    <string name="header_pinned">Disematkan</string>
+    <string name="header_safety_tips">Keselamatan &amp; Praktik Terbaik</string>
+    <string name="header_formula">Rumus</string>
+    <string name="header_variables">Variabel</string>
+    <string name="header_steps">Langkah demi langkah</string>
+    <string name="header_notes">Catatan Teknik</string>
+    <string name="header_unit">Satuan</string>
+    <string name="header_from_unit">Dari Satuan</string>
+    <string name="header_to_unit">Ke Satuan</string>
+    <string name="header_category">Kategori</string>
+
+    <!-- Settings Menu -->
+    <string name="settings_title">Pengaturan</string>
+    <string name="settings_theme">Tema</string>
+    <string name="settings_theme_description">Sesuaikan tampilan visual</string>
+    <string name="settings_theme_light">Mode Terang</string>
+    <string name="settings_theme_dark">Mode Gelap</string>
+    <string name="settings_theme_system">Default Sistem</string>
+    <string name="settings_rate_app">Beri Nilai Kami</string>
+    <string name="settings_rate_app_desc">Beri nilai Electrical Calculator Pro di Play Store</string>
+    <string name="settings_share_app">Bagikan Aplikasi</string>
+    <string name="settings_share_app_desc">Bagikan dengan rekan kerja dan teman</string>
+    <string name="settings_more_apps">Aplikasi Lainnya</string>
+    <string name="settings_more_apps_desc">Jelajahi alat teknik &amp; pengembang kami</string>
+    <string name="settings_about">Tentang Aplikasi</string>
+    <string name="settings_about_desc">Versi, info pengembang &amp; lisensi</string>
+
+    <!-- Language Settings -->
+    <string name="settings_language">Bahasa</string>
+    <string name="settings_language_desc">Pilih bahasa tampilan aplikasi</string>
+    <string name="language_system_default">Default sistem</string>
+    <string name="language_en">English</string>
+    <string name="language_es">Spanish</string>
+    <string name="language_de">German</string>
+    <string name="language_fr">French</string>
+    <string name="language_ar">Arabic</string>
+    <string name="language_ja">Japanese</string>
+    <string name="language_pt_br">Portuguese (Brazil)</string>
+    <string name="language_hi">Hindi</string>
+    <string name="language_it">Italian</string>
+    <string name="language_id">Indonesian</string>
+
+    <!-- Settings Sections -->
+    <string name="settings_section_appearance">TAMPILAN</string>
+    <string name="settings_section_about">TENTANG</string>
+    <string name="settings_about_version_subtitle">Perangkat Profesional V2</string>
+    <string name="settings_section_support">DUKUNGAN &amp; LAINNYA</string>
+    <string name="nec_reference_card_conduit_fill_limits">Batas Pengisian Conduit (3+ Kabel, Maks 40%)</string>
+
+    <!-- Common Options & Chips -->
+    <string name="chip_single_phase">Satu fasa</string>
+    <string name="chip_three_phase">Tiga fasa</string>
+    <string name="chip_copper">Tembaga</string>
+    <string name="chip_aluminum">Aluminium</string>
+
+    <!-- Status Levels -->
+    <string name="status_pass">LULUS</string>
+    <string name="status_warning">PERINGATAN</string>
+    <string name="status_error">KESALAHAN</string>
+
+    <!-- Messages & Search -->
+    <string name="msg_search_placeholder">Cari alat, rumus…</string>
+    <string name="msg_search_placeholder_short">Cari…</string>
+    <string name="msg_no_results">Hasil tidak ditemukan</string>
+    <string name="msg_enter_values">Masukkan nilai</string>
+
+    <!-- Exit Dialog -->
+    <string name="dialog_exit_title">Keluar dari Electrical Calculator Pro?</string>
+    <string name="dialog_exit_message">Apakah Anda yakin ingin keluar?</string>
+
+    <!-- Accessibility Content Descriptions -->
+    <string name="cd_search">Cari</string>
+    <string name="cd_clear_search">Bersihkan pencarian</string>
+    <string name="cd_close">Tutup</string>
+    <string name="cd_back">Kembali</string>
+    <string name="cd_dark_mode">Mode Gelap</string>
+    <string name="cd_version">Versi</string>
+    <string name="cd_copy">Salin</string>
+    <string name="cd_share">Bagikan</string>
+    <string name="cd_save">Simpan</string>
+    <string name="cd_logo">Electrical Calculator Pro</string>
+
+    <!-- Safety Tips -->
+    <string name="safety_tip_1">Selalu pastikan sirkuit tidak bertegangan sebelum bekerja.</string>
+    <string name="safety_tip_2">Ikuti prosedur lockout/tagout untuk semua peralatan berenergi tinggi.</string>
+    <string name="safety_tip_3">Gunakan sarung tangan khusus tegangan dan pakaian tahan arc flash.</string>
+    <string name="safety_tip_4">Jaga jarak aman sesuai dengan batas pendekatan NFPA 70E.</string>
+    <string name="safety_tip_5">Gunakan satu tangan di dalam saku saat mengukur sirkuit bertegangan.</string>
+
+    <!-- Section Headers (Batch 1) -->
+    <string name="header_input_parameters">PARAMETER INPUT</string>
+    <string name="header_calculated_result">HASIL KALKULASI</string>
+    <string name="header_technical_reference">REFERENSI TEKNIS</string>
+
+    <!-- Common Input Labels (Batch 1) -->
+    <string name="label_voltage">Tegangan</string>
+    <string name="label_current">Arus</string>
+    <string name="label_resistance">Hambatan</string>
+    <string name="label_power">Daya</string>
+    <string name="label_system_voltage">Tegangan sistem</string>
+    <string name="label_load_current">Arus beban</string>
+    <string name="label_one_way_distance">Jarak satu arah</string>
+    <string name="label_conductor_area">Luas penampang konduktor</string>
+    <string name="label_max_drop_pct">Drop maks. %</string>
+
+    <!-- Common Messages & Prompts (Batch 1) -->
+    <string name="msg_enter_two_values">Masukkan dua nilai apa saja</string>
+    <string name="msg_enter_all_values">Masukkan semua nilai</string>
+    <string name="msg_enter_valid_inputs">Masukkan input yang valid</string>
+
+    <!-- Ohm's Law Specific -->
+    <string name="ohms_hero_subtitle">Masukkan dua kuantitas apa saja; VoltCalc akan menghitung sisanya.</string>
+    <string name="ohms_result_title">Hasil kalkulasi</string>
+    <string name="ohms_result_note">V = I × R  •  P = V × I</string>
+    <string name="ohms_reason">Hukum Ohm: V = I × R. Rumus daya turunan P = V²/R dan P = I²R diperoleh dari penggabungan P = V × I dengan V = I × R. Hubungan ini berlaku untuk sirkuit resistif murni (DC atau AC dengan faktor daya 1).</string>
+    <string name="ohms_formula_explanation">Hukum Ohm menghubungkan tegangan, arus, dan hambatan dalam sirkuit listrik.</string>
+    <string name="ohms_var_v">Tegangan (Volt)</string>
+    <string name="ohms_var_i">Arus (Ampere)</string>
+    <string name="ohms_var_r">Hambatan (Ohm Ω)</string>
+    <string name="ohms_var_p">Daya (Watt)</string>
+    <string name="ohms_ref_title">Hukum Ohm &amp; Daya — Referensi</string>
+    <string name="ohms_ref_text_1">Hukum Ohm menyatakan bahwa arus yang mengalir melalui konduktor antara dua titik berbanding lurus dengan tegangan. Hal ini berlaku untuk banyak bahan dalam kisaran tegangan dan arus yang luas, serta hambatan dan konduktansi komponen elektronik yang terbuat dari bahan tersebut tetap konstan.</string>
+    <string name="ohms_ref_text_2">Hukum Ohm berlaku untuk sirkuit yang hanya berisi elemen resistif (tanpa kapasitor atau induktor), terlepas dari apakah tegangan atau arus pendorongnya konstan (DC) atau bervariasi terhadap waktu (AC).</string>
+    <string name="ohms_ref_wheel_header">Roda Rumus</string>
+    <string name="ohms_ref_text_3">Pada sirkuit resistif murni, Hukum Joule (P = I²R) digabungkan dengan Hukum Ohm untuk menghasilkan ekspresi daya alternatif ini.</string>
+
+    <!-- Voltage Drop Specific -->
+    <string name="voltage_drop_hero_subtitle">Tembaga &amp; aluminium, 1φ &amp; 3φ. Sesuai catatan inf. NEC 210.19(A).</string>
+    <string name="voltage_drop_status_pass">MEMENUHI — Dalam target 3% (NEC)</string>
+    <string name="voltage_drop_status_warning">PERINGATAN — Dalam batas total 5% (NEC)</string>
+    <string name="voltage_drop_status_error">PERINGATAN — Melebihi batas drop 5%</string>
+    <string name="voltage_drop_result_title">Prakiraan drop tegangan (operasi 75°C)</string>
+    <string name="voltage_drop_note_pass">Dalam target 3% (NEC) pada 75°C</string>
+    <string name="voltage_drop_note_warning">Dalam batas total 5% (NEC) pada 75°C</string>
+    <string name="voltage_drop_note_error">Melebihi 5% — tingkatkan ukuran konduktor</string>
+    <string name="voltage_drop_formula_explanation">Kalkulasi drop tegangan berdasarkan NEC 210.19(A) pada suhu kerja konduktor 75°C.</string>
+    <string name="voltage_drop_var_i">Arus beban</string>
+    <string name="voltage_drop_var_rho">Resistivitas pada 75°C</string>
+    <string name="voltage_drop_var_k">Konstanta fasa</string>
+    <string name="voltage_drop_var_l">Jarak</string>
+    <string name="voltage_drop_var_a">Luas penampang</string>
+    <string name="voltage_drop_chart_label">Drop Tegangan</string>
+    <string name="voltage_drop_ref_title">Referensi — Drop Tegangan &amp; Pemilihan Kabel</string>
+    <string name="voltage_drop_ref_text_1">Ketika arus listrik mengalir melalui kabel, arus tersebut mengalami hambatan (impedansi pada AC, resistansi pada DC). Drop tegangan adalah kehilangan potensi listrik yang disebabkan oleh hambatan ini. Drop tegangan yang berlebihan dapat menyebabkan lampu berkedip, pemanas tidak optimal, dan motor mengalami overheating.</string>
+    <string name="voltage_drop_ref_highlight">Direkomendasikan: Drop tegangan harus kurang dari 5% pada beban penuh. Hal ini dapat dicapai dengan memilih ukuran kabel yang tepat dan meminimalkan penggunaan kabel ekstensi.</string>
+    <string name="voltage_drop_ref_causes_header">Empat penyebab utama drop tegangan:</string>
+    <string name="voltage_drop_ref_cause_1">1. Bahan — Tembaga memiliki resistivitas lebih rendah daripada aluminium, menghasilkan drop lebih kecil untuk ukuran yang sama.</string>
+    <string name="voltage_drop_ref_cause_2">2. Ukuran kabel — Konduktor berdiameter lebih besar memiliki hambatan lebih kecil. Pada AWG, setiap penurunan 3 gauge menggandakan luas penampang; setiap penurunan 6 gauge menggandakan diameter.</string>
+    <string name="voltage_drop_ref_cause_3">3. Panjang — Kabel yang lebih pendek menghasilkan drop lebih kecil. Drop menjadi signifikan pada jalur yang panjang (bangunan luar, pompa sumur).</string>
+    <string name="voltage_drop_ref_cause_4">4. Arus — Arus beban yang lebih tinggi meningkatkan drop secara proporsional (Vd ∝ I).</string>
+    <string name="voltage_drop_ref_ampacity_notes">Faktor kuat hantar arus (KHA): Pengelompokan kabel meningkatkan panas, mengurangi KHA dan meningkatkan drop tegangan. Suhu sekitar juga memengaruhi KHA (Tabel NEC 310.15(B)(1)). Pemilihan kabel harus memastikan kapasitas hantar arus yang cukup tanpa overheating dalam kondisi terburuk, serta menyediakan pembumian yang tepat untuk perlindungan gangguan sesuai NEC 250.</string>
+    <string name="voltage_drop_ref_awg_notes">Ukuran AWG umum: 18 AWG (0,82 mm²), 16 (1,3), 14 (2,1), 12 (3,3), 10 (5,3), 8 (8,4), 6 (13,3), 4 (21,2), 3 (26,7), 2 (33,6), 1 (42,4), 1/0 (53,5), 2/0 (67,4), 3/0 (85,0), 4/0 (107,2). Angka AWG lebih besar = kabel lebih kecil.</string>
+
+    <!-- Power Calculator Specific -->
+    <string name="power_hero_subtitle">Faktor daya 1, 1φ &amp; 3φ. Juga mengonversi antara W, kW, BTU/h, dan HP.</string>
+    <string name="power_result_title">Nilai hasil kalkulasi</string>
+    <string name="power_formula_explanation">Kalkulasi daya untuk sirkuit %1$s pada faktor daya 1.</string>
+    <string name="power_var_p">Daya (Watt)</string>
+    <string name="power_var_v">Tegangan (Volt)</string>
+    <string name="power_var_i">Arus (Ampere)</string>
+    <string name="power_var_k">Faktor fasa (1 untuk 1φ, √3 untuk 3φ)</string>
+    <string name="power_ref_title">Referensi — Satuan Listrik &amp; Daya Peralatan</string>
+    <string name="power_ref_intro">Daya adalah laju transfer energi. 1 watt = 1 joule per detik. Energi (E) dan daya (P) terhubung melalui waktu: E = P × t. Kilowatt-jam (kWh) mengukur energi yang digunakan — dasar tagihan listrik.</string>
+    <string name="power_ref_conversions_header">Konversi satuan:</string>
+    <string name="power_ref_appliances_header">Daya watt peralatan umum (prakiraan):</string>
+
+    <!-- Wire Size Specific -->
+    <string name="wire_size_hero_subtitle">Luas penampang minimal konduktor berdasarkan drop tegangan.</string>
+    <string name="wire_size_status_error">PERINGATAN — Beban melebihi kuat hantar arus konduktor</string>
+    <string name="wire_size_status_warning">PERINGATAN — Drop melebihi target %1$s%%</string>
+    <string name="wire_size_status_pass">MEMENUHI — KHA &amp; target drop terpenuhi</string>
+    <string name="wire_size_result_title">Konduktor yang direkomendasikan</string>
+    <string name="wire_size_var_k">Faktor fasa (2 untuk 1φ, √3 untuk 3φ)</string>
+    <string name="wire_size_var_rho">Resistivitas (%1$s Ω·mm²/m)</string>
+    <string name="wire_size_var_i">Arus (%1$s A)</string>
+    <string name="wire_size_var_l">Jarak (%1$s m)</string>
+    <string name="wire_size_var_vd">Drop yang diizinkan (%1$s V)</string>
+    <string name="wire_size_formula_explanation">Luas penampang minimal konduktor yang diperlukan berdasarkan drop tegangan yang diizinkan.</string>
+
+    <!-- Motor FLA Specific -->
+    <string name="motor_hero_subtitle">Arus beban penuh, konversi HP/kW.</string>
+    <string name="motor_label_power">Daya motor</string>
+    <string name="motor_label_efficiency">Efisiensi</string>
+    <string name="motor_label_pf">Faktor daya</string>
+    <string name="motor_result_title">Arus beban penuh &amp; peringkat</string>
+    <string name="motor_formula_explanation">Kalkulasi arus beban penuh untuk motor AC %1$s sesuai NEC Bab 430.</string>
+    <string name="motor_var_p">Daya (Watt)</string>
+    <string name="motor_var_v">Tegangan (Volt)</string>
+    <string name="motor_var_eff">Efisiensi (η)</string>
+    <string name="motor_var_pf">Faktor daya (PF)</string>
+    <string name="motor_var_k">Faktor fasa (1 untuk 1φ, √3 untuk 3φ)</string>
+
+    <!-- EV Charger Specific -->
+    <string name="ev_charger_hero_subtitle">Beban, energi, dan waktu pengisian EVSE. Sesuai NEC 625.42.</string>
+    <string name="ev_charger_label_rating">Peringkat pengisi daya</string>
+    <string name="ev_charger_label_supply_voltage">Tegangan suplai</string>
+    <string name="ev_charger_label_charge_time">Waktu pengisian</string>
+    <string name="ev_charger_label_battery_capacity">Kapasitas baterai</string>
+    <string name="ev_charger_result_title">Daya pengisian</string>
+    <string name="ev_charger_reason_default">NEC 625.42 mensyaratkan EVSE dianggap sebagai beban kontinu (penurunan nilai 125%).</string>
+    <string name="ev_charger_formula_explanation">Kalkulasi daya beban kontinu dan waktu pengisian EVSE sesuai NEC 625.42.</string>
+    <string name="ev_charger_var_p">Daya (kW)</string>
+    <string name="ev_charger_var_v">Tegangan (Volt)</string>
+    <string name="ev_charger_var_i">Arus (Ampere)</string>
+    <string name="ev_charger_var_k">Faktor fasa (1 untuk 1φ, √3 untuk 3φ)</string>
+
+    <!-- Solar PV Specific -->
+    <string name="solar_pv_hero_subtitle">Penentuan ukuran susunan sesuai NEC 690.7 &amp; 690.8.</string>
+    <string name="solar_pv_label_panel_wattage">Daya watt panel</string>
+    <string name="solar_pv_label_num_panels">Jumlah panel</string>
+    <string name="solar_pv_label_voc">Voc (sirkuit terbuka)</string>
+    <string name="solar_pv_label_vmp">Vmp (daya maks)</string>
+    <string name="solar_pv_label_inverter_v">V input maks inverter</string>
+    <string name="solar_pv_label_voc_temp">Koefisien suhu Voc</string>
+    <string name="solar_pv_label_min_temp">Suhu sekitar min.</string>
+    <string name="solar_pv_result_title">Ukuran susunan &amp; tegangan</string>
+    <string name="solar_pv_reason_default">NEC 690.7 mensyaratkan koreksi tegangan untuk suhu minimum. NEC 690.8 mensyaratkan peringkat arus kontinu 125%.</string>
+    <string name="solar_pv_formula_explanation">Penentuan ukuran string dan susunan PV surya sesuai pedoman koreksi suhu NEC 690.7.</string>
+    <string name="solar_pv_var_ptotal">Total daya susunan</string>
+    <string name="solar_pv_var_voc_max">Voc terkoreksi suhu</string>
+    <string name="solar_pv_var_n">Jumlah panel</string>
+    <string name="solar_pv_var_beta">Koefisien suhu</string>
+
+    <!-- Cable Tray Specific -->
+    <string name="cable_tray_hero_subtitle">Persentase pengisian sesuai NEC 392.22.</string>
+    <string name="cable_tray_label_width">Lebar tray</string>
+    <string name="cable_tray_label_depth">Kedalaman tray</string>
+    <string name="cable_tray_label_num_cables">Jumlah kabel</string>
+    <string name="cable_tray_label_diameter">Diameter kabel</string>
+    <string name="cable_tray_status_pass">MEMENUHI — Dalam batas NEC</string>
+    <string name="cable_tray_status_error">PERINGATAN — Melebihi batas pengisian 50%</string>
+    <string name="cable_tray_result_title">Pengisian cable tray</string>
+    <string name="cable_tray_formula_explanation">Kalkulasi persentase pengisian cable tray sesuai NEC 392.22.</string>
+    <string name="cable_tray_var_n">Jumlah kabel</string>
+    <string name="cable_tray_var_r">Jari-jari kabel (mm)</string>
+    <string name="cable_tray_var_w">Lebar tray (mm)</string>
+    <string name="cable_tray_var_d">Kedalaman tray (mm)</string>
+
+    <!-- Conduit Fill Specific -->
+    <string name="conduit_fill_hero_subtitle">NEC Bab 9 — Pengisian area conduit &amp; kabel.</string>
+    <string name="conduit_fill_label_type">Jenis conduit</string>
+    <string name="conduit_fill_label_insulation">Isolasi kabel</string>
+    <string name="conduit_fill_label_trade_size">Ukuran standar</string>
+    <string name="conduit_fill_label_conductors">Jumlah konduktor</string>
+    <string name="conduit_fill_label_conductor_size">Ukuran konduktor</string>
+    <string name="conduit_fill_status_pass">MEMENUHI — Dalam batas NEC</string>
+    <string name="conduit_fill_status_error">PERINGATAN — Conduit terlalu penuh</string>
+    <string name="conduit_fill_result_title">Pengisian conduit</string>
+
+    <!-- Transformer Sizing Specific -->
+    <string name="transformer_hero_subtitle">Ukuran kVA, arus pri/sek, arus gangguan.</string>
+    <string name="transformer_label_kva">Peringkat kVA</string>
+    <string name="transformer_label_pri_v">Tegangan primer</string>
+    <string name="transformer_label_sec_v">Tegangan sekunder</string>
+    <string name="transformer_label_impedance">Impedansi</string>
+    <string name="transformer_result_title">Peringkat transformator %1$s</string>
+    <string name="transformer_formula_explanation">Kalkulasi FLC primer/sekunder transformator dan arus hubung singkat yang tersedia sesuai NEC 450.3.</string>
+
+    <!-- Grounding &amp; Bonding Specific -->
+    <string name="grounding_hero_subtitle">GEC sesuai NEC 250.66, EGC sesuai NEC 250.122.</string>
+    <string name="grounding_label_service_rating">Peringkat layanan</string>
+    <string name="grounding_label_ocpd_rating">Peringkat OCPD</string>
+    <string name="grounding_gec_title">Grounding Electrode Conductor (GEC)</string>
+    <string name="grounding_egc_title">Equipment Grounding Conductor (EGC)</string>
+    <string name="grounding_gec_reason">NEC 250.66: Ukuran grounding electrode conductor ditentukan oleh konduktor sirkuit masuk layanan terbesar.</string>
+    <string name="grounding_egc_reason">NEC 250.122: Ukuran equipment grounding conductor ditentukan oleh peringkat perangkat pengaman arus lebih.</string>
+
+    <!-- Short-Circuit Current Specific -->
+    <string name="short_circuit_hero_subtitle">Arus gangguan yang tersedia sesuai NEC 110.24.</string>
+    <string name="short_circuit_label_transformer_kva">kVA Transformator</string>
+    <string name="short_circuit_label_secondary_v">V Sekunder</string>
+    <string name="short_circuit_label_impedance">Impedansi</string>
+    <string name="short_circuit_label_distance">Jarak ke panel</string>
+    <string name="short_circuit_xfmr_title">Arus Gangguan pada Terminal Transformator</string>
+    <string name="short_circuit_panel_title">Arus Gangguan yang Tersedia pada Panel Utama</string>
+    <string name="short_circuit_xfmr_reason">NEC 110.24 mensyaratkan penandaan lapangan untuk arus gangguan yang tersedia. Untuk peralatan layanan, label harus terbaca dan tahan lama.</string>
+    <string name="short_circuit_panel_reason">Kalkulasi gangguan point-to-point yang menggabungkan impedansi konduktor.</string>
+    <string name="short_circuit_formula_explanation">Kalkulasi arus hubung singkat point-to-point yang tersedia sesuai NEC 110.24.</string>
+    <string name="short_circuit_var_xfmr">Arus gangguan pada transformator</string>
+    <string name="short_circuit_var_flc">Arus beban penuh sekunder</string>
+    <string name="short_circuit_var_imp">Impedansi transformator</string>
+
+    <!-- Service Load Specific -->
+    <string name="service_load_hero_subtitle">Metode opsional NEC 220.82 untuk hunian.</string>
+    <string name="service_load_label_living_area">Luas area tempat tinggal</string>
+    <string name="service_load_label_small_appliance">2 sirkuit peralatan kecil (3.000 VA)</string>
+    <string name="service_load_label_laundry">Sirkuit binatu (1.500 VA)</string>
+    <string name="service_load_label_range">Kompor / oven</string>
+    <string name="service_load_label_dryer">Pengering pakaian</string>
+    <string name="service_load_label_ac">AC Sentral</string>
+    <string name="service_load_label_ac_size">Ukuran AC</string>
+    <string name="service_load_label_heat">Pemanas listrik</string>
+    <string name="service_load_label_heat_size">Ukuran pemanas</string>
+    <string name="service_load_result_title">Peringkat layanan minimal</string>
+    <string name="service_load_reason">Kalkulasi opsional NEC 220.82 untuk unit hunian. Pencahayaan umum 3 VA/kaki persegi, faktor kebutuhan 35% pada kelebihan di atas 3.000 VA. HVAC diukur dari nilai terbesar antara pemanas atau AC sesuai NEC 220.60.</string>
+
+    <!-- PFC Specific -->
+    <string name="pfc_hero_subtitle">Ukuran bank kapasitor yang diperlukan sesuai NEC 460.</string>
+    <string name="pfc_label_load_power">Daya beban</string>
+    <string name="pfc_label_current_pf">PF saat ini</string>
+    <string name="pfc_label_target_pf">Target PF</string>
+    <string name="pfc_result_title">Koreksi yang diperlukan</string>
+    <string name="pfc_reason_default">Koreksi faktor daya mengurangi arus reaktif, menurunkan kerugian daya, dan dapat menghindari denda penyedia listrik. Bank kapasitor standar tersedia dalam ukuran tertentu.</string>
+
+    <!-- NEC Reference Specific -->
+    <string name="nec_reference_hero_subtitle">Tabel umum untuk penggunaan lapangan.</string>
+    <string name="nec_reference_header_tables">TABEL REFERENSI KODE</string>
+    <string name="nec_reference_card_310_16">NEC 310.16 — Kuat Hantar Arus Konduktor (Kolom 75°C)</string>
+    <string name="nec_reference_card_250_66">NEC 250.66 — Grounding Electrode Conductor (GEC - Cu)</string>
+    <string name="nec_reference_card_250_122">NEC 250.122 — Equipment Grounding Conductor (EGC - Cu)</string>
+    <string name="nec_reference_card_430_250">NEC 430.250 — FLC Motor 3φ (460V)</string>
+
+    <!-- Capacitor &amp; Reactance Specific -->
+    <string name="capacitor_hero_subtitle">Kalkulasi Reaktansi &amp; Seri/Paralel</string>
+    <string name="capacitor_mode_reactance">Reaktansi Xc</string>
+    <string name="capacitor_mode_series_parallel">Seri / Paralel</string>
+    <string name="capacitor_label_capacitance">Kapasitansi</string>
+    <string name="capacitor_label_frequency">Frekuensi</string>
+    <string name="capacitor_label_cap_a">Kapasitor A</string>
+    <string name="capacitor_label_cap_b">Kapasitor B</string>
+    <string name="capacitor_mode_series">Seri</string>
+    <string name="capacitor_mode_parallel">Paralel</string>
+    <string name="capacitor_warn_cap_gt_zero">Kapasitansi harus lebih besar dari nol</string>
+    <string name="capacitor_warn_freq_gt_zero">Frekuensi harus lebih besar dari nol</string>
+    <string name="capacitor_warn_cap_a_gt_zero">Kapasitor A harus lebih besar dari nol</string>
+    <string name="capacitor_warn_cap_b_gt_zero">Kapasitor B harus lebih besar dari nol</string>
+    <string name="capacitor_result_reactance">Reaktansi Kapasitif</string>
+    <string name="capacitor_result_eq_series">Kapasitansi Ekuivalen (Seri)</string>
+    <string name="capacitor_result_eq_parallel">Kapasitansi Ekuivalen (Paralel)</string>
+    <string name="capacitor_reason_reactance">Reaktansi kapasitif berkurang seiring meningkatnya frekuensi atau kapasitansi.</string>
+    <string name="capacitor_reason_series">Pada rangkaian seri, Ceq = (C1 × C2) / (C1 + C2).</string>
+    <string name="capacitor_reason_parallel">Pada rangkaian paralel, Ceq = C1 + C2.</string>
+    <string name="capacitor_formula_explanation_reactance">Reaktansi kapasitif berkurang seiring meningkatnya frekuensi atau kapasitansi. Pada arus searah DC (f = 0), kapasitor bertindak sebagai sirkuit terbuka (Xc tak terhingga). Pada frekuensi sangat tinggi, kapasitor mendekati hubungan singkat.</string>
+    <string name="capacitor_formula_explanation_series">Pada rangkaian seri, total kapasitansi selalu lebih kecil daripada nilai kapasitor terkecil.</string>
+    <string name="capacitor_formula_explanation_parallel">Pada rangkaian paralel, nilai kapasitansi ditambahkan secara langsung seiring bertambahnya luas pelat efektif.</string>
+
+    <!-- Fuse Rating Specific -->
+    <string name="fuse_hero_subtitle">Rekomendasikan ukuran sekring yang tepat untuk beban Anda</string>
+    <string name="fuse_label_load_current">Arus Beban</string>
+    <string name="fuse_unit_amps">A (Ampere)</string>
+    <string name="fuse_unit_milliamps">mA (Miliampere)</string>
+    <string name="fuse_label_load_type">Jenis Beban</string>
+    <string name="fuse_warn_undersized">Peringatan: Ukuran sekring terlalu kecil — beban (%1$s A) melebihi peringkat sekring (%2$s A)</string>
+    <string name="fuse_warn_oversized">Peringatan: Sekring mungkin terlalu besar (%1$s%% dari beban) — pertimbangkan peringkat yang lebih sesuai</string>
+    <string name="fuse_result_recommended">Ukuran Sekring yang Direkomendasikan</string>
+    <string name="fuse_result_next_higher">Ukuran Sekring Standar Berikutnya</string>
+    <string name="fuse_note_next_higher">Peringkat standar lebih tinggi alternatif</string>
+    <string name="fuse_result_safety_margin">Batas Keamanan</string>
+    <string name="fuse_reason_recommended">Peringkat sekring standar dipilih untuk mengakomodasi arus beban dan pengali arus awal (inrush).</string>
+    <string name="fuse_formula_explanation">NEC merekomendasikan sekring pada 125% dari beban kontinu. Beban motor mungkin memerlukan hingga 175% untuk arus awal. Selalu pilih ukuran sekring standar pada atau di atas peringkat minimal yang dihitung.</string>
+    <string name="fuse_type_continuous">Beban Kontinu (125%)</string>
+    <string name="fuse_type_motor_starting">Awal Motor (150%)</string>
+    <string name="fuse_type_lighting">Pencahayaan (125%)</string>
+    <string name="fuse_type_electronics">Elektronik (110%)</string>
+    <string name="fuse_type_motor_heavy">Motor Heavy Duty (175%)</string>
+    <string name="fuse_type_transformer">Arus Inrush Transformator (125%)</string>
+    <string name="fuse_type_control">Sirkuit Kontrol (150%)</string>
+
+    <!-- LED Resistor Specific -->
+    <string name="led_resistor_hero_subtitle">Hitung nilai resistor dan daya watt minimal yang diperlukan untuk LED</string>
+    <string name="led_resistor_label_supply">Tegangan Suplai</string>
+    <string name="led_resistor_label_fwd">V Maju (Forward) LED</string>
+    <string name="led_resistor_label_current">Arus LED Target</string>
+    <string name="led_resistor_label_series">LED Seri</string>
+    <string name="led_resistor_warn_supply_gt_fwd">Tegangan suplai harus lebih besar dari tegangan maju LED</string>
+    <string name="led_resistor_warn_current_gt_100ma">Arus melebihi 100 mA — verifikasi peringkat LED</string>
+    <string name="led_resistor_warn_resistance_lt_10">Hambatan sangat kecil — verifikasi pengabelan dan konfigurasi LED</string>
+    <string name="led_resistor_result_resistance">Hambatan yang Diperlukan</string>
+    <string name="led_resistor_result_power">Disipasi Daya</string>
+    <string name="led_resistor_result_circuit_current">Arus Sirkuit</string>
+    <string name="led_resistor_result_efficiency">Efisiensi</string>
+    <string name="led_resistor_result_vr">Vr (Resistor)</string>
+    <string name="led_resistor_result_vleds">VLED (Total)</string>
+    <string name="led_resistor_reason_resistance">Hambatan minimal hasil kalkulasi untuk membatasi arus maju LED.</string>
+    <string name="led_resistor_reason_power">Pilih peringkat daya watt resistor yang lebih tinggi dari disipasi sebenarnya.</string>
+    <string name="led_resistor_formula_explanation">Resistor membatasi arus yang mengalir melalui LED. Selalu pilih peringkat daya watt resistor standar berikutnya di atas disipasi daya hasil kalkulasi demi keandalan.</string>
+
+    <!-- Resistor Color Specific -->
+    <string name="resistor_color_hero_subtitle">Dekode resistor 4, 5, atau 6 gelang</string>
+    <string name="resistor_color_header_select">PILIH GELANG &amp; WARNA</string>
+    <string name="resistor_color_label_band1">Gelang ke-1</string>
+    <string name="resistor_color_label_band2">Gelang ke-2</string>
+    <string name="resistor_color_label_band3">Gelang ke-3</string>
+    <string name="resistor_color_label_multiplier">Pengali</string>
+    <string name="resistor_color_label_tolerance">Toleransi</string>
+    <string name="resistor_color_label_temp_coeff">Koef. Suhu</string>
+    <string name="resistor_color_result_title">Hambatan</string>
+    <string name="resistor_color_label_min">Min</string>
+    <string name="resistor_color_label_max">Maks</string>
+    <string name="resistor_color_formula_explanation">Kode warna resistor menggunakan standar di mana setiap warna mewakili digit atau pengali. Gelang pertama adalah digit signifikan, diikuti pengali, lalu toleransi. Celah yang lebih lebar antara gelang pengali dan toleransi menunjukkan arah pembacaan. Resistor 6 gelang menambahkan gelang koefisien suhu.</string>
+
+    <!-- Resistor Color Names (User-Visible Labels) -->
+    <string name="color_none">Tidak ada</string>
+    <string name="color_pink">Merah Muda</string>
+    <string name="color_silver">Perak</string>
+    <string name="color_gold">Emas</string>
+    <string name="color_black">Hitam</string>
+    <string name="color_brown">Cokelat</string>
+    <string name="color_red">Merah</string>
+    <string name="color_orange">Jingga</string>
+    <string name="color_yellow">Kuning</string>
+    <string name="color_green">Hijau</string>
+    <string name="color_blue">Biru</string>
+    <string name="color_violet">Ungu</string>
+    <string name="color_grey">Abu-abu</string>
+    <string name="color_white">Putih</string>
+
+    <!-- Unit Converter Specific -->
+    <string name="unit_converter_header_select_units">PILIH KATEGORI &amp; SATUAN</string>
+    <string name="unit_converter_label_value">Nilai</string>
+    <string name="unit_converter_msg_enter_value">Masukkan nilai untuk dikonversi</string>
+    <string name="unit_converter_result_title">Hasil konversi</string>
+
+    <!-- Dynamic Formatters: Ohm's Law -->
+    <string name="ohms_result_format_rp">R: %1$s Ω  •  P: %2$s W</string>
+    <string name="ohms_result_format_ip">I: %1$s A  •  P: %2$s W</string>
+    <string name="ohms_result_format_vp">V: %1$s V  •  P: %2$s W</string>
+
+    <!-- Dynamic Formatters: Voltage Drop -->
+    <string name="voltage_drop_formula_step">Vd = %1$s × %2$s × %3$s × %4$s ÷ %5$s = %6$s V</string>
+    <string name="voltage_drop_result_val">%1$s V (%2$s%%)</string>
+    <string name="voltage_drop_reason_pass">✓ Catatan inf. NEC 210.19(A): Vd %1$s%% ≤ target 3%%. Vd = %2$s V pada %3$s V, %4$s mm² %5$s %6$s pada 75°C.</string>
+    <string name="voltage_drop_reason_warn">⚠️ Vd %1$s%% melebihi 3%% (feeder) tetapi dalam 5%% (feeder+cabang). Catatan inf. NEC 210.19(A).</string>
+    <string name="voltage_drop_reason_err">⚠️ Vd %1$s%% melebihi rekomendasi total 5%%. Tingkatkan ukuran konduktor atau kurangi panjang.</string>
+
+    <!-- Dynamic Formatters: Power -->
+    <string name="power_result_w">%1$s W</string>
+    <string name="power_result_a">%1$s A</string>
+    <string name="power_result_v">%1$s V</string>
+    <string name="power_reason_format">Rumus daya untuk %1$s pada faktor daya 1. Untuk beban reaktif, kalikan dengan PF.</string>
+    <string name="power_ref_usage_format">Input Anda: %1$s W beroperasi 1 jam/hari = %2$s kWh/hari, %3$s kWh/bulan.</string>
+
+    <!-- Dynamic Formatters: Wire Size -->
+    <string name="wire_size_result_min">Min. diperlukan: %1$s mm²</string>
+    <string name="wire_size_result_rec">Rekomendasi: %1$s mm² %2$s · Est. drop: %3$s V (%4$s%%)</string>
+    <string name="wire_size_formula_step">A = k × ρ × I × L ÷ Vd\nA = %1$s × %2$s × %3$s × %4$s ÷ %5$s = %6$s mm²</string>
+    <string name="wire_size_reason_nec">NEC 310.16 75°C: %1$s mm² %2$s = %3$s A\n</string>
+    <string name="wire_size_reason_cont">Beban kontinu (125%%): %1$s A. Penurunan nilai pada 30°C: %2$s A.\n</string>
+    <string name="wire_size_reason_overloaded">⚠️ BEBAN MELEBIHI KUAT HANTAR ARUS! Tingkatkan ukuran konduktor.\n</string>
+    <string name="wire_size_reason_sf">✓ Kuat hantar arus cukup (faktor keamanan: %1$s×).\n</string>
+    <string name="wire_size_reason_vd">Catatan inf. NEC 210.19(A): Target Vd ≤%1$s%%. Aktual: %2$s%%.</string>
+    <string name="wire_size_reason_larger"> Pertimbangkan konduktor lebih besar.</string>
+
+    <!-- Dynamic Formatters: Motor FLA -->
+    <string name="motor_result_flc_val">FLC: %1$s A\n%2$s kW / %3$s HP</string>
+    <string name="motor_reason_format">Arus beban penuh untuk motor %1$s. Tabel NEC 430.248 (1φ) / 430.250 (3φ) menyediakan nilai FLC standar. Selalu tentukan ukuran konduktor cabang pada 125%% dari FLC sesuai NEC 430.22.</string>
+
+    <!-- Dynamic Formatters: EV Charger -->
+    <string name="ev_charger_result_kw">%1$s kW</string>
+    <string name="ev_charger_detail_kwh">%1$s kWh/sesi</string>
+    <string name="ev_charger_detail_hrs">%1$s jam hingga penuh</string>
+    <string name="ev_charger_detail_breaker">Pemutus arus: %1$s A (125%%)</string>
+    <string name="ev_charger_reason_breaker">NEC 625.42: EVSE adalah beban kontinu. Sirkuit cabang = %1$s A (125%% dari %2$s A). Pemutus arus standar: ukuran berikutnya %3$s A.</string>
+
+    <!-- Dynamic Formatters: Solar PV -->
+    <string name="solar_pv_result_kw">%1$s kW</string>
+    <string name="solar_pv_nec6908_min">Konduktor min. NEC 690.8: %1$s A @ 125%%</string>
+    <string name="solar_pv_detail_voc">Voc Maks: %1$s V</string>
+    <string name="solar_pv_reason_voc">NEC 690.7: Voc Maks = %1$s V. </string>
+    <string name="solar_pv_reason_exceeds_600">⚠️ Melebihi batas umum 600V.</string>
+    <string name="solar_pv_reason_within_600">✓ Dalam batas 600V.</string>
+
+    <!-- Dynamic Formatters: Cable Tray -->
+    <string name="cable_tray_result_fill">Pengisian %1$s%%</string>
+    <string name="cable_tray_detail_carea">Luas area kabel: %1$s cm²</string>
+    <string name="cable_tray_detail_tarea">Luas area tray: %1$s cm²</string>
+
+    <!-- Dynamic Formatters: Conduit Fill -->
+    <string name="conduit_fill_reason_nec">NEC Bab 9 Tabel 1: %1$s. Luas kabel: %2$s in², Conduit: %3$s in².</string>
+    <string name="conduit_fill_result_val">%1$s%%</string>
+    <string name="conduit_fill_limit_val">Batas: %1$s%%</string>
+
+    <!-- Dynamic Formatters: Transformer Sizing -->
+    <string name="transformer_result_val">Pri: %1$s A  /  Sek: %2$s A</string>
+    <string name="transformer_detail_val">Sek: %1$s A  •  SC: %2$s A @ %3$s%% Z</string>
+    <string name="transformer_step_ipri">I_pri = kVA × 1000 ÷ (V_pri × k)\nI_pri = %1$s × 1000 ÷ (%2$s × %3$s) = %4$s A</string>
+
+    <!-- Dynamic Formatters: Grounding &amp; Bonding -->
+    <string name="grounding_result_gec">Ukuran GEC: %1$s</string>
+    <string name="grounding_note_service">Berdasarkan ukuran sirkuit masuk layanan (%1$s A)</string>
+    <string name="grounding_result_egc">Ukuran EGC: %1$s</string>
+    <string name="grounding_note_ocpd">Berdasarkan peringkat OCPD utama (%1$s A)</string>
+
+    <!-- Dynamic Formatters: Short-Circuit Current -->
+    <string name="short_circuit_xfmr_val">%1$s A</string>
+    <string name="short_circuit_sec_flc_note">FLC Sekunder: %1$s A @ %2$s%% Z</string>
+    <string name="short_circuit_panel_val">%1$s A</string>
+    <string name="short_circuit_feeder_dist_note">Jarak feeder: %1$s ft</string>
+    <string name="short_circuit_step_xfmr">I_sc_xfmr = %1$s A</string>
+    <string name="short_circuit_step_panel">I_sc_panel = %1$s A</string>
+
+    <!-- Dynamic Formatters: Dwelling Service Load -->
+    <string name="service_load_result_val">%1$s kVA / %2$s</string>
+    <string name="service_load_detail_val">Umum: %1$s VA  •  Kompor: %2$s VA  •  Pengering: %3$s VA  •  HVAC: %4$s VA</string>
+
+    <!-- Dynamic Formatters: Power Factor Correction (PFC) -->
+    <string name="pfc_result_val">%1$s kVAR</string>
+    <string name="pfc_detail_bank">Bank standar: %1$s kVAR</string>
+    <string name="pfc_detail_flc">FLC Baru: %1$s A</string>
+    <string name="pfc_detail_pf">PF: %1$s → %2$s</string>
+    <string name="pfc_step_qc">Qc = P × (tan(φ₁) - tan(φ₂))\nQc = %1$s × (tan(%2$s) - tan(%3$s)) = %4$s kVAR</string>
+    <string name="pfc_reason_nec">NEC 460: Kapasitor diukur untuk koreksi PF. Diperlukan: %1$s kVAR. Bank standar: %2$s kVAR (ukuran standar terdekat). PF ditingkatkan dari %3$s ke %4$s. Verifikasi kandungan harmonisa sebelum pemasangan — tambahkan reaktor detuning jika THD &gt; 5%%.</string>
+
+    <!-- Dynamic Formatters: Capacitance &amp; Reactance -->
+    <string name="capacitor_result_xc_val">%1$s Ω</string>
+    <string name="capacitor_note_detail">C1 = %1$s  •  C2 = %2$s</string>
+    <string name="capacitor_var_xc_val">Reaktansi kapasitif (%1$s)</string>
+    <string name="capacitor_var_f_val">Frekuensi (%1$s Hz)</string>
+    <string name="capacitor_var_c_val">Kapasitansi (%1$s)</string>
+    <string name="capacitor_step_xc_1">Xc = 1 / (2 × π × %1$s × %2$s)</string>
+    <string name="capacitor_step_xc_2">Xc = 1 / %1$s</string>
+    <string name="capacitor_var_ca_val">Kapasitor A (%1$s)</string>
+    <string name="capacitor_var_cb_val">Kapasitor B (%1$s)</string>
+    <string name="capacitor_var_ceq_val">Kapasitansi ekuivalen (%1$s)</string>
+    <string name="capacitor_step_ceq_1">Ceq = (%1$s × %2$s) / (%3$s + %4$s)</string>
+    <string name="capacitor_step_ceq_2">Ceq = %1$s / %2$s</string>
+    <string name="capacitor_step_par_1">Ceq = %1$s + %2$s</string>
+
+    <!-- Dynamic Formatters: Fuse Rating -->
+    <string name="fuse_result_recommended_val">%1$s A</string>
+    <string name="fuse_note_recommended">%1$s  •  Min. diperlukan: %2$s A</string>
+    <string name="fuse_result_next_higher_val">%1$s A</string>
+    <string name="fuse_result_safety_margin_val">%1$s%%</string>
+    <string name="fuse_note_safety_margin">Peringkat sekring adalah %1$s%% dari arus beban sebenarnya</string>
+    <string name="fuse_var_load_val">Arus beban (%1$s A)</string>
+    <string name="fuse_var_factor_val">Faktor %1$s: %2$s</string>
+    <string name="fuse_var_selected_val">Sekring standar terpilih (%1$s A)</string>
+    <string name="fuse_step_min_amps">%1$s × %2$s = %3$s A</string>
+    <string name="fuse_step_select_std">Pilih sekring standar ≥ %1$s A</string>
+    <string name="fuse_step_recommended">Rekomendasi: %1$s A</string>
+    <string name="fuse_step_alternative">Alternatif: %1$s A</string>
+
+    <!-- Dynamic Formatters: LED Resistor -->
+    <string name="led_resistor_step_calc">R = (%1$s − %2$s×%3$s) ÷ %4$s</string>
+    <string name="led_resistor_step_res">R = %1$s ÷ %2$s = %3$s Ω</string>
+    <string name="led_resistor_step_curr">I = %1$s ÷ %2$s = %3$s A</string>
+    <string name="led_resistor_step_power">P = %1$s² × %2$s = %3$s W</string>
+    <string name="led_resistor_result_r_val">%1$s Ω</string>
+    <string name="led_resistor_note_e12">E12 Terdekat: %1$s</string>
+    <string name="led_resistor_result_p_val">%1$s W</string>
+    <string name="led_resistor_note_wattage">Peringkat Direkomendasikan: %1$s W</string>
+    <string name="led_resistor_result_eff_val">%1$s%%</string>
+    <string name="led_resistor_result_vr_val">%1$s V</string>
+    <string name="led_resistor_result_vleds_val">%1$s V</string>
+    <string name="led_resistor_var_vs_val">Tegangan suplai (%1$s V)</string>
+    <string name="led_resistor_var_vf_val">Tegangan maju LED (%1$s V)</string>
+    <string name="led_resistor_var_n_val">LED seri (%1$d)</string>
+    <string name="led_resistor_var_i_val">Arus target (%1$s A)</string>
+    <string name="led_resistor_canvas_supply">%1$sV</string>
+    <string name="led_resistor_canvas_vf">%1$sV  ×%2$d</string>
+    <string name="led_resistor_canvas_current">%1$s →</string>
+
+    <!-- Dynamic Formatters: Resistor Color Decoder -->
+    <string name="resistor_color_notation">%1$s ±%2$s%%</string>
+    <string name="resistor_color_band_digit">%1$s(%2$d)</string>
+    <string name="resistor_color_step_digits">Gelang digit: %1$s</string>
+    <string name="resistor_color_step_mult">Pengali: %1$s (×10^%2$d)</string>
+    <string name="resistor_color_step_tol">Toleransi: ±%1$s%% (%2$s)</string>
+    <string name="resistor_color_step_calc">Hambatan = %1$s × 10^%2$d = %3$s Ω</string>
+    <string name="resistor_color_step_rounded">Dibulatkan: %1$s</string>
+    <string name="resistor_color_step_range">Rentang: %1$s – %2$s</string>
+    <string name="resistor_color_step_tc">Koef. suhu: %1$d ppm/K (%2$s)</string>
+    <string name="resistor_color_note_detail">Toleransi: ±%1$s%%  •  Rentang: %2$s – %3$s</string>
+    <string name="resistor_color_reason_notation">Notasi Standar: %1$s</string>
+    <string name="resistor_color_card_tol">±%1$s%%</string>
+    <string name="resistor_color_card_tc">Koef. Suhu: %1$d ppm/K</string>
+    <string name="resistor_color_var_d1">Digit ke-1 (%1$s = %2$d)</string>
+    <string name="resistor_color_var_d2">Digit ke-2 (%1$s = %2$d)</string>
+    <string name="resistor_color_var_d3">Digit ke-3 (%1$s = %2$d)</string>
+    <string name="resistor_color_var_m">Pengali (%1$s = 10^%2$d)</string>
+    <string name="resistor_color_var_t">Toleransi (±%1$s%%)</string>
+
+    <!-- Dynamic Formatters: Unit Converter -->
+    <string name="unit_converter_result_val">%1$s %2$s = %3$s %4$s</string>
+
+    <!-- Central Plurals (PLU-1 to PLU-7) -->
+    <plurals name="plurals_resistor_band_count">
+        <item quantity="other">%1$d Gelang</item>
+    </plurals>
+
+    <plurals name="plurals_led_count">
+        <item quantity="other">%1$d LED</item>
+    </plurals>
+
+    <plurals name="plurals_solar_panel_count">
+        <item quantity="other">%1$d panel</item>
+    </plurals>
+
+    <plurals name="plurals_solar_string_count">
+        <item quantity="other">%1$d string</item>
+    </plurals>
+
+    <plurals name="plurals_cable_count">
+        <item quantity="other">%1$d kabel</item>
+    </plurals>
+
+    <plurals name="plurals_conductor_count">
+        <item quantity="other">%1$d konduktor</item>
+    </plurals>
+
+    <plurals name="plurals_search_results">
+        <item quantity="other">%1$d hasil</item>
+    </plurals>
+
+    <!-- Dynamic Accessibility Descriptors (ACC-01 to ACC-12) -->
+    <string name="cd_gauge_arc_val">%1$s %2$s</string>
+    <string name="cd_fill_bar_val">%1$s dari %2$s</string>
+    <string name="cd_chart_axis_val">%1$s persen</string>
+
+    <string name="cd_ohms_result">Hasil Hukum Ohm: %1$s</string>
+    <string name="cd_vd_result">Hasil Drop Tegangan: %1$s volt, %2$s persen</string>
+    <string name="cd_power_result">Hasil Daya: %1$s</string>
+    <string name="cd_wire_size_result">Hasil ukuran kabel: %1$s</string>
+    <string name="cd_motor_result">Hasil FLC motor: %1$s</string>
+    <string name="cd_ev_result">Hasil daya pengisi daya EV: %1$s</string>
+    <string name="cd_solar_result">Hasil daya susunan surya: %1$s</string>
+    <string name="cd_tray_result">Hasil pengisian cable tray: %1$s</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_slide1_title">Perangkat Listrik Anda</string>
+    <string name="onboarding_slide1_subtitle">Kalkulasi listrik profesional, tepat di ujung jari Anda.</string>
+    <string name="onboarding_slide2_title">Hitung Dengan Percaya Diri</string>
+    <string name="onboarding_slide2_subtitle">Selesaikan kalkulasi drop tegangan, ukuran kabel, daya, motor, dan listrik lainnya dengan cepat.</string>
+    <string name="onboarding_slide3_title">Semua Dalam Satu Tempat</string>
+    <string name="onboarding_slide3_subtitle">Jelajahi Dasar, Distribusi, Beban, dan Alat dari satu ruang kerja yang sederhana.</string>
+    <string name="onboarding_slide4_title">Siap untuk Memulai?</string>
+    <string name="onboarding_slide4_subtitle">Jelajahi alat listrik canggih yang dirancang untuk kalkulasi sehari-hari.</string>
+    <string name="action_skip">Lewati</string>
+    <string name="action_next">Lanjut</string>
+    <string name="action_get_started">Mulai</string>
+    <string name="onboarding_page_indicator">Halaman %1$d dari %2$d</string>
+</resources>

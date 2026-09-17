@@ -1,0 +1,724 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App Metadata -->
+    <string name="app_name">Electrical Calculator Pro</string>
+    <string name="app_developer">MNC Developer によって開発</string>
+    <string name="app_version">バージョン 2.1.0</string>
+    <string name="app_copyright">© 2026 MNC Developer. All rights reserved.</string>
+    <string name="app_website">ウェブサイト: https://www.mncdeveloper.site/</string>
+    <string name="app_email">メール: techmith99@gmail.com</string>
+    <string name="app_description">Electrical Calculator Pro は、電気工事士、技術者、エンジニア向けに設計されたプロフェッショナルグレードの電気工学ツールキットです。</string>
+
+    <!-- Rate Us Prompt -->
+    <string name="rate_us_title">Electrical Calculator Pro をお気に入りいただけましたか？</string>
+    <string name="rate_us_description">このアプリがお役に立ちましたら、ぜひ Play ストアで評価をお願いいたします。皆様のフィードバックが開発の励みになります！</string>
+    <string name="rate_us_action_ok">評価する</string>
+    <string name="rate_us_action_later">後で</string>
+
+    <!-- Navigation Categories -->
+    <string name="nav_home">ホーム</string>
+    <string name="nav_essentials">基本ツール</string>
+    <string name="nav_distribution">配電・配線</string>
+    <string name="nav_loads">負荷計算</string>
+    <string name="nav_tools">ツール</string>
+
+    <!-- Converter Categories -->
+    <string name="category_power">電力</string>
+    <string name="category_temperature">温度</string>
+    <string name="category_wire_area">電線断面積</string>
+    <string name="category_energy">電力量・エネルギー</string>
+    <string name="category_length">長さ</string>
+
+    <!-- Tool Titles and Subtitles -->
+    <string name="tool_ohms_title">オームの法則</string>
+    <string name="tool_ohms_subtitle">V、I、R、P の計算</string>
+    <string name="tool_voltage_drop_title">電圧降下</string>
+    <string name="tool_voltage_drop_subtitle">ケーブル損失と規格適合</string>
+    <string name="tool_power_title">電力計算</string>
+    <string name="tool_power_subtitle">単相および三相</string>
+    <string name="tool_wire_size_title">電線サイズ</string>
+    <string name="tool_wire_size_subtitle">最小導体断面積（CSA）</string>
+    <string name="tool_motor_title">モーター FLA</string>
+    <string name="tool_motor_subtitle">FLC と分岐回路</string>
+    <string name="tool_ev_charger_title">EV 充電器</string>
+    <string name="tool_ev_charger_subtitle">EVSE 負荷と充電時間</string>
+    <string name="tool_solar_pv_title">太陽光発電 (PV)</string>
+    <string name="tool_solar_pv_subtitle">アレイとストリングのサイズ計算</string>
+    <string name="tool_cable_tray_title">ケーブルラック</string>
+    <string name="tool_cable_tray_subtitle">占有率計算</string>
+    <string name="tool_conduit_fill_title">電線管占有率</string>
+    <string name="tool_conduit_fill_subtitle">NEC Ch.9 占有率計算</string>
+    <string name="tool_transformer_title">変圧器 (トランス)</string>
+    <string name="tool_transformer_subtitle">kVA、一次/二次電流、サイズ指定</string>
+    <string name="tool_grounding_title">接地 (アース)</string>
+    <string name="tool_grounding_subtitle">NEC 250 に準拠した GEC と EGC</string>
+    <string name="tool_short_circuit_title">短絡電流</string>
+    <string name="tool_short_circuit_subtitle">推定短絡容量・故障電流</string>
+    <string name="tool_service_load_title">引込設備負荷</string>
+    <string name="tool_service_load_subtitle">NEC 220 需要電力計算</string>
+    <string name="tool_pfc_title">PFC</string>
+    <string name="tool_pfc_subtitle">力率改善コンデンサ容量計算</string>
+    <string name="tool_unit_converter_title">単位変換</string>
+    <string name="tool_unit_converter_subtitle">電気単位の変換</string>
+    <string name="tool_nec_reference_title">NEC リファレンス</string>
+    <string name="tool_nec_reference_subtitle">参照用規格テーブル・クイック検索</string>
+    <string name="tool_led_resistor_title">LED 制限抵抗</string>
+    <string name="tool_led_resistor_subtitle">LED 電流制限抵抗計算</string>
+    <string name="tool_resistor_color_title">抵抗カラーコード</string>
+    <string name="tool_resistor_color_subtitle">4/5/6 帯カラーコード解読</string>
+    <string name="tool_capacitor_title">コンデンサ</string>
+    <string name="tool_capacitor_subtitle">リアクタンスと直列/並列計算</string>
+    <string name="tool_fuse_title">ヒューズ</string>
+    <string name="tool_fuse_subtitle">ヒューズ定格選定</string>
+    <string name="tool_settings_title">設定</string>
+    <string name="tool_settings_subtitle">アプリ設定とテーマ</string>
+
+    <!-- Common Actions & Buttons -->
+    <string name="action_calculate">計算</string>
+    <string name="action_clear">クリア</string>
+    <string name="action_close">閉じる</string>
+    <string name="action_copy">コピー</string>
+    <string name="action_share">共有</string>
+    <string name="action_save">保存</string>
+    <string name="action_show_formula">公式を表示</string>
+    <string name="action_hide_formula">公式を非表示</string>
+    <string name="action_steps">計算手順</string>
+    <string name="action_hide_steps">手順を非表示</string>
+    <string name="action_exit">終了</string>
+    <string name="action_cancel">キャンセル</string>
+    <string name="action_back">戻る</string>
+
+    <!-- Common Section Headers -->
+    <string name="header_quick_calculate">クイック計算</string>
+    <string name="header_pinned">ピン留め</string>
+    <string name="header_safety_tips">安全対策とベストプラクティス</string>
+    <string name="header_formula">計算公式</string>
+    <string name="header_variables">変数</string>
+    <string name="header_steps">ステップ別計算過程</string>
+    <string name="header_notes">技術解説・補足メモ</string>
+    <string name="header_unit">単位</string>
+    <string name="header_from_unit">変換元の単位</string>
+    <string name="header_to_unit">変換先の単位</string>
+    <string name="header_category">カテゴリー</string>
+
+    <!-- Settings Menu -->
+    <string name="settings_title">設定</string>
+    <string name="settings_theme">テーマ</string>
+    <string name="settings_theme_description">外観をカスタマイズ</string>
+    <string name="settings_theme_light">ライトモード</string>
+    <string name="settings_theme_dark">ダークモード</string>
+    <string name="settings_theme_system">システム設定に従う</string>
+    <string name="settings_rate_app">アプリを評価</string>
+    <string name="settings_rate_app_desc">Play ストアで Electrical Calculator Pro を評価する</string>
+    <string name="settings_share_app">アプリを共有</string>
+    <string name="settings_share_app_desc">同僚や友人にアプリを共有する</string>
+    <string name="settings_more_apps">その他のアプリ</string>
+    <string name="settings_more_apps_desc">その他の工学・開発者ツールを見る</string>
+    <string name="settings_about">アプリについて</string>
+    <string name="settings_about_desc">バージョン、開発者情報、ライセンス</string>
+
+    <!-- Language Settings -->
+    <string name="settings_language">言語</string>
+    <string name="settings_language_desc">アプリの表示言語を選択</string>
+    <string name="language_system_default">システムデフォルト</string>
+    <string name="language_en">English</string>
+    <string name="language_es">Español</string>
+    <string name="language_de">Deutsch</string>
+    <string name="language_fr">Français</string>
+    <string name="language_ar">العربية</string>
+    <string name="language_ja">日本語</string>
+    <string name="language_pt_br">Português (Brasil)</string>
+    <string name="language_hi">हिन्दी</string>
+    <string name="language_it">Italiano</string>
+    <string name="language_id">Bahasa Indonesia</string>
+
+    <!-- Settings Sections -->
+    <string name="settings_section_appearance">外観</string>
+    <string name="settings_section_about">アプリ情報</string>
+    <string name="settings_about_version_subtitle">プロフェッショナルツールキット V2</string>
+    <string name="settings_section_support">サポート・その他</string>
+    <string name="nec_reference_card_conduit_fill_limits">電線管占有率制限 (3本以上、最大 40%)</string>
+
+    <!-- Common Options & Chips -->
+    <string name="chip_single_phase">単相</string>
+    <string name="chip_three_phase">三相</string>
+    <string name="chip_copper">銅</string>
+    <string name="chip_aluminum">アルミニウム</string>
+
+    <!-- Status Levels -->
+    <string name="status_pass">PASS</string>
+    <string name="status_warning">WARNING</string>
+    <string name="status_error">ERROR</string>
+
+    <!-- Messages & Search -->
+    <string name="msg_search_placeholder">ツールや公式を検索…</string>
+    <string name="msg_search_placeholder_short">検索…</string>
+    <string name="msg_no_results">該当する結果が見つかりません</string>
+    <string name="msg_enter_values">数値を入力してください</string>
+
+    <!-- Exit Dialog -->
+    <string name="dialog_exit_title">Electrical Calculator Pro を終了しますか？</string>
+    <string name="dialog_exit_message">本当に終了してもよろしいですか？</string>
+
+    <!-- Accessibility Content Descriptions -->
+    <string name="cd_search">検索</string>
+    <string name="cd_clear_search">検索をクリア</string>
+    <string name="cd_close">閉じる</string>
+    <string name="cd_back">戻る</string>
+    <string name="cd_dark_mode">ダークモード</string>
+    <string name="cd_version">バージョン</string>
+    <string name="cd_copy">コピー</string>
+    <string name="cd_share">共有</string>
+    <string name="cd_save">保存</string>
+    <string name="cd_logo">Electrical Calculator Pro</string>
+
+    <!-- Safety Tips -->
+    <string name="safety_tip_1">作業前には、回路の停電状態（無電圧）を必ず確認してください。</string>
+    <string name="safety_tip_2">高エネルギー機器を扱う際は、必ずロックアウト/タグアウト手順に従ってください。</string>
+    <string name="safety_tip_3">耐電圧絶縁手袋およびアーク防護服を着用してください。</string>
+    <string name="safety_tip_4">NFPA 70E の接近境界規定に従い、安全距離を維持してください。</string>
+    <string name="safety_tip_5">活線測定を行う際は、片手をポケットに入れて作業（感電リスク軽減）してください。</string>
+
+    <!-- Section Headers (Batch 1) -->
+    <string name="header_input_parameters">INPUT PARAMETERS</string>
+    <string name="header_calculated_result">CALCULATED RESULT</string>
+    <string name="header_technical_reference">TECHNICAL REFERENCE</string>
+
+    <!-- Common Input Labels (Batch 1) -->
+    <string name="label_voltage">電圧</string>
+    <string name="label_current">電流</string>
+    <string name="label_resistance">抵抗</string>
+    <string name="label_power">電力</string>
+    <string name="label_system_voltage">系統電圧</string>
+    <string name="label_load_current">負荷電流</string>
+    <string name="label_one_way_distance">片道距離</string>
+    <string name="label_conductor_area">導体断面積</string>
+    <string name="label_max_drop_pct">最大電圧降下率 %</string>
+
+    <!-- Common Messages & Prompts (Batch 1) -->
+    <string name="msg_enter_two_values">任意の2つの値を入力してください</string>
+    <string name="msg_enter_all_values">すべての値を入力してください</string>
+    <string name="msg_enter_valid_inputs">有効な入力値を指定してください</string>
+
+    <!-- Ohm's Law Specific -->
+    <string name="ohms_hero_subtitle">任意の2つの値を入力すると、残りの量が自動計算されます。</string>
+    <string name="ohms_result_title">計算結果</string>
+    <string name="ohms_result_note">V = I × R  •  P = V × I</string>
+    <string name="ohms_reason">オームの法則: V = I × R。誘導された電力公式 P = V²/R および P = I²R は、P = V × I と V = I × R を組み合わせたものです。これらの関係は、純抵抗回路（DC、または力率が1のAC）において成立します。</string>
+    <string name="ohms_formula_explanation">オームの法則は、電気回路における電圧、電流、および抵抗の関係を示しています。</string>
+    <string name="ohms_var_v">Voltage (Volts)</string>
+    <string name="ohms_var_i">Current (Amperes)</string>
+    <string name="ohms_var_r">Resistance (Ohms Ω)</string>
+    <string name="ohms_var_p">Power (Watts)</string>
+    <string name="ohms_ref_title">オームの法則と電力 — リファレンス</string>
+    <string name="ohms_ref_text_1">オームの法則は、2点間の導体を流れる電流が電圧に直接比例することを示しています。広い電圧・電流範囲において多くの物質で成立し、これらの素材から作られた電子部品の抵抗とコンダクタンスは一定に保たれます。</string>
+    <string name="ohms_ref_text_2">オームの法則は、駆動電圧や電流が一定（DC）か時間変動（AC）かにかかわらず、抵抗成分のみを含む回路（コンデンサやインダクタを含まない）において成立します。</string>
+    <string name="ohms_ref_wheel_header">公式ホイール</string>
+    <string name="ohms_ref_text_3">純抵抗回路では、ジュールの法則（P = I²R）とオームの法則を組み合わせることで、電力の各種変形公式が得られます。</string>
+
+    <!-- Voltage Drop Specific -->
+    <string name="voltage_drop_hero_subtitle">Cu &amp; Al、1φ &amp; 3φ。NEC 210.19(A) 参考ノートに準拠。</string>
+    <string name="voltage_drop_status_pass">PASS — 規定目標 3% 以内 (NEC)</string>
+    <string name="voltage_drop_status_warning">WARNING — 合計 5% 以内 (NEC)</string>
+    <string name="voltage_drop_status_error">ALERT — 電圧降下限界 5% 超過</string>
+    <string name="voltage_drop_result_title">推定電圧降下 (動作温度 75°C)</string>
+    <string name="voltage_drop_note_pass">75°C 条件で目標 3% 以内 (NEC)</string>
+    <string name="voltage_drop_note_warning">75°C 条件で合計 5% 以内 (NEC)</string>
+    <string name="voltage_drop_note_error">5% を超過しています — 導体サイズを大きくしてください</string>
+    <string name="voltage_drop_formula_explanation">導体動作温度 75°C における NEC 210.19(A) に基づく電圧降下計算。</string>
+    <string name="voltage_drop_var_i">負荷電流</string>
+    <string name="voltage_drop_var_rho">75°C での抵抗率</string>
+    <string name="voltage_drop_var_k">相数定数</string>
+    <string name="voltage_drop_var_l">距離</string>
+    <string name="voltage_drop_var_a">断面積</string>
+    <string name="voltage_drop_chart_label">電圧降下</string>
+    <string name="voltage_drop_ref_title">リファレンス — 電圧降下とケーブル選定</string>
+    <string name="voltage_drop_ref_text_1">電流が電線を流れる際、抵抗（ACではインピーダンス、DCでは抵抗）に直面します。電圧降下とは、この抵抗によって発生する電位の損失です。過度な電圧降下は、照明のチラツキ、ヒーターの出力低下、モーターの過熱の原因となります。</string>
+    <string name="voltage_drop_ref_highlight">推奨事項: 全負荷時の電圧降下は 5% 未満に抑える必要があります。適切な電線サイズを選択し、延長コードの使用を最小限に抑えることで達成できます。</string>
+    <string name="voltage_drop_ref_causes_header">電圧降下の主な4つの要因:</string>
+    <string name="voltage_drop_ref_cause_1">1. 材質 — 銅 (Cu) はアルミニウム (Al) よりも抵抗率が低く、同じサイズでも電圧降下が少なくなります。</string>
+    <string name="voltage_drop_ref_cause_2">2. 電線サイズ — 導体の太さが大きいほど抵抗は小さくなります。AWGではゲージ数が3下がると断面積が2倍になり、6下がると直径が2倍になります。</string>
+    <string name="voltage_drop_ref_cause_3">3. 距離 — 配線距離が短いほど降下は小さくなります。長距離配線（離れ家、井戸ポンプなど）では降下が顕著になります。</string>
+    <string name="voltage_drop_ref_cause_4">4. 電流 — 負荷電流が大きくなると、電圧降下も比例して増加します (Vd ∝ I)。</string>
+    <string name="voltage_drop_ref_ampacity_notes">許容電流の要因: 束ね配線は発熱を引き起こし、許容電流を低下させて電圧降下を増大させます。周囲温度も許容電流に影響を与えます (NEC Table 310.15(B)(1))。ケーブルの選定では、最悪の条件下でも過熱することのない十分な許容電流を確保し、NEC 250 に従った適切な故障保護用接地を提供する必要があります。</string>
+    <string name="voltage_drop_ref_awg_notes">代表的な AWG サイズ: 18 AWG (0.82 mm²)、16 (1.3)、14 (2.1)、12 (3.3)、10 (5.3)、8 (8.4)、6 (13.3)、4 (21.2)、3 (26.7)、2 (33.6)、1 (42.4)、1/0 (53.5)、2/0 (67.4)、3/0 (85.0)、4/0 (107.2)。AWG 番号が大きいほど電線は細くなります。</string>
+
+    <!-- Power Calculator Specific -->
+    <string name="power_hero_subtitle">力率 1、1φ &amp; 3φ。W、kW、BTU/h、HP 間の換算もサポート。</string>
+    <string name="power_result_title">計算値</string>
+    <string name="power_formula_explanation">力率 1 における %1$s 回路の電力計算。</string>
+    <string name="power_var_p">Power (Watts)</string>
+    <string name="power_var_v">Voltage (Volts)</string>
+    <string name="power_var_i">Current (Amperes)</string>
+    <string name="power_var_k">相数係数 (1φ は 1、3φ は √3)</string>
+    <string name="power_ref_title">リファレンス — 電気単位と家電機器の電力</string>
+    <string name="power_ref_intro">電力とはエネルギー移動の速度です。1 W = 毎秒 1 J。電力量 (E) と電力 (P) は時間を通じて関係します: E = P × t。キロワット時 (kWh) は消費電力量を表し、電気料金の計算基準となります。</string>
+    <string name="power_ref_conversions_header">単位換算:</string>
+    <string name="power_ref_appliances_header">一般的な家電製品の消費電力目安:</string>
+
+    <!-- Wire Size Specific -->
+    <string name="wire_size_hero_subtitle">電圧降下に基づく最小導体断面積（CSA）の計算。</string>
+    <string name="wire_size_status_error">ALERT — 負荷が導体の許容電流を超えています</string>
+    <string name="wire_size_status_warning">WARNING — 電圧降下が目標値 %1$s%% を超えています</string>
+    <string name="wire_size_status_pass">PASS — 許容電流および電圧降下目標をクリア</string>
+    <string name="wire_size_result_title">推奨導体サイズ</string>
+    <string name="wire_size_var_k">相数係数 (1φ は 2、3φ は √3)</string>
+    <string name="wire_size_var_rho">抵抗率 (%1$s Ω·mm²/m)</string>
+    <string name="wire_size_var_i">電流 (%1$s A)</string>
+    <string name="wire_size_var_l">距離 (%1$s m)</string>
+    <string name="wire_size_var_vd">許容電圧降下 (%1$s V)</string>
+    <string name="wire_size_formula_explanation">許容電圧降下に基づく必要最小導体断面積 (CSA) の計算公式。</string>
+
+    <!-- Motor FLA Specific -->
+    <string name="motor_hero_subtitle">全負荷電流 (FLA) および HP/kW 変換。</string>
+    <string name="motor_label_power">モーター出力</string>
+    <string name="motor_label_efficiency">効率</string>
+    <string name="motor_label_pf">力率</string>
+    <string name="motor_result_title">全負荷電流と定格</string>
+    <string name="motor_formula_explanation">NEC Chapter 430 に基づく %1$s 交流モーターの全負荷電流 (FLC) 計算。</string>
+    <string name="motor_var_p">Power (Watts)</string>
+    <string name="motor_var_v">Voltage (Volts)</string>
+    <string name="motor_var_eff">Efficiency (η)</string>
+    <string name="motor_var_pf">Power factor (PF)</string>
+    <string name="motor_var_k">相数係数 (1φ は 1、3φ は √3)</string>
+
+    <!-- EV Charger Specific -->
+    <string name="ev_charger_hero_subtitle">EVSE 負荷、エネルギー、充電時間。NEC 625.42 準拠。</string>
+    <string name="ev_charger_label_rating">充電器定格</string>
+    <string name="ev_charger_label_supply_voltage">電源電圧</string>
+    <string name="ev_charger_label_charge_time">充電時間</string>
+    <string name="ev_charger_label_battery_capacity">バッテリー容量</string>
+    <string name="ev_charger_result_title">充電電力</string>
+    <string name="ev_charger_reason_default">NEC 625.42 では、EVSE を連続負荷として扱うことが求められています (125% 定格補正)。</string>
+    <string name="ev_charger_formula_explanation">NEC 625.42 に基づく EVSE 連続負荷電力および充電時間の計算。</string>
+    <string name="ev_charger_var_p">Power (kW)</string>
+    <string name="ev_charger_var_v">Voltage (Volts)</string>
+    <string name="ev_charger_var_i">Current (Amperes)</string>
+    <string name="ev_charger_var_k">相数係数 (1φ は 1、3φ は √3)</string>
+
+    <!-- Solar PV Specific -->
+    <string name="solar_pv_hero_subtitle">NEC 690.7 &amp; 690.8 に基づくアレイサイズ計算。</string>
+    <string name="solar_pv_label_panel_wattage">パネル出力</string>
+    <string name="solar_pv_label_num_panels">パネル枚数</string>
+    <string name="solar_pv_label_voc">Voc (開放電圧)</string>
+    <string name="solar_pv_label_vmp">Vmp (最大出力動作電圧)</string>
+    <string name="solar_pv_label_inverter_v">パワコン最大入力電圧 V</string>
+    <string name="solar_pv_label_voc_temp">Voc 温度係数</string>
+    <string name="solar_pv_label_min_temp">最低周囲温度</string>
+    <string name="solar_pv_result_title">アレイ容量および電圧</string>
+    <string name="solar_pv_reason_default">NEC 690.7 では最低温度に応じた電圧補正が規定されています。NEC 690.8 では 125% の連続電流定格が要求されます。</string>
+    <string name="solar_pv_formula_explanation">NEC 690.7 温度補正ガイドラインに基づく太陽光ストリングおよびアレイのサイズ計算。</string>
+    <string name="solar_pv_var_ptotal">アレイ総出力</string>
+    <string name="solar_pv_var_voc_max">温度補正後の最大 Voc</string>
+    <string name="solar_pv_var_n">パネル枚数</string>
+    <string name="solar_pv_var_beta">温度係数</string>
+
+    <!-- Cable Tray Specific -->
+    <string name="cable_tray_hero_subtitle">NEC 392.22 に基づくケーブルラック占有率。</string>
+    <string name="cable_tray_label_width">ラック幅</string>
+    <string name="cable_tray_label_depth">ラック深さ</string>
+    <string name="cable_tray_label_num_cables">ケーブル条数</string>
+    <string name="cable_tray_label_diameter">ケーブル外径</string>
+    <string name="cable_tray_status_pass">PASS — NEC 規定制限内</string>
+    <string name="cable_tray_status_error">ALERT — 占有率 50% 制限を超過</string>
+    <string name="cable_tray_result_title">ケーブルラック占有率</string>
+    <string name="cable_tray_formula_explanation">NEC 392.22 に基づくケーブルラック占有率の計算公式。</string>
+    <string name="cable_tray_var_n">ケーブル本数</string>
+    <string name="cable_tray_var_r">ケーブル半径 (mm)</string>
+    <string name="cable_tray_var_w">ラック幅 (mm)</string>
+    <string name="cable_tray_var_d">ラック深さ (mm)</string>
+
+    <!-- Conduit Fill Specific -->
+    <string name="conduit_fill_hero_subtitle">NEC Chapter 9 — 電線管と電線断面積占有率。</string>
+    <string name="conduit_fill_label_type">電線管の種類</string>
+    <string name="conduit_fill_label_insulation">電線被覆・絶縁体</string>
+    <string name="conduit_fill_label_trade_size">呼び径 (Trade size)</string>
+    <string name="conduit_fill_label_conductors">電線本数</string>
+    <string name="conduit_fill_label_conductor_size">電線サイズ</string>
+    <string name="conduit_fill_status_pass">PASS — NEC 規定制限内</string>
+    <string name="conduit_fill_status_error">ALERT — 電線管が過充填されています</string>
+    <string name="conduit_fill_result_title">電線管占有率</string>
+
+    <!-- Transformer Sizing Specific -->
+    <string name="transformer_hero_subtitle">kVA 選定、一次/二次電流、短絡電流。</string>
+    <string name="transformer_label_kva">kVA 定格容量</string>
+    <string name="transformer_label_pri_v">一次電圧</string>
+    <string name="transformer_label_sec_v">二次電圧</string>
+    <string name="transformer_label_impedance">インピーダンス</string>
+    <string name="transformer_result_title">%1$s 変圧器定格</string>
+    <string name="transformer_formula_explanation">NEC 450.3 に基づく変圧器一次/二次全負荷電流および推定短絡電流の計算公式。</string>
+
+    <!-- Grounding &amp; Bonding Specific -->
+    <string name="grounding_hero_subtitle">GEC (NEC 250.66 準拠)、EGC (NEC 250.122 準拠)。</string>
+    <string name="grounding_label_service_rating">引込設備定格</string>
+    <string name="grounding_label_ocpd_rating">OCPD 定格</string>
+    <string name="grounding_gec_title">接地極導線 (GEC)</string>
+    <string name="grounding_egc_title">機器接地導線 (EGC)</string>
+    <string name="grounding_gec_reason">NEC 250.66: 接地極導線 (GEC) は最大の引込線導体サイズに基づいて選定されます。</string>
+    <string name="grounding_egc_reason">NEC 250.122: 機器接地導線 (EGC) は過電流保護装置の定格に基づいて選定されます。</string>
+
+    <!-- Short-Circuit Current Specific -->
+    <string name="short_circuit_hero_subtitle">NEC 110.24 に基づく推定故障・短絡電流。</string>
+    <string name="short_circuit_label_transformer_kva">変圧器 kVA</string>
+    <string name="short_circuit_label_secondary_v">二次 V</string>
+    <string name="short_circuit_label_impedance">インピーダンス</string>
+    <string name="short_circuit_label_distance">分電盤までの距離</string>
+    <string name="short_circuit_xfmr_title">変圧器端子での短絡電流</string>
+    <string name="short_circuit_panel_title">主分電盤での推定短絡電流</string>
+    <string name="short_circuit_xfmr_reason">NEC 110.24 では、現場の引込設備に推定短絡電流を明瞭かつ耐久性のあるラベルで表示することが義務付けられています。</string>
+    <string name="short_circuit_panel_reason">導体インピーダンスを考慮したポイント・ツー・ポイント短絡電流計算。</string>
+    <string name="short_circuit_formula_explanation">NEC 110.24 に基づくポイント・ツー・ポイント推定短絡電流計算公式。</string>
+    <string name="short_circuit_var_xfmr">変圧器位置での短絡電流</string>
+    <string name="short_circuit_var_flc">二次全負荷電流 (FLC)</string>
+    <string name="short_circuit_var_imp">変圧器インピーダンス</string>
+
+    <!-- Service Load Specific -->
+    <string name="service_load_hero_subtitle">住宅用 NEC 220.82 選択計算方式。</string>
+    <string name="service_load_label_living_area">居住エリア床面積</string>
+    <string name="service_load_label_small_appliance">小形家電用2回路 (3,000 VA)</string>
+    <string name="service_load_label_laundry">洗濯用回路 (1,500 VA)</string>
+    <string name="service_load_label_range">レンジ / オーブン</string>
+    <string name="service_load_label_dryer">衣類乾燥機</string>
+    <string name="service_load_label_ac">セントラル A/C</string>
+    <string name="service_load_label_ac_size">A/C 容量</string>
+    <string name="service_load_label_heat">電気暖房</string>
+    <string name="service_load_label_heat_size">暖房容量</string>
+    <string name="service_load_result_title">最小引込容量定格</string>
+    <string name="service_load_reason">住宅向け NEC 220.82 選択計算。全般照明 3 VA/sq ft、3,000 VA 超過分には 35% の需要率を適用。HVAC は NEC 220.60 に従い暖房または冷房の大きい方で計算します。</string>
+
+    <!-- PFC Specific -->
+    <string name="pfc_hero_subtitle">NEC 460 に基づく必要コンデンサバンク容量。</string>
+    <string name="pfc_label_load_power">負荷電力</string>
+    <string name="pfc_label_current_pf">現在の PF</string>
+    <string name="pfc_label_target_pf">目標 PF</string>
+    <string name="pfc_result_title">必要進相容量</string>
+    <string name="pfc_reason_default">力率改善により無効電流を削減し、電力損失を軽減して電力会社の力率割引適用・違約金回避が可能です。標準コンデンサバンクは規格サイズで提供されます。</string>
+
+    <!-- NEC Reference Specific -->
+    <string name="nec_reference_hero_subtitle">現場で使用される一般的な規格参照テーブル。</string>
+    <string name="nec_reference_header_tables">CODE REFERENCE TABLES</string>
+    <string name="nec_reference_card_310_16">NEC 310.16 — Conductor Ampacities (75°C Column)</string>
+    <string name="nec_reference_card_250_66">NEC 250.66 — Grounding Electrode Conductor (GEC - Cu)</string>
+    <string name="nec_reference_card_250_122">NEC 250.122 — Equipment Grounding Conductor (EGC - Cu)</string>
+    <string name="nec_reference_card_430_250">NEC 430.250 — 3φ Motor FLC (460V)</string>
+
+    <!-- Capacitor &amp; Reactance Specific -->
+    <string name="capacitor_hero_subtitle">リアクタンスおよび直列/並列の計算</string>
+    <string name="capacitor_mode_reactance">リアクタンス Xc</string>
+    <string name="capacitor_mode_series_parallel">直列 / 並列</string>
+    <string name="capacitor_label_capacitance">静電容量</string>
+    <string name="capacitor_label_frequency">周波数</string>
+    <string name="capacitor_label_cap_a">コンデンサ A</string>
+    <string name="capacitor_label_cap_b">コンデンサ B</string>
+    <string name="capacitor_mode_series">直列</string>
+    <string name="capacitor_mode_parallel">並列</string>
+    <string name="capacitor_warn_cap_gt_zero">静電容量は 0 より大きい値を指定してください</string>
+    <string name="capacitor_warn_freq_gt_zero">周波数は 0 より大きい値を指定してください</string>
+    <string name="capacitor_warn_cap_a_gt_zero">コンデンサ A は 0 より大きい値を指定してください</string>
+    <string name="capacitor_warn_cap_b_gt_zero">コンデンサ B は 0 より大きい値を指定してください</string>
+    <string name="capacitor_result_reactance">容量性リアクタンス</string>
+    <string name="capacitor_result_eq_series">合成容量 (直列)</string>
+    <string name="capacitor_result_eq_parallel">合成容量 (並列)</string>
+    <string name="capacitor_reason_reactance">容量性リアクタンスは、周波数または静電容量が増加するにつれて減少します。</string>
+    <string name="capacitor_reason_series">直列接続では、Ceq = (C1 × C2) / (C1 + C2) となります。</string>
+    <string name="capacitor_reason_parallel">並列接続では、Ceq = C1 + C2 となります。</string>
+    <string name="capacitor_formula_explanation_reactance">容量性リアクタンスは周波数や静電容量が大きくなるほど減少します。直流 (f = 0) では、コンデンサは開放回路 (Xc ∞) として機能します。高周波では短絡状態に近づきます。</string>
+    <string name="capacitor_formula_explanation_series">直列接続の場合、合成静電容量は常に最も小さいコンデンサの容量よりも小さくなります。</string>
+    <string name="capacitor_formula_explanation_parallel">並列接続の場合、有効極板面積が増加するため、各静電容量がそのまま加算されます。</string>
+
+    <!-- Fuse Rating Specific -->
+    <string name="fuse_hero_subtitle">負荷に応じた適切なヒューズサイズの推薦</string>
+    <string name="fuse_label_load_current">負荷電流</string>
+    <string name="fuse_unit_amps">A (Amps)</string>
+    <string name="fuse_unit_milliamps">mA (Milliamps)</string>
+    <string name="fuse_label_load_type">負荷の種類</string>
+    <string name="fuse_warn_undersized">警告: ヒューズ容量が不足しています — 負荷 (%1$s A) がヒューズ定格 (%2$s A) を超えています</string>
+    <string name="fuse_warn_oversized">警告: ヒューズ容量が過大である可能性があります (負荷の %1$s%%) — より適切な定格の検討をお勧めします</string>
+    <string name="fuse_result_recommended">推奨ヒューズサイズ</string>
+    <string name="fuse_result_next_higher">1ランク上の標準ヒューズサイズ</string>
+    <string name="fuse_note_next_higher">代替となる上位の標準定格</string>
+    <string name="fuse_result_safety_margin">安全マージン</string>
+    <string name="fuse_reason_recommended">負荷電流および始動時突入電流倍率を考慮して選定された標準ヒューズ定格。</string>
+    <string name="fuse_formula_explanation">NEC では連続負荷に対し 125% のヒューズ定格を推奨しています。モーター負荷では始動電流のため最大 175% が必要な場合があります。計算された最小定格以上の標準ヒューズサイズを選択してください。</string>
+    <string name="fuse_type_continuous">連続負荷 (125%)</string>
+    <string name="fuse_type_motor_starting">モーター始動 (150%)</string>
+    <string name="fuse_type_lighting">照明負荷 (125%)</string>
+    <string name="fuse_type_electronics">電子機器 (110%)</string>
+    <string name="fuse_type_motor_heavy">モーター重負荷 (175%)</string>
+    <string name="fuse_type_transformer">変圧器突入電流 (125%)</string>
+    <string name="fuse_type_control">制御回路 (150%)</string>
+
+    <!-- LED Resistor Specific -->
+    <string name="led_resistor_hero_subtitle">LED 制限抵抗値および必要最小ワット数の計算</string>
+    <string name="led_resistor_label_supply">電源電圧</string>
+    <string name="led_resistor_label_fwd">LED 順方向 V</string>
+    <string name="led_resistor_label_current">目標 LED 電流</string>
+    <string name="led_resistor_label_series">直列接続の LED 数</string>
+    <string name="led_resistor_warn_supply_gt_fwd">電源電圧は LED の順方向電圧よりも大きい必要があります</string>
+    <string name="led_resistor_warn_current_gt_100ma">電流が 100 mA を超えています — LED 定格を確認してください</string>
+    <string name="led_resistor_warn_resistance_lt_10">抵抗値が非常に小さくなっています — 配線および LED 構成を確認してください</string>
+    <string name="led_resistor_result_resistance">必要抵抗値</string>
+    <string name="led_resistor_result_power">消費電力</string>
+    <string name="led_resistor_result_circuit_current">回路電流</string>
+    <string name="led_resistor_result_efficiency">効率</string>
+    <string name="led_resistor_result_vr">Vr (抵抗器)</string>
+    <string name="led_resistor_result_vleds">VLEDs (合計)</string>
+    <string name="led_resistor_reason_resistance">LED の順方向電流を制限するための最小計算抵抗値。</string>
+    <string name="led_resistor_reason_power">実際の消費電力よりも余裕のあるワット数の抵抗器を選択してください。</string>
+    <string name="led_resistor_formula_explanation">抵抗器は LED を流れる電流を制限します。信頼性を確保するため、常に計算された消費電力より上位の標準抵抗器定格ワット数を選択してください。</string>
+
+    <!-- Resistor Color Specific -->
+    <string name="resistor_color_hero_subtitle">4帯、5帯、6帯の抵抗カラーコードを解読</string>
+    <string name="resistor_color_header_select">SELECT BANDS &amp; COLORS</string>
+    <string name="resistor_color_label_band1">第1帯</string>
+    <string name="resistor_color_label_band2">第2帯</string>
+    <string name="resistor_color_label_band3">第3帯</string>
+    <string name="resistor_color_label_multiplier">倍率</string>
+    <string name="resistor_color_label_tolerance">許容誤差</string>
+    <string name="resistor_color_label_temp_coeff">温度係数</string>
+    <string name="resistor_color_result_title">抵抗値</string>
+    <string name="resistor_color_label_min">最小</string>
+    <string name="resistor_color_label_max">最大</string>
+    <string name="resistor_color_formula_explanation">抵抗カラーコードは各色が数値や乗数を表す標準規格です。最初の帯が有効数字を示し、次に乗数、許容誤差が続きます。乗数と誤差帯の間の広めの間隔が読み取り方向を示します。6帯抵抗では温度係数帯が加わります。</string>
+
+    <!-- Resistor Color Names (User-Visible Labels) -->
+    <string name="color_none">なし</string>
+    <string name="color_pink">ピンク</string>
+    <string name="color_silver">銀</string>
+    <string name="color_gold">金</string>
+    <string name="color_black">黒</string>
+    <string name="color_brown">茶</string>
+    <string name="color_red">赤</string>
+    <string name="color_orange">橙</string>
+    <string name="color_yellow">黄</string>
+    <string name="color_green">緑</string>
+    <string name="color_blue">青</string>
+    <string name="color_violet">紫</string>
+    <string name="color_grey">灰</string>
+    <string name="color_white">白</string>
+
+    <!-- Unit Converter Specific -->
+    <string name="unit_converter_header_select_units">SELECT CATEGORY &amp; UNITS</string>
+    <string name="unit_converter_label_value">数値</string>
+    <string name="unit_converter_msg_enter_value">変換する数値を入力してください</string>
+    <string name="unit_converter_result_title">変換結果</string>
+
+    <!-- Dynamic Formatters: Ohm's Law -->
+    <string name="ohms_result_format_rp">R: %1$s Ω  •  P: %2$s W</string>
+    <string name="ohms_result_format_ip">I: %1$s A  •  P: %2$s W</string>
+    <string name="ohms_result_format_vp">V: %1$s V  •  P: %2$s W</string>
+
+    <!-- Dynamic Formatters: Voltage Drop -->
+    <string name="voltage_drop_formula_step">Vd = %1$s × %2$s × %3$s × %4$s ÷ %5$s = %6$s V</string>
+    <string name="voltage_drop_result_val">%1$s V (%2$s%%)</string>
+    <string name="voltage_drop_reason_pass">✓ NEC 210.19(A) 参考ノート: Vd %1$s%% ≤3%% 目標。75°C 条件で %3$s V、%4$s mm² %5$s %6$s、Vd = %2$s V。</string>
+    <string name="voltage_drop_reason_warn">⚠️ Vd %1$s%% は 3%% (幹線) を超えていますが、5%% (幹線+分岐) の範囲内です。NEC 210.19(A) 参考ノート。</string>
+    <string name="voltage_drop_reason_err">⚠️ Vd %1$s%% は推奨される合計限界 5%% を超えています。電線サイズを大きくするか距離を短縮してください。</string>
+
+    <!-- Dynamic Formatters: Power -->
+    <string name="power_result_w">%1$s W</string>
+    <string name="power_result_a">%1$s A</string>
+    <string name="power_result_v">%1$s V</string>
+    <string name="power_reason_format">力率 1 における %1$s の電力公式。リアクティブ負荷の場合は力率 (PF) を乗算してください。</string>
+    <string name="power_ref_usage_format">入力値: %1$s W を 1 日 1 時間使用した場合 = %2$s kWh/日、%3$s kWh/月。</string>
+
+    <!-- Dynamic Formatters: Wire Size -->
+    <string name="wire_size_result_min">最小必要断面積: %1$s mm²</string>
+    <string name="wire_size_result_rec">推奨: %1$s mm² %2$s · 推定電圧降下: %3$s V (%4$s%%)</string>
+    <string name="wire_size_formula_step">A = k × ρ × I × L ÷ Vd\nA = %1$s × %2$s × %3$s × %4$s ÷ %5$s = %6$s mm²</string>
+    <string name="wire_size_reason_nec">NEC 310.16 75°C: %1$s mm² %2$s = %3$s A\n</string>
+    <string name="wire_size_reason_cont">連続負荷 (125%%): %1$s A。30°C での低減後許容電流: %2$s A。\n</string>
+    <string name="wire_size_reason_overloaded">⚠️ 負荷が許容電流を超えています！ 導体サイズを大きくしてください。\n</string>
+    <string name="wire_size_reason_sf">✓ 許容電流は十分です (安全係数: %1$s倍)。\n</string>
+    <string name="wire_size_reason_vd">NEC 210.19(A) 参考ノート: 電圧降下目標 ≤%1$s%%。実績: %2$s%%。</string>
+    <string name="wire_size_reason_larger"> より太い導体の検討を推奨します。</string>
+
+    <!-- Dynamic Formatters: Motor FLA -->
+    <string name="motor_result_flc_val">FLC: %1$s A\n%2$s kW / %3$s HP</string>
+    <string name="motor_reason_format">%1$s モーターの全負荷電流。NEC Table 430.248 (1φ) / 430.250 (3φ) に標準 FLC 値が規定されています。NEC 430.22 に従い分岐電線は常に FLC の 125%% でサイズ選定してください。</string>
+
+    <!-- Dynamic Formatters: EV Charger -->
+    <string name="ev_charger_result_kw">%1$s kW</string>
+    <string name="ev_charger_detail_kwh">%1$s kWh/セッション</string>
+    <string name="ev_charger_detail_hrs">満充電まで %1$s 時間</string>
+    <string name="ev_charger_detail_breaker">ブレーカー: %1$s A (125%%)</string>
+    <string name="ev_charger_reason_breaker">NEC 625.42: EVSE は連続負荷です。分岐回路 = %1$s A (%2$s A の 125%%)。標準ブレーカー定格: 1ランク上の %3$s A。</string>
+
+    <!-- Dynamic Formatters: Solar PV -->
+    <string name="solar_pv_result_kw">%1$s kW</string>
+    <string name="solar_pv_nec6908_min">NEC 690.8 最小導体許容電流: %1$s A @ 125%%</string>
+    <string name="solar_pv_detail_voc">最大 Voc: %1$s V</string>
+    <string name="solar_pv_reason_voc">NEC 690.7: 最大 Voc = %1$s V。 </string>
+    <string name="solar_pv_reason_exceeds_600">⚠️ 一般的な 600V 制限を超えています。</string>
+    <string name="solar_pv_reason_within_600">✓ 600V 制限内です。</string>
+
+    <!-- Dynamic Formatters: Cable Tray -->
+    <string name="cable_tray_result_fill">占有率 %1$s%%</string>
+    <string name="cable_tray_detail_carea">ケーブル断面積: %1$s cm²</string>
+    <string name="cable_tray_detail_tarea">ラック断面積: %1$s cm²</string>
+
+    <!-- Dynamic Formatters: Conduit Fill -->
+    <string name="conduit_fill_reason_nec">NEC Ch. 9 Table 1: %1$s。電線断面積: %2$s in²、電線管断面積: %3$s in²。</string>
+    <string name="conduit_fill_result_val">%1$s%%</string>
+    <string name="conduit_fill_limit_val">上限: %1$s%%</string>
+
+    <!-- Dynamic Formatters: Transformer Sizing -->
+    <string name="transformer_result_val">一次: %1$s A  /  二次: %2$s A</string>
+    <string name="transformer_detail_val">二次: %1$s A  •  短絡電流: %2$s A @ %3$s%% Z</string>
+    <string name="transformer_step_ipri">I_pri = kVA × 1000 ÷ (V_pri × k)\nI_pri = %1$s × 1000 ÷ (%2$s × %3$s) = %4$s A</string>
+
+    <!-- Dynamic Formatters: Grounding &amp; Bonding -->
+    <string name="grounding_result_gec">GEC サイズ: %1$s</string>
+    <string name="grounding_note_service">引込線サイズ (%1$s A) に基づく</string>
+    <string name="grounding_result_egc">EGC サイズ: %1$s</string>
+    <string name="grounding_note_ocpd">主 OCPD 定格 (%1$s A) に基づく</string>
+
+    <!-- Dynamic Formatters: Short-Circuit Current -->
+    <string name="short_circuit_xfmr_val">%1$s A</string>
+    <string name="short_circuit_sec_flc_note">二次 FLC: %1$s A @ %2$s%% Z</string>
+    <string name="short_circuit_panel_val">%1$s A</string>
+    <string name="short_circuit_feeder_dist_note">幹線距離: %1$s ft</string>
+    <string name="short_circuit_step_xfmr">I_sc_xfmr = %1$s A</string>
+    <string name="short_circuit_step_panel">I_sc_panel = %1$s A</string>
+
+    <!-- Dynamic Formatters: Dwelling Service Load -->
+    <string name="service_load_result_val">%1$s kVA / %2$s</string>
+    <string name="service_load_detail_val">全般: %1$s VA  •  レンジ: %2$s VA  •  乾燥機: %3$s VA  •  HVAC: %4$s VA</string>
+
+    <!-- Dynamic Formatters: Power Factor Correction (PFC) -->
+    <string name="pfc_result_val">%1$s kVAR</string>
+    <string name="pfc_detail_bank">標準容量バンク: %1$s kVAR</string>
+    <string name="pfc_detail_flc">改善後 FLC: %1$s A</string>
+    <string name="pfc_detail_pf">PF: %1$s → %2$s</string>
+    <string name="pfc_step_qc">Qc = P × (tan(φ₁) - tan(φ₂))\nQc = %1$s × (tan(%2$s) - tan(%3$s)) = %4$s kVAR</string>
+    <string name="pfc_reason_nec">NEC 460: 力率改善用コンデンサ。必要量: %1$s kVAR。標準バンク容量: %2$s kVAR (最も近い標準規格)。力率が %3$s から %4$s に改善。設置前に高調波含有量を確認してください — THD &gt; 5%% の場合は直列リアクトル (デチューニングリアクトル) を追加してください。</string>
+
+    <!-- Dynamic Formatters: Capacitance &amp; Reactance -->
+    <string name="capacitor_result_xc_val">%1$s Ω</string>
+    <string name="capacitor_note_detail">C1 = %1$s  •  C2 = %2$s</string>
+    <string name="capacitor_var_xc_val">容量性リアクタンス (%1$s)</string>
+    <string name="capacitor_var_f_val">周波数 (%1$s Hz)</string>
+    <string name="capacitor_var_c_val">静電容量 (%1$s)</string>
+    <string name="capacitor_step_xc_1">Xc = 1 / (2 × π × %1$s × %2$s)</string>
+    <string name="capacitor_step_xc_2">Xc = 1 / %1$s</string>
+    <string name="capacitor_var_ca_val">コンデンサ A (%1$s)</string>
+    <string name="capacitor_var_cb_val">コンデンサ B (%1$s)</string>
+    <string name="capacitor_var_ceq_val">合成静電容量 (%1$s)</string>
+    <string name="capacitor_step_ceq_1">Ceq = (%1$s × %2$s) / (%3$s + %4$s)</string>
+    <string name="capacitor_step_ceq_2">Ceq = %1$s / %2$s</string>
+    <string name="capacitor_step_par_1">Ceq = %1$s + %2$s</string>
+
+    <!-- Dynamic Formatters: Fuse Rating -->
+    <string name="fuse_result_recommended_val">%1$s A</string>
+    <string name="fuse_note_recommended">%1$s  •  最小必要値: %2$s A</string>
+    <string name="fuse_result_next_higher_val">%1$s A</string>
+    <string name="fuse_result_safety_margin_val">%1$s%%</string>
+    <string name="fuse_note_safety_margin">ヒューズ定格は実際の負荷電流の %1$s%% です</string>
+    <string name="fuse_var_load_val">負荷電流 (%1$s A)</string>
+    <string name="fuse_var_factor_val">%1$s 係数: %2$s</string>
+    <string name="fuse_var_selected_val">選択された標準ヒューズ (%1$s A)</string>
+    <string name="fuse_step_min_amps">%1$s × %2$s = %3$s A</string>
+    <string name="fuse_step_select_std">%1$s A 以上の標準ヒューズを選択</string>
+    <string name="fuse_step_recommended">推奨: %1$s A</string>
+    <string name="fuse_step_alternative">代替値: %1$s A</string>
+
+    <!-- Dynamic Formatters: LED Resistor -->
+    <string name="led_resistor_step_calc">R = (%1$s − %2$s×%3$s) ÷ %4$s</string>
+    <string name="led_resistor_step_res">R = %1$s ÷ %2$s = %3$s Ω</string>
+    <string name="led_resistor_step_curr">I = %1$s ÷ %2$s = %3$s A</string>
+    <string name="led_resistor_step_power">P = %1$s² × %2$s = %3$s W</string>
+    <string name="led_resistor_result_r_val">%1$s Ω</string>
+    <string name="led_resistor_note_e12">最も近い E12 系列: %1$s</string>
+    <string name="led_resistor_result_p_val">%1$s W</string>
+    <string name="led_resistor_note_wattage">推奨定格ワット数: %1$s W</string>
+    <string name="led_resistor_result_eff_val">%1$s%%</string>
+    <string name="led_resistor_result_vr_val">%1$s V</string>
+    <string name="led_resistor_result_vleds_val">%1$s V</string>
+    <string name="led_resistor_var_vs_val">電源電圧 (%1$s V)</string>
+    <string name="led_resistor_var_vf_val">LED 順方向電圧 (%1$s V)</string>
+    <string name="led_resistor_var_n_val">直列 LED 数 (%1$d)</string>
+    <string name="led_resistor_var_i_val">目標電流 (%1$s A)</string>
+    <string name="led_resistor_canvas_supply">%1$sV</string>
+    <string name="led_resistor_canvas_vf">%1$sV  ×%2$d</string>
+    <string name="led_resistor_canvas_current">%1$s →</string>
+
+    <!-- Dynamic Formatters: Resistor Color Decoder -->
+    <string name="resistor_color_notation">%1$s ±%2$s%%</string>
+    <string name="resistor_color_band_digit">%1$s(%2$d)</string>
+    <string name="resistor_color_step_digits">数字帯: %1$s</string>
+    <string name="resistor_color_step_mult">倍率: %1$s (×10^%2$d)</string>
+    <string name="resistor_color_step_tol">許容誤差: ±%1$s%% (%2$s)</string>
+    <string name="resistor_color_step_calc">抵抗値 = %1$s × 10^%2$d = %3$s Ω</string>
+    <string name="resistor_color_step_rounded">丸め処理後: %1$s</string>
+    <string name="resistor_color_step_range">範囲: %1$s – %2$s</string>
+    <string name="resistor_color_step_tc">温度係数: %1$d ppm/K (%2$s)</string>
+    <string name="resistor_color_note_detail">許容誤差: ±%1$s%%  •  範囲: %2$s – %3$s</string>
+    <string name="resistor_color_reason_notation">標準表記: %1$s</string>
+    <string name="resistor_color_card_tol">±%1$s%%</string>
+    <string name="resistor_color_card_tc">温度係数: %1$d ppm/K</string>
+    <string name="resistor_color_var_d1">第1数字 (%1$s = %2$d)</string>
+    <string name="resistor_color_var_d2">第2数字 (%1$s = %2$d)</string>
+    <string name="resistor_color_var_d3">第3数字 (%1$s = %2$d)</string>
+    <string name="resistor_color_var_m">乗数/倍率 (%1$s = 10^%2$d)</string>
+    <string name="resistor_color_var_t">許容誤差 (±%1$s%%)</string>
+
+    <!-- Dynamic Formatters: Unit Converter -->
+    <string name="unit_converter_result_val">%1$s %2$s = %3$s %4$s</string>
+
+    <!-- Central Plurals (PLU-1 to PLU-7) -->
+    <plurals name="plurals_resistor_band_count">
+        <item quantity="other">%1$d 帯</item>
+    </plurals>
+
+    <plurals name="plurals_led_count">
+        <item quantity="other">%1$d 個の LED</item>
+    </plurals>
+
+    <plurals name="plurals_solar_panel_count">
+        <item quantity="other">%1$d 枚のパネル</item>
+    </plurals>
+
+    <plurals name="plurals_solar_string_count">
+        <item quantity="other">%1$d ストリング</item>
+    </plurals>
+
+    <plurals name="plurals_cable_count">
+        <item quantity="other">%1$d 条のケーブル</item>
+    </plurals>
+
+    <plurals name="plurals_conductor_count">
+        <item quantity="other">%1$d 本の電線</item>
+    </plurals>
+
+    <plurals name="plurals_search_results">
+        <item quantity="other">%1$d 件の結果</item>
+    </plurals>
+
+    <!-- Dynamic Accessibility Descriptors (ACC-01 to ACC-12) -->
+    <string name="cd_gauge_arc_val">%1$s %2$s</string>
+    <string name="cd_fill_bar_val">%2$s 中 %1$s</string>
+    <string name="cd_chart_axis_val">%1$s パーセント</string>
+
+    <string name="cd_ohms_result">オームの法則の計算結果: %1$s</string>
+    <string name="cd_vd_result">電圧降下の計算結果: %1$s ボルト、%2$s パーセント</string>
+    <string name="cd_power_result">電力の計算結果: %1$s</string>
+    <string name="cd_wire_size_result">電線サイズの計算結果: %1$s</string>
+    <string name="cd_motor_result">モーター FLC の計算結果: %1$s</string>
+    <string name="cd_ev_result">EV 充電器電力の計算結果: %1$s</string>
+    <string name="cd_solar_result">太陽光アレイ電力の計算結果: %1$s</string>
+    <string name="cd_tray_result">ケーブルラック占有率の計算結果: %1$s</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_slide1_title">あなたの電気工学ツールキット</string>
+    <string name="onboarding_slide1_subtitle">プロフェッショナルな電気計算を、いつでも手軽に。</string>
+    <string name="onboarding_slide2_title">確かな計算を、スピーディーに</string>
+    <string name="onboarding_slide2_subtitle">電圧降下、電線サイズ、電力、モーターなどの計算を素早く解決します。</string>
+    <string name="onboarding_slide3_title">すべてをひとつの場所に</string>
+    <string name="onboarding_slide3_subtitle">基本ツール、配電、負荷計算、ツール群をシンプルに集約。</string>
+    <string name="onboarding_slide4_title">準備はできましたか？</string>
+    <string name="onboarding_slide4_subtitle">日々の計算のために設計された強力な電気計算ツールを活用しましょう。</string>
+    <string name="action_skip">スキップ</string>
+    <string name="action_next">次へ</string>
+    <string name="action_get_started">今すぐ始める</string>
+    <string name="onboarding_page_indicator">%2$d ページ中 %1$d ページ</string>
+</resources>

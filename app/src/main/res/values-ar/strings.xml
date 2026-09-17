@@ -3,11 +3,17 @@
     <!-- App Metadata -->
     <string name="app_name">Electrical Calculator Pro</string>
     <string name="app_developer">تطوير MNC Developer</string>
-    <string name="app_version">الإصدار 1.2.1</string>
+    <string name="app_version">الإصدار 2.1.0</string>
     <string name="app_copyright">© 2026 MNC Developer. جميع الحقوق محفوظة.</string>
     <string name="app_website">الموقع الإلكتروني: https://www.mncdeveloper.site/</string>
     <string name="app_email">البريد الإلكتروني: techmith99@gmail.com</string>
     <string name="app_description">Electrical Calculator Pro هو مجموعة أدوات هندسة كهربائية احترافية مصممة للكهربائيين والمهندسين والفنيين.</string>
+
+    <!-- Rate Us Prompt -->
+    <string name="rate_us_title">هل يعجبك Electrical Calculator Pro؟</string>
+    <string name="rate_us_description">إذا كان هذا التطبيق مفيدًا لك، يُرجى تقييمنا على متجر Play. ملاحظاتك تساعدنا في تحسين التطبيق!</string>
+    <string name="rate_us_action_ok">تقييم التطبيق</string>
+    <string name="rate_us_action_later">ربما لاحقاً</string>
 
     <!-- Navigation Categories -->
     <string name="nav_home">الرئيسية</string>
@@ -120,6 +126,11 @@
     <string name="language_de">الألمانية</string>
     <string name="language_fr">الفرنسية</string>
     <string name="language_ar">العربية</string>
+    <string name="language_ja">اليابانية</string>
+    <string name="language_pt_br">البرتغالية (البرازيل)</string>
+    <string name="language_hi">الهندية</string>
+    <string name="language_it">الإيطالية</string>
+    <string name="language_id">الإندونيسية</string>
 
     <!-- Settings Sections -->
     <string name="settings_section_appearance">المظهر</string>

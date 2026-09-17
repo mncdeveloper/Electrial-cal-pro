@@ -1,8 +1,14 @@
 package com.mncdev.electricalcalculatorpro
 
 import android.os.Bundle
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.net.Uri
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -168,6 +174,41 @@ class MainActivity : ComponentActivity() {
                     var showSplash by remember { mutableStateOf(true) }
                     val onboardingCompletedState by prefs.onboardingCompletedFlow.collectAsState(initial = null)
 
+                    val rateUsPreferences = remember { RateUsPreferences(applicationContext) }
+                    val rateUsState by rateUsPreferences.stateFlow.collectAsState(initial = null)
+                    val lifecycleOwner = LocalLifecycleOwner.current
+
+                    DisposableEffect(lifecycleOwner) {
+                        var sessionStart = 0L
+                        val observer = LifecycleEventObserver { _, event ->
+                            when (event) {
+                                Lifecycle.Event.ON_RESUME -> {
+                                    sessionStart = System.currentTimeMillis()
+                                }
+                                Lifecycle.Event.ON_PAUSE -> {
+                                    if (sessionStart > 0L) {
+                                        val elapsed = System.currentTimeMillis() - sessionStart
+                                        sessionStart = 0L
+                                        if (elapsed > 0L) {
+                                            scope.launch { rateUsPreferences.addUsageTime(elapsed) }
+                                        }
+                                    }
+                                }
+                                else -> {}
+                            }
+                        }
+                        lifecycleOwner.lifecycle.addObserver(observer)
+                        onDispose {
+                            if (sessionStart > 0L) {
+                                val elapsed = System.currentTimeMillis() - sessionStart
+                                if (elapsed > 0L) {
+                                    scope.launch { rateUsPreferences.addUsageTime(elapsed) }
+                                }
+                            }
+                            lifecycleOwner.lifecycle.removeObserver(observer)
+                        }
+                    }
+
                     LaunchedEffect(currentSavedLanguage) {
                         val activeTags = getActiveAppLanguage(applicationContext)
                         if (activeTags != currentSavedLanguage) {
@@ -188,7 +229,7 @@ class MainActivity : ComponentActivity() {
                                 }
                             )
                         } else {
-                            VoltCalcNavHost(themeManager, prefs, vm)
+                            VoltCalcNavHost(themeManager, prefs, vm, rateUsPreferences, rateUsState)
                         }
 
                         AnimatedVisibility(
@@ -252,6 +293,21 @@ private fun PremiumSplash() {
     }
 }
 
+private fun openPlayStoreReview(context: Context) {
+    val appId = context.packageName
+    val marketIntent = Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$appId")).apply {
+        addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY or Intent.FLAG_ACTIVITY_NEW_DOCUMENT or Intent.FLAG_ACTIVITY_MULTIPLE_TASK)
+    }
+    try {
+        context.startActivity(marketIntent)
+    } catch (e: ActivityNotFoundException) {
+        val webIntent = Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=$appId"))
+        try {
+            context.startActivity(webIntent)
+        } catch (_: Exception) {}
+    }
+}
+
 @Composable
 private fun HeaderLottieLogo(modifier: Modifier = Modifier) {
     val composition by rememberLottieComposition(LottieCompositionSpec.Asset("bolt_loading.json"))
@@ -272,10 +328,13 @@ private fun HeaderLottieLogo(modifier: Modifier = Modifier) {
 private fun VoltCalcNavHost(
     themeManager: ThemeManager,
     prefs: UserPreferences,
-    vm: CalculatorViewModel
+    vm: CalculatorViewModel,
+    rateUsPreferences: RateUsPreferences,
+    rateUsState: RateUsState?
 ) {
     val navController = rememberNavController()
     val scope = rememberCoroutineScope()
+    val context = LocalContext.current
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = navBackStackEntry?.destination
     var showExitDialog by remember { mutableStateOf(false) }
@@ -283,8 +342,53 @@ private fun VoltCalcNavHost(
     var activeLauncherCategory by remember { mutableStateOf<NavCategory?>(null) }
     val screenInfo = rememberScreenInfo()
 
-    val isRoot = currentDestination?.route == Screen.DASHBOARD.name
-    val currentLabel = currentDestination?.route?.replace("_", " ")?.lowercase()?.replaceFirstChar { it.uppercase() } ?: "Home"
+    val currentRoute = currentDestination?.route
+    val isRoot = currentRoute == Screen.DASHBOARD.name
+    val currentLabel = currentRoute?.replace("_", " ")?.lowercase()?.replaceFirstChar { it.uppercase() } ?: "Home"
+
+    // Record calculator route visits
+    LaunchedEffect(currentRoute) {
+        if (currentRoute != null && currentRoute != Screen.DASHBOARD.name && currentRoute != Screen.SETTINGS.name) {
+            rateUsPreferences.recordCalculatorVisit(currentRoute)
+        }
+    }
+
+    // Rate Us popup state & eligibility evaluation
+    var showRateUsDialog by remember { mutableStateOf(false) }
+
+    LaunchedEffect(currentRoute, rateUsState) {
+        val state = rateUsState
+        if (state != null && currentRoute == Screen.DASHBOARD.name && !state.completed) {
+            val hasVisited2Calculators = state.visitedRoutes.size >= 2
+            val has5MinUsage = state.accumulatedUsageMs >= 300_000L
+            val isEligibleTrigger = hasVisited2Calculators || has5MinUsage
+
+            val currentTime = System.currentTimeMillis()
+            val cooldownPassed = state.lastDismissedMs == 0L || (currentTime - state.lastDismissedMs) >= 24 * 60 * 60 * 1000L
+
+            if (isEligibleTrigger && cooldownPassed) {
+                showRateUsDialog = true
+            }
+        }
+    }
+
+    if (showRateUsDialog) {
+        RateUsDialog(
+            onOkay = {
+                showRateUsDialog = false
+                scope.launch {
+                    rateUsPreferences.setCompleted(true)
+                    openPlayStoreReview(context)
+                }
+            },
+            onMaybeLater = {
+                showRateUsDialog = false
+                scope.launch {
+                    rateUsPreferences.setDismissedTimestamp(System.currentTimeMillis())
+                }
+            }
+        )
+    }
 
     if (showExitDialog) {
         AlertDialog(

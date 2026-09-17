@@ -1453,7 +1453,12 @@ fun SettingsScreen(themeManager: ThemeManager? = null, prefs: UserPreferences? =
         "es" to stringResource(R.string.language_es),
         "de" to stringResource(R.string.language_de),
         "fr" to stringResource(R.string.language_fr),
-        "ar" to stringResource(R.string.language_ar)
+        "ar" to stringResource(R.string.language_ar),
+        "ja" to stringResource(R.string.language_ja),
+        "pt-BR" to stringResource(R.string.language_pt_br),
+        "hi" to stringResource(R.string.language_hi),
+        "it" to stringResource(R.string.language_it),
+        "id" to stringResource(R.string.language_id)
     )
 
     val currentLanguageName = languageOptions.firstOrNull { it.first == currentLanguageTag }?.second
@@ -1652,7 +1657,7 @@ fun SettingsScreen(themeManager: ThemeManager? = null, prefs: UserPreferences? =
                                 )
                             }
                             Text(
-                                text = "1.2.1",
+                                text = BuildConfig.VERSION_NAME,
                                 style = PremiumTheme.typography.label,
                                 fontWeight = FontWeight.Bold,
                                 color = PremiumBrandColors.ElectricalBlue

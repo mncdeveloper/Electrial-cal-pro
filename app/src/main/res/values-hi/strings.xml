@@ -1,0 +1,731 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App Metadata -->
+    <string name="app_name">Electrical Calculator Pro</string>
+    <string name="app_developer">MNC Developer द्वारा विकसित</string>
+    <string name="app_version">संस्करण 2.1.0</string>
+    <string name="app_copyright">© 2026 MNC Developer. सर्वाधिकार सुरक्षित।</string>
+    <string name="app_website">वेबसाइट: https://www.mncdeveloper.site/</string>
+    <string name="app_email">ईमेल: techmith99@gmail.com</string>
+    <string name="app_description">Electrical Calculator Pro इलेक्ट्रीशियन, इंजीनियरों और तकनीशियनों के लिए डिज़ाइन किया गया एक पेशेवर स्तर का इलेक्ट्रिकल इंजीनियरिंग टूलकिट है।</string>
+
+    <!-- Rate Us Prompt -->
+    <string name="rate_us_title">क्या आपको Electrical Calculator Pro पसंद आ रहा है?</string>
+    <string name="rate_us_description">यदि यह ऐप आपके लिए उपयोगी है, तो कृपया Play Store पर हमें रेटिंग देने के लिए कुछ समय निकालें। आपका सुझाव हमारे लिए महत्वपूर्ण है!</string>
+    <string name="rate_us_action_ok">रेटिंग दें</string>
+    <string name="rate_us_action_later">बाद में</string>
+
+    <!-- Navigation Categories -->
+    <string name="nav_home">होम</string>
+    <string name="nav_essentials">आवश्यक टूल</string>
+    <string name="nav_distribution">डिस्ट्रिब्यूशन</string>
+    <string name="nav_loads">लोड</string>
+    <string name="nav_tools">टूल्स</string>
+
+    <!-- Converter Categories -->
+    <string name="category_power">पावर</string>
+    <string name="category_temperature">तापमान</string>
+    <string name="category_wire_area">वायर क्षेत्रफल</string>
+    <string name="category_energy">ऊर्जा</string>
+    <string name="category_length">लंबाई</string>
+
+    <!-- Tool Titles and Subtitles -->
+    <string name="tool_ohms_title">ओम का नियम</string>
+    <string name="tool_ohms_subtitle">V, I, R या P की गणना करें</string>
+    <string name="tool_voltage_drop_title">वोल्टेज ड्रॉप</string>
+    <string name="tool_voltage_drop_subtitle">केबल हानि और अनुपालन</string>
+    <string name="tool_power_title">पावर</string>
+    <string name="tool_power_subtitle">सिंगल और थ्री फेज</string>
+    <string name="tool_wire_size_title">वायर साइज</string>
+    <string name="tool_wire_size_subtitle">न्यूनतम कंडक्टर CSA</string>
+    <string name="tool_motor_title">मोटर FLA</string>
+    <string name="tool_motor_subtitle">FLC और ब्रांच सर्किट</string>
+    <string name="tool_ev_charger_title">EV चार्जर</string>
+    <string name="tool_ev_charger_subtitle">EVSE लोड और समय</string>
+    <string name="tool_solar_pv_title">सोलर PV</string>
+    <string name="tool_solar_pv_subtitle">एरे और स्ट्रिंग साइजिंग</string>
+    <string name="tool_cable_tray_title">केबल ट्रे</string>
+    <string name="tool_cable_tray_subtitle">फिल प्रतिशत</string>
+    <string name="tool_conduit_fill_title">कंड्यूट फिल</string>
+    <string name="tool_conduit_fill_subtitle">NEC Ch.9 फिल गणना</string>
+    <string name="tool_transformer_title">ट्रांसफॉर्मर</string>
+    <string name="tool_transformer_subtitle">kVA, pri/sec, साइजिंग</string>
+    <string name="tool_grounding_title">ग्राउंडिंग</string>
+    <string name="tool_grounding_subtitle">GEC और EGC per NEC 250</string>
+    <string name="tool_short_circuit_title">शॉर्ट-सर्किट</string>
+    <string name="tool_short_circuit_subtitle">उपलब्ध फॉल्ट करंट</string>
+    <string name="tool_service_load_title">सर्विस लोड</string>
+    <string name="tool_service_load_subtitle">NEC 220 डिमांड गणना</string>
+    <string name="tool_pfc_title">PFC</string>
+    <string name="tool_pfc_subtitle">पावर फैक्टर सुधार</string>
+    <string name="tool_unit_converter_title">यूनिट कनवर्टर</string>
+    <string name="tool_unit_converter_subtitle">इलेक्ट्रिकल यूनिट्स</string>
+    <string name="tool_nec_reference_title">NEC रेफरेंस</string>
+    <string name="tool_nec_reference_subtitle">तालिकाएँ और त्वरित संदर्भ</string>
+    <string name="tool_led_resistor_title">LED रेजिस्टर</string>
+    <string name="tool_led_resistor_subtitle">LED करंट लिमिटिंग</string>
+    <string name="tool_resistor_color_title">रेजिस्टर कलर</string>
+    <string name="tool_resistor_color_subtitle">4/5/6 बैंड डिकोड करें</string>
+    <string name="tool_capacitor_title">कैपेसिटर</string>
+    <string name="tool_capacitor_subtitle">रिएक्टेंस और श्रेणी/समांतर</string>
+    <string name="tool_fuse_title">फ्यूज</string>
+    <string name="tool_fuse_subtitle">फ्यूज साइजिंग चयनकर्ता</string>
+    <string name="tool_settings_title">सेटिंग्स</string>
+    <string name="tool_settings_subtitle">ऐप प्राथमिकताएं और थीम</string>
+
+    <!-- Common Actions & Buttons -->
+    <string name="action_calculate">गणना करें</string>
+    <string name="action_clear">क्लियर करें</string>
+    <string name="action_close">बंद करें</string>
+    <string name="action_copy">कॉपी करें</string>
+    <string name="action_share">शेयर करें</string>
+    <string name="action_save">सहेजें</string>
+    <string name="action_show_formula">फॉर्मूला दिखाएं</string>
+    <string name="action_hide_formula">फॉर्मूला छिपाएं</string>
+    <string name="action_steps">चरण</string>
+    <string name="action_hide_steps">चरण छिपाएं</string>
+    <string name="action_exit">बाहर जाएं</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_back">पीछे जाएं</string>
+
+    <!-- Common Section Headers -->
+    <string name="header_quick_calculate">त्वरित गणना</string>
+    <string name="header_pinned">पिन किए गए</string>
+    <string name="header_safety_tips">सुरक्षा और सर्वोत्तम अभ्यास</string>
+    <string name="header_formula">फॉर्मूला</string>
+    <string name="header_variables">चर (Variables)</string>
+    <string name="header_steps">चरण-दर-चरण</string>
+    <string name="header_notes">इंजीनियरिंग नोट्स</string>
+    <string name="header_unit">यूनिट</string>
+    <string name="header_from_unit">इस यूनिट से</string>
+    <string name="header_to_unit">इस यूनिट में</string>
+    <string name="header_category">श्रेणी</string>
+
+    <!-- Settings Menu -->
+    <string name="settings_title">सेटिंग्स</string>
+    <string name="settings_theme">थीम</string>
+    <string name="settings_theme_description">दिखावट को अनुकूलित करें</string>
+    <string name="settings_theme_light">लाइट मोड</string>
+    <string name="settings_theme_dark">डार्क मोड</string>
+    <string name="settings_theme_system">सिस्टम डिफ़ॉल्ट</string>
+    <string name="settings_rate_app">हमें रेटिंग दें</string>
+    <string name="settings_rate_app_desc">Play Store पर Electrical Calculator Pro को रेटिंग दें</string>
+    <string name="settings_share_app">ऐप शेयर करें</string>
+    <string name="settings_share_app_desc">सहकर्मियों और दोस्तों के साथ शेयर करें</string>
+    <string name="settings_more_apps">अन्य ऐप</string>
+    <string name="settings_more_apps_desc">हमारे अन्य इंजीनियरिंग और डेवलपर टूल देखें</string>
+    <string name="settings_about">ऐप के बारे में</string>
+    <string name="settings_about_desc">संस्करण, डेवलपर जानकारी और लाइसेंस</string>
+
+    <!-- Language Settings -->
+    <string name="settings_language">भाषा</string>
+    <string name="settings_language_desc">ऐप प्रदर्शन भाषा चुनें</string>
+    <string name="language_system_default">सिस्टम डिफ़ॉल्ट</string>
+    <string name="language_en">English</string>
+    <string name="language_es">Spanish</string>
+    <string name="language_de">German</string>
+    <string name="language_fr">French</string>
+    <string name="language_ar">Arabic</string>
+    <string name="language_ja">Japanese</string>
+    <string name="language_pt_br">Portuguese (Brazil)</string>
+    <string name="language_hi">हिंदी</string>
+    <string name="language_it">Italian</string>
+    <string name="language_id">Indonesian</string>
+
+    <!-- Settings Sections -->
+    <string name="settings_section_appearance">दिखावट</string>
+    <string name="settings_section_about">के बारे में</string>
+    <string name="settings_about_version_subtitle">पेशेवर टूलकिट V2</string>
+    <string name="settings_section_support">सहायता एवं अन्य</string>
+    <string name="nec_reference_card_conduit_fill_limits">कंड्यूट फिल सीमाएं (3+ तारें, 40% अधिकतम)</string>
+
+    <!-- Common Options & Chips -->
+    <string name="chip_single_phase">सिंगल-फेज</string>
+    <string name="chip_three_phase">थ्री-फेज</string>
+    <string name="chip_copper">Copper</string>
+    <string name="chip_aluminum">Aluminum</string>
+
+    <!-- Status Levels -->
+    <string name="status_pass">पास</string>
+    <string name="status_warning">चेतावनी</string>
+    <string name="status_error">त्रुटि</string>
+
+    <!-- Messages & Search -->
+    <string name="msg_search_placeholder">टूल, फ़ॉर्मूले खोजें…</string>
+    <string name="msg_search_placeholder_short">खोजें…</string>
+    <string name="msg_no_results">कोई परिणाम नहीं मिला</string>
+    <string name="msg_enter_values">मान दर्ज करें</string>
+
+    <!-- Exit Dialog -->
+    <string name="dialog_exit_title">Electrical Calculator Pro से बाहर जाएं?</string>
+    <string name="dialog_exit_message">क्या आप निश्चित रूप से बाहर जाना चाहते हैं?</string>
+
+    <!-- Accessibility Content Descriptions -->
+    <string name="cd_search">खोजें</string>
+    <string name="cd_clear_search">खोज साफ़ करें</string>
+    <string name="cd_close">बंद करें</string>
+    <string name="cd_back">पीछे जाएं</string>
+    <string name="cd_dark_mode">डार्क मोड</string>
+    <string name="cd_version">संस्करण</string>
+    <string name="cd_copy">कॉपी करें</string>
+    <string name="cd_share">शेयर करें</string>
+    <string name="cd_save">सहेजें</string>
+    <string name="cd_logo">Electrical Calculator Pro</string>
+
+    <!-- Safety Tips -->
+    <string name="safety_tip_1">कार्य शुरू करने से पहले हमेशा सत्यापित करें कि सर्किट डी-एनर्जाइज्ड (पावर-रहित) है।</string>
+    <string name="safety_tip_2">सभी उच्च-ऊर्जा उपकरणों के लिए लॉकआउट/टैगआउट प्रक्रियाओं का पालन करें।</string>
+    <string name="safety_tip_3">वोल्टेज-रेटेड दस्ताने और आर्क-रेटेड कपड़े पहनें।</string>
+    <string name="safety_tip_4">NFPA 70E दृष्टिकोण सीमाओं के अनुसार सुरक्षित दूरी बनाए रखें।</string>
+    <string name="safety_tip_5">लाइव सर्किट को मापते समय एक हाथ अपनी जेब में रखें।</string>
+
+    <!-- Section Headers (Batch 1) -->
+    <string name="header_input_parameters">इनपुट पैरामीटर</string>
+    <string name="header_calculated_result">गणना परिणाम</string>
+    <string name="header_technical_reference">तकनीकी संदर्भ</string>
+
+    <!-- Common Input Labels (Batch 1) -->
+    <string name="label_voltage">वोल्टेज</string>
+    <string name="label_current">करंट</string>
+    <string name="label_resistance">प्रतिरोध</string>
+    <string name="label_power">पावर</string>
+    <string name="label_system_voltage">सिस्टम वोल्टेज</string>
+    <string name="label_load_current">लोड करंट</string>
+    <string name="label_one_way_distance">एक तरफ की दूरी</string>
+    <string name="label_conductor_area">कंडक्टर क्षेत्रफल</string>
+    <string name="label_max_drop_pct">अधिकतम ड्रॉप %</string>
+
+    <!-- Common Messages & Prompts (Batch 1) -->
+    <string name="msg_enter_two_values">कोई भी दो मान दर्ज करें</string>
+    <string name="msg_enter_all_values">सभी मान दर्ज करें</string>
+    <string name="msg_enter_valid_inputs">मान्य इनपुट दर्ज करें</string>
+
+    <!-- Ohm's Law Specific -->
+    <string name="ohms_hero_subtitle">कोई भी दो मात्राएं दर्ज करें; बाकी की गणना VoltCalc करेगा।</string>
+    <string name="ohms_result_title">गणना परिणाम</string>
+    <string name="ohms_result_note">V = I × R  •  P = V × I</string>
+    <string name="ohms_reason">ओम का नियम: V = I × R। व्युत्पन्न पावर फॉर्मूले P = V²/R और P = I²R, P = V × I को V = I × R के साथ मिलाकर प्राप्त होते हैं। ये संबंध विशुद्ध रूप से प्रतिरोधी (resistive) सर्किटों (DC या इकाई पावर फैक्टर वाले AC) पर लागू होते हैं।</string>
+    <string name="ohms_formula_explanation">ओम का नियम इलेक्ट्रिकल सर्किट में वोल्टेज, करंट और प्रतिरोध को संबंधित करता है।</string>
+    <string name="ohms_var_v">Voltage (Volts)</string>
+    <string name="ohms_var_i">Current (Amperes)</string>
+    <string name="ohms_var_r">Resistance (Ohms Ω)</string>
+    <string name="ohms_var_p">Power (Watts)</string>
+    <string name="ohms_ref_title">ओम का नियम और पावर — संदर्भ</string>
+    <string name="ohms_ref_text_1">ओम का नियम यह बताता है कि दो बिंदुओं के बीच एक चालक से बहने वाली धारा वोल्टेज के सीधे आनुपातिक होती है। यह वोल्टेज और धाराओं की एक विस्तृत श्रृंखला में कई सामग्रियों के लिए सत्य है, और इन सामग्रियों से बने इलेक्ट्रॉनिक घटकों का प्रतिरोध और चालकता स्थिर रहती है।</string>
+    <string name="ohms_ref_text_2">ओम का नियम केवल प्रतिरोधी (resistive) तत्वों वाले सर्किटों (कोई कैपेसिटर या इंडक्टर नहीं) के लिए सत्य है, चाहे ड्राइविंग वोल्टेज या करंट स्थिर (DC) हो या समय के साथ परिवर्तनशील (AC)।</string>
+    <string name="ohms_ref_wheel_header">फॉर्मूला व्हील</string>
+    <string name="ohms_ref_text_3">विशुद्ध रूप से प्रतिरोधी सर्किटों में, जूल का नियम (P = I²R) ओम के नियम के साथ मिलकर इन वैकल्पिक पावर अभिव्यक्तियों को बनाता है।</string>
+
+    <!-- Voltage Drop Specific -->
+    <string name="voltage_drop_hero_subtitle">Cu और Al, 1φ और 3φ। NEC 210.19(A) सूचनात्मक नोट के अनुसार।</string>
+    <string name="voltage_drop_status_pass">पास — 3% लक्ष्य के भीतर (NEC)</string>
+    <string name="voltage_drop_status_warning">चेतावनी — 5% कुल के भीतर (NEC)</string>
+    <string name="voltage_drop_status_error">सतर्कता — 5% ड्रॉप सीमा से अधिक</string>
+    <string name="voltage_drop_result_title">अनुमानित वोल्टेज ड्रॉप (75°C ऑपरेटिंग)</string>
+    <string name="voltage_drop_note_pass">75°C पर 3% लक्ष्य (NEC) के भीतर</string>
+    <string name="voltage_drop_note_warning">75°C पर 5% कुल (NEC) के भीतर</string>
+    <string name="voltage_drop_note_error">5% से अधिक — कंडक्टर का आकार बढ़ाएं</string>
+    <string name="voltage_drop_formula_explanation">75°C कंडक्टर ऑपरेटिंग तापमान पर NEC 210.19(A) पर आधारित वोल्टेज ड्रॉप गणना।</string>
+    <string name="voltage_drop_var_i">लोड करंट</string>
+    <string name="voltage_drop_var_rho">75°C पर प्रतिरोधकता</string>
+    <string name="voltage_drop_var_k">फेज स्थिरांक</string>
+    <string name="voltage_drop_var_l">दूरी</string>
+    <string name="voltage_drop_var_a">क्षेत्रफल</string>
+    <string name="voltage_drop_chart_label">वोल्टेज ड्रॉप</string>
+    <string name="voltage_drop_ref_title">संदर्भ — वोल्टेज ड्रॉप और केबल चयन</string>
+    <string name="voltage_drop_ref_text_1">जब विद्युत धारा किसी तार से होकर बहती है, तो उसे विपरीत दबाव (AC में प्रतिबाधा, DC में प्रतिरोध) का सामना करना पड़ता है। वोल्टेज ड्रॉप इस दबाव के कारण होने वाली विद्युत विभव हानि है। अत्यधिक ड्रॉप से लाइटें झिलमिला सकती हैं, हीटर खराब प्रदर्शन कर सकते हैं और मोटर ज़्यादा गर्म हो सकती हैं।</string>
+    <string name="voltage_drop_ref_highlight">अनुशंसित: पूर्ण लोड पर वोल्टेज ड्रॉप 5% से कम होना चाहिए। यह सही तार के आकार का चयन करके और एक्सटेंशन कॉर्ड के उपयोग को कम करके प्राप्त किया जा सकता है।</string>
+    <string name="voltage_drop_ref_causes_header">वोल्टेज ड्रॉप के चार प्रमुख कारण:</string>
+    <string name="voltage_drop_ref_cause_1">1. सामग्री — Cu (कॉपर) में Al (एल्युमिनियम) की तुलना में कम प्रतिरोधकता होती है, जिससे समान आकार के लिए कम ड्रॉप होता है।</string>
+    <string name="voltage_drop_ref_cause_2">2. वायर साइज — बड़े व्यास वाले चालकों में कम प्रतिरोध होता है। AWG में, प्रत्येक 3-गेज की कमी क्रॉस-सेक्शनल एरिया को दोगुना कर देती है; प्रत्येक 6-गेज की कमी व्यास को दोगुना कर देती है।</string>
+    <string name="voltage_drop_ref_cause_3">3. लंबाई — छोटे तारों से कम ड्रॉप होता है। लंबी दूरी (बाहरी इमारतों, कुएं के पंपों) पर ड्रॉप महत्वपूर्ण हो जाता है।</string>
+    <string name="voltage_drop_ref_cause_4">4. करंट — उच्च लोड करंट आनुपातिक रूप से ड्रॉप बढ़ाता है (Vd ∝ I)।</string>
+    <string name="voltage_drop_ref_ampacity_notes">एम्पेसिटी कारक: केबलों को बंडल करने से गर्मी बढ़ती है, जिससे एम्पेसिटी कम होती है और वोल्टेज ड्रॉप बढ़ता है। परिवेशी तापमान भी एम्पेसिटी को प्रभावित करता है (NEC Table 310.15(B)(1))। केबल चयन को सबसे खराब स्थिति में बिना गर्म हुए पर्याप्त धारा-वहन क्षमता सुनिश्चित करनी चाहिए, और NEC 250 के अनुसार फॉल्ट सुरक्षा के लिए उचित अर्थिंग प्रदान करनी चाहिए।</string>
+    <string name="voltage_drop_ref_awg_notes">विशिष्ट AWG आकार: 18 AWG (0.82 mm²), 16 (1.3), 14 (2.1), 12 (3.3), 10 (5.3), 8 (8.4), 6 (13.3), 4 (21.2), 3 (26.7), 2 (33.6), 1 (42.4), 1/0 (53.5), 2/0 (67.4), 3/0 (85.0), 4/0 (107.2)। बड़ी AWG संख्या = छोटा तार।</string>
+
+    <!-- Power Calculator Specific -->
+    <string name="power_hero_subtitle">यूनिटी PF, 1φ और 3φ। W, kW, BTU/h और HP के बीच रूपांतरण भी करता है।</string>
+    <string name="power_result_title">गणना किया गया मान</string>
+    <string name="power_formula_explanation">यूनिटी पावर फैक्टर पर %1$s सर्किटों के लिए पावर गणना।</string>
+    <string name="power_var_p">Power (Watts)</string>
+    <string name="power_var_v">Voltage (Volts)</string>
+    <string name="power_var_i">Current (Amperes)</string>
+    <string name="power_var_k">Phase factor (1 for 1φ, √3 for 3φ)</string>
+    <string name="power_ref_title">संदर्भ — इलेक्ट्रिकल यूनिट्स और उपकरण पावर</string>
+    <string name="power_ref_intro">पावर ऊर्जा हस्तांतरण की दर है। 1 watt = 1 joule प्रति सेकंड। ऊर्जा (E) और पावर (P) समय के माध्यम से संबंधित हैं: E = P × t। किलोवाट-घंटे (kWh) उपयोग की गई ऊर्जा को मापते हैं — बिजली बिलिंग का आधार।</string>
+    <string name="power_ref_conversions_header">यूनिट रूपांतरण:</string>
+    <string name="power_ref_appliances_header">विशिष्ट उपकरण वाट क्षमता (अनुमान):</string>
+
+    <!-- Wire Size Specific -->
+    <string name="wire_size_hero_subtitle">वोल्टेज ड्रॉप के आधार पर न्यूनतम कंडक्टर CSA।</string>
+    <string name="wire_size_status_error">सतर्कता — लोड कंडक्टर की एम्पेसिटी से अधिक है</string>
+    <string name="wire_size_status_warning">चेतावनी — ड्रॉप %1$s%% लक्ष्य से अधिक है</string>
+    <string name="wire_size_status_pass">पास — एम्पेसिटी और ड्रॉप लक्ष्य पूरा हुआ</string>
+    <string name="wire_size_result_title">अनुशंसित कंडक्टर</string>
+    <string name="wire_size_var_k">Phase factor (2 for 1φ, √3 for 3φ)</string>
+    <string name="wire_size_var_rho">Resistivity (%1$s Ω·mm²/m)</string>
+    <string name="wire_size_var_i">Current (%1$s A)</string>
+    <string name="wire_size_var_l">Distance (%1$s m)</string>
+    <string name="wire_size_var_vd">Allowable drop (%1$s V)</string>
+    <string name="wire_size_formula_explanation">अनुमेय वोल्टेज ड्रॉप के आधार पर न्यूनतम आवश्यक कंडक्टर क्रॉस-सेक्शनल एरिया (CSA)।</string>
+
+    <!-- Motor FLA Specific -->
+    <string name="motor_hero_subtitle">फुल-लोड करंट, HP/kW रूपांतरण।</string>
+    <string name="motor_label_power">मोटर पावर</string>
+    <string name="motor_label_efficiency">दक्षता</string>
+    <string name="motor_label_pf">पावर फैक्टर</string>
+    <string name="motor_result_title">फुल-लोड करंट और रेटिंग</string>
+    <string name="motor_formula_explanation">NEC अध्याय 430 के अनुसार %1$s AC मोटरों के लिए फुल-लोड करंट गणना।</string>
+    <string name="motor_var_p">Power (Watts)</string>
+    <string name="motor_var_v">Voltage (Volts)</string>
+    <string name="motor_var_eff">Efficiency (η)</string>
+    <string name="motor_var_pf">Power factor (PF)</string>
+    <string name="motor_var_k">Phase factor (1 for 1φ, √3 for 3φ)</string>
+
+    <!-- EV Charger Specific -->
+    <string name="ev_charger_hero_subtitle">EVSE लोड, ऊर्जा और चार्ज समय। NEC 625.42 के अनुसार।</string>
+    <string name="ev_charger_label_rating">चार्जर रेटिंग</string>
+    <string name="ev_charger_label_supply_voltage">सप्लाई वोल्टेज</string>
+    <string name="ev_charger_label_charge_time">चार्ज समय</string>
+    <string name="ev_charger_label_battery_capacity">बैटरी क्षमता</string>
+    <string name="ev_charger_result_title">चार्जिंग पावर</string>
+    <string name="ev_charger_reason_default">NEC 625.42 के अनुसार EVSE को निरंतर लोड (125% डिरेटिंग) माना जाना आवश्यक है।</string>
+    <string name="ev_charger_formula_explanation">NEC 625.42 के अनुसार EVSE निरंतर लोड पावर और चार्जिंग समय गणना।</string>
+    <string name="ev_charger_var_p">Power (kW)</string>
+    <string name="ev_charger_var_v">Voltage (Volts)</string>
+    <string name="ev_charger_var_i">Current (Amperes)</string>
+    <string name="ev_charger_var_k">Phase factor (1 for 1φ, √3 for 3φ)</string>
+
+    <!-- Solar PV Specific -->
+    <string name="solar_pv_hero_subtitle">NEC 690.7 और 690.8 के अनुसार एरे साइजिंग।</string>
+    <string name="solar_pv_label_panel_wattage">पैनल वाट क्षमता</string>
+    <string name="solar_pv_label_num_panels">पैनलों की संख्या</string>
+    <string name="solar_pv_label_voc">Voc (ओपन-सर्किट)</string>
+    <string name="solar_pv_label_vmp">Vmp (अधिकतम पावर)</string>
+    <string name="solar_pv_label_inverter_v">इन्वर्टर अधिकतम इनपुट V</string>
+    <string name="solar_pv_label_voc_temp">Voc तापमान गुणांक</string>
+    <string name="solar_pv_label_min_temp">न्यूनतम परिवेशी तापमान</string>
+    <string name="solar_pv_result_title">एरे आकार और वोल्टेज</string>
+    <string name="solar_pv_reason_default">NEC 690.7 में न्यूनतम तापमान के लिए वोल्टेज सुधार आवश्यक है। NEC 690.8 में 125% निरंतर धारा रेटिंग आवश्यक है।</string>
+    <string name="solar_pv_formula_explanation">NEC 690.7 तापमान सुधार दिशानिर्देशों के अनुसार सोलर PV स्ट्रिंग और एरे साइजिंग।</string>
+    <string name="solar_pv_var_ptotal">कुल एरे पावर</string>
+    <string name="solar_pv_var_voc_max">तापमान-संशोधित Voc</string>
+    <string name="solar_pv_var_n">पैनलों की संख्या</string>
+    <string name="solar_pv_var_beta">तापमान गुणांक</string>
+
+    <!-- Cable Tray Specific -->
+    <string name="cable_tray_hero_subtitle">NEC 392.22 के अनुसार फिल प्रतिशत।</string>
+    <string name="cable_tray_label_width">ट्रे चौड़ाई</string>
+    <string name="cable_tray_label_depth">ट्रे गहराई</string>
+    <string name="cable_tray_label_num_cables">केबलों की संख्या</string>
+    <string name="cable_tray_label_diameter">केबल व्यास</string>
+    <string name="cable_tray_status_pass">पास — NEC सीमा के भीतर</string>
+    <string name="cable_tray_status_error">सतर्कता — 50% फिल सीमा से अधिक</string>
+    <string name="cable_tray_result_title">केबल ट्रे फिल</string>
+    <string name="cable_tray_formula_explanation">NEC 392.22 के अनुसार केबल ट्रे फिल प्रतिशत गणना।</string>
+    <string name="cable_tray_var_n">केबलों की संख्या</string>
+    <string name="cable_tray_var_r">Cable radius (mm)</string>
+    <string name="cable_tray_var_w">Tray width (mm)</string>
+    <string name="cable_tray_var_d">Tray depth (mm)</string>
+
+    <!-- Conduit Fill Specific -->
+    <string name="conduit_fill_hero_subtitle">NEC अध्याय 9 — कंड्यूट और वायर क्षेत्रफल फिल।</string>
+    <string name="conduit_fill_label_type">कंड्यूट प्रकार</string>
+    <string name="conduit_fill_label_insulation">वायर इंसुलेशन</string>
+    <string name="conduit_fill_label_trade_size">ट्रेड साइज</string>
+    <string name="conduit_fill_label_conductors">चालकों की संख्या</string>
+    <string name="conduit_fill_label_conductor_size">कंडक्टर आकार</string>
+    <string name="conduit_fill_status_pass">पास — NEC सीमा के भीतर</string>
+    <string name="conduit_fill_status_error">सतर्कता — कंड्यूट अत्यधिक भरा हुआ</string>
+    <string name="conduit_fill_result_title">कंड्यूट फिल</string>
+
+    <!-- Transformer Sizing Specific -->
+    <string name="transformer_hero_subtitle">kVA साइजिंग, pri/sec करंट, फॉल्ट करंट।</string>
+    <string name="transformer_label_kva">kVA रेटिंग</string>
+    <string name="transformer_label_pri_v">प्राइमरी वोल्टेज</string>
+    <string name="transformer_label_sec_v">सेकेंडरी वोल्टेज</string>
+    <string name="transformer_label_impedance">प्रतिबाधा (Impedance)</string>
+    <string name="transformer_result_title">%1$s ट्रांसफॉर्मर रेटिंग</string>
+    <string name="transformer_formula_explanation">NEC 450.3 के अनुसार ट्रांसफॉर्मर प्राइमरी/सेकेंडरी FLC और उपलब्ध शॉर्ट-सर्किट करंट गणना।</string>
+
+    <!-- Grounding &amp; Bonding Specific -->
+    <string name="grounding_hero_subtitle">NEC 250.66 के अनुसार GEC, NEC 250.122 के अनुसार EGC।</string>
+    <string name="grounding_label_service_rating">सर्विस रेटिंग</string>
+    <string name="grounding_label_ocpd_rating">OCPD रेटिंग</string>
+    <string name="grounding_gec_title">Grounding Electrode Conductor (GEC)</string>
+    <string name="grounding_egc_title">Equipment Grounding Conductor (EGC)</string>
+    <string name="grounding_gec_reason">NEC 250.66: ग्राउंडिंग इलेक्ट्रोड कंडक्टर का आकार सबसे बड़े सर्विस-एंट्रेंस कंडक्टर द्वारा निर्धारित होता है।</string>
+    <string name="grounding_egc_reason">NEC 250.122: उपकरण ग्राउंडिंग कंडक्टर का आकार ओवरकरंट डिवाइस रेटिंग द्वारा निर्धारित होता है।</string>
+
+    <!-- Short-Circuit Current Specific -->
+    <string name="short_circuit_hero_subtitle">NEC 110.24 के अनुसार उपलब्ध फॉल्ट करंट।</string>
+    <string name="short_circuit_label_transformer_kva">ट्रांसफॉर्मर kVA</string>
+    <string name="short_circuit_label_secondary_v">सेकेंडरी V</string>
+    <string name="short_circuit_label_impedance">प्रतिबाधा (Impedance)</string>
+    <string name="short_circuit_label_distance">पैनल तक दूरी</string>
+    <string name="short_circuit_xfmr_title">ट्रांसफॉर्मर टर्मिनलों पर फॉल्ट करंट</string>
+    <string name="short_circuit_panel_title">मुख्य पैनल पर उपलब्ध फॉल्ट करंट</string>
+    <string name="short_circuit_xfmr_reason">NEC 110.24 के तहत उपलब्ध फॉल्ट करंट की फ़ील्ड मार्किंग आवश्यक है। सर्विस उपकरणों के लिए, लेबल स्पष्ट और टिकाऊ होना चाहिए।</string>
+    <string name="short_circuit_panel_reason">कंडक्टर इम्पीडेंस को शामिल करते हुए बिंदु-दर-बिंदु फॉल्ट गणना।</string>
+    <string name="short_circuit_formula_explanation">NEC 110.24 के अनुसार बिंदु-दर-बिंदु उपलब्ध शॉर्ट-सर्किट करंट गणना।</string>
+    <string name="short_circuit_var_xfmr">ट्रांसफॉर्मर पर फॉल्ट करंट</string>
+    <string name="short_circuit_var_flc">सेकेंडरी फुल-लोड करंट</string>
+    <string name="short_circuit_var_imp">ट्रांसफॉर्मर प्रतिबाधा</string>
+
+    <!-- Service Load Specific -->
+    <string name="service_load_hero_subtitle">आवासों के लिए NEC 220.82 वैकल्पिक विधि।</string>
+    <string name="service_load_label_living_area">लिविंग एरिया</string>
+    <string name="service_load_label_small_appliance">2 छोटे-उपकरण सर्किट (3,000 VA)</string>
+    <string name="service_load_label_laundry">लॉन्ड्री सर्किट (1,500 VA)</string>
+    <string name="service_load_label_range">रेंज / ओवन</string>
+    <string name="service_load_label_dryer">कपड़े सुखाने की मशीन (ड्रायर)</string>
+    <string name="service_load_label_ac">सेंट्रल A/C</string>
+    <string name="service_load_label_ac_size">A/C का आकार</string>
+    <string name="service_load_label_heat">इलेक्ट्रिक हीटिंग</string>
+    <string name="service_load_label_heat_size">हीटिंग का आकार</string>
+    <string name="service_load_result_title">न्यूनतम सर्विस रेटिंग</string>
+    <string name="service_load_reason">आवासीय इकाइयों के लिए NEC 220.82 वैकल्पिक गणना। 3 VA/sq ft सामान्य प्रकाश व्यवस्था, 3,000 VA से अधिक पर 35% डिमांड फैक्टर। HVAC का आकार NEC 220.60 के अनुसार हीटिंग या A/C में से बड़े मान के आधार पर तय होता है।</string>
+
+    <!-- PFC Specific -->
+    <string name="pfc_hero_subtitle">NEC 460 के अनुसार आवश्यक कैपेसिटर बैंक आकार।</string>
+    <string name="pfc_label_load_power">लोड पावर</string>
+    <string name="pfc_label_current_pf">वर्तमान PF</string>
+    <string name="pfc_label_target_pf">लक्ष्य PF</string>
+    <string name="pfc_result_title">आवश्यक सुधार</string>
+    <string name="pfc_reason_default">पावर फैक्टर सुधार रिएक्टिव करंट को कम करता है, नुकसान घटाता है, और बिजली कंपनी के दंड से बचा सकता है। मानक कैपेसिटर बैंक निश्चित आकारों में आते हैं।</string>
+
+    <!-- NEC Reference Specific -->
+    <string name="nec_reference_hero_subtitle">फ़ील्ड उपयोग के लिए सामान्य तालिकाएँ।</string>
+    <string name="nec_reference_header_tables">CODE REFERENCE TABLES</string>
+    <string name="nec_reference_card_310_16">NEC 310.16 — कंडक्टर एम्पेसिटी (75°C कॉलम)</string>
+    <string name="nec_reference_card_250_66">NEC 250.66 — ग्राउंडिंग इलेक्ट्रोड कंडक्टर (GEC - Cu)</string>
+    <string name="nec_reference_card_250_122">NEC 250.122 — उपकरण ग्राउंडिंग कंडक्टर (EGC - Cu)</string>
+    <string name="nec_reference_card_430_250">NEC 430.250 — 3φ मोटर FLC (460V)</string>
+
+    <!-- Capacitor &amp; Reactance Specific -->
+    <string name="capacitor_hero_subtitle">रिएक्टेंस और श्रेणी/समांतर गणना</string>
+    <string name="capacitor_mode_reactance">रिएक्टेंस Xc</string>
+    <string name="capacitor_mode_series_parallel">श्रेणी / समांतर</string>
+    <string name="capacitor_label_capacitance">कैपेसिटेंस</string>
+    <string name="capacitor_label_frequency">फ़्रीक्वेंसी</string>
+    <string name="capacitor_label_cap_a">कैपेसिटर A</string>
+    <string name="capacitor_label_cap_b">कैपेसिटर B</string>
+    <string name="capacitor_mode_series">श्रेणी</string>
+    <string name="capacitor_mode_parallel">समांतर</string>
+    <string name="capacitor_warn_cap_gt_zero">कैपेसिटेंस शून्य से अधिक होना चाहिए</string>
+    <string name="capacitor_warn_freq_gt_zero">फ़्रीक्वेंसी शून्य से अधिक होनी चाहिए</string>
+    <string name="capacitor_warn_cap_a_gt_zero">कैपेसिटर A शून्य से अधिक होना चाहिए</string>
+    <string name="capacitor_warn_cap_b_gt_zero">कैपेसिटर B शून्य से अधिक होना चाहिए</string>
+    <string name="capacitor_result_reactance">कैपेसिटिव रिएक्टेंस</string>
+    <string name="capacitor_result_eq_series">समतुल्य कैपेसिटेंस (श्रेणी)</string>
+    <string name="capacitor_result_eq_parallel">समतुल्य कैपेसिटेंस (समांतर)</string>
+    <string name="capacitor_reason_reactance">फ़्रीक्वेंसी या कैपेसिटेंस बढ़ने पर कैपेसिटिव रिएक्टेंस घटता है।</string>
+    <string name="capacitor_reason_series">श्रेणी में, Ceq = (C1 × C2) / (C1 + C2)।</string>
+    <string name="capacitor_reason_parallel">समांतर में, Ceq = C1 + C2।</string>
+    <string name="capacitor_formula_explanation_reactance">फ़्रीक्वेंसी या कैपेसिटेंस बढ़ने पर कैपेसिटिव रिएक्टेंस घटता है। DC (f = 0) पर, एक कैपेसिटर ओपन सर्किट (अनंत Xc) के रूप में कार्य करता है। बहुत उच्च आवृत्तियों पर, यह शॉर्ट सर्किट के करीब पहुंच जाता है।</string>
+    <string name="capacitor_formula_explanation_series">श्रेणी क्रम में, कुल कैपेसिटेंस हमेशा सबसे छोटे कैपेसिटर से कम होता है।</string>
+    <string name="capacitor_formula_explanation_parallel">समांतर क्रम में, प्रभावी प्लेट क्षेत्र बढ़ने पर कैपेसिटेंस सीधे जुड़ जाते हैं।</string>
+
+    <!-- Fuse Rating Specific -->
+    <string name="fuse_hero_subtitle">अपने लोड के लिए उचित फ्यूज आकार की सिफारिश करें</string>
+    <string name="fuse_label_load_current">लोड करंट</string>
+    <string name="fuse_unit_amps">A (Amps)</string>
+    <string name="fuse_unit_milliamps">mA (Milliamps)</string>
+    <string name="fuse_label_load_type">लोड प्रकार</string>
+    <string name="fuse_warn_undersized">चेतावनी: फ्यूज का आकार छोटा है — लोड (%1$s A) फ्यूज रेटिंग (%2$s A) से अधिक है</string>
+    <string name="fuse_warn_oversized">चेतावनी: फ्यूज का आकार बड़ा हो सकता है (लोड का %1$s%%) — कम रेटिंग पर विचार करें</string>
+    <string name="fuse_result_recommended">अनुशंसित फ्यूज आकार</string>
+    <string name="fuse_result_next_higher">अगला मानक फ्यूज आकार</string>
+    <string name="fuse_note_next_higher">वैकल्पिक उच्च मानक रेटिंग</string>
+    <string name="fuse_result_safety_margin">सुरक्षा मार्जिन</string>
+    <string name="fuse_reason_recommended">लोड करंट और स्टार्टिंग इनरश गुणक को समायोजित करने के लिए मानक फ्यूज रेटिंग का चयन किया गया।</string>
+    <string name="fuse_formula_explanation">NEC निरंतर लोड के 125% पर फ्यूज की सिफारिश करता है। मोटर लोड के लिए शुरुआती करंट के लिए 175% तक की आवश्यकता हो सकती है। हमेशा परिकलित न्यूनतम रेटिंग के बराबर या उससे ऊपर का मानक फ्यूज आकार चुनें।</string>
+    <string name="fuse_type_continuous">निरंतर लोड (125%)</string>
+    <string name="fuse_type_motor_starting">मोटर स्टार्टिंग (150%)</string>
+    <string name="fuse_type_lighting">लाइटिंग (125%)</string>
+    <string name="fuse_type_electronics">इलेक्ट्रॉनिक्स (110%)</string>
+    <string name="fuse_type_motor_heavy">मोटर हेवी ड्यूटी (175%)</string>
+    <string name="fuse_type_transformer">ट्रांसफॉर्मर इनरश (125%)</string>
+    <string name="fuse_type_control">कंट्रोल सर्किट (150%)</string>
+
+    <!-- LED Resistor Specific -->
+    <string name="led_resistor_hero_subtitle">LEDs के लिए आवश्यक रेजिस्टर मान और न्यूनतम वाट क्षमता की गणना करें</string>
+    <string name="led_resistor_label_supply">सप्लाई वोल्टेज</string>
+    <string name="led_resistor_label_fwd">LED फ़ॉरवर्ड V</string>
+    <string name="led_resistor_label_current">लक्ष्य LED करंट</string>
+    <string name="led_resistor_label_series">श्रेणी क्रम में LEDs</string>
+    <string name="led_resistor_warn_supply_gt_fwd">सप्लाई वोल्टेज LED फ़ॉरवर्ड वोल्टेज से अधिक होना चाहिए</string>
+    <string name="led_resistor_warn_current_gt_100ma">करंट 100 mA से अधिक है — LED रेटिंग सत्यापित करें</string>
+    <string name="led_resistor_warn_resistance_lt_10">बहुत कम प्रतिरोध — वायरिंग और LED कॉन्फ़िगरेशन सत्यापित करें</string>
+    <string name="led_resistor_result_resistance">आवश्यक प्रतिरोध</string>
+    <string name="led_resistor_result_power">पावर अपव्यय</string>
+    <string name="led_resistor_result_circuit_current">सर्किट करंट</string>
+    <string name="led_resistor_result_efficiency">दक्षता</string>
+    <string name="led_resistor_result_vr">Vr (रेजिस्टर)</string>
+    <string name="led_resistor_result_vleds">VLEDs (कुल)</string>
+    <string name="led_resistor_reason_resistance">LED फ़ॉरवर्ड करंट को सीमित करने के लिए न्यूनतम परिकलित प्रतिरोध।</string>
+    <string name="led_resistor_reason_power">वास्तविक अपव्यय से अधिक रेजिस्टर वाट क्षमता रेटिंग का चयन करें।</string>
+    <string name="led_resistor_formula_explanation">रेजिस्टर LED के माध्यम से करंट को सीमित करता है। विश्वसनीयता के लिए हमेशा परिकलित पावर अपव्यय से ऊपर की अगली मानक रेजिस्टर वाट क्षमता चुनें।</string>
+
+    <!-- Resistor Color Specific -->
+    <string name="resistor_color_hero_subtitle">4, 5, या 6 बैंड रेजिस्टर डिकोड करें</string>
+    <string name="resistor_color_header_select">बैंड और रंग चुनें</string>
+    <string name="resistor_color_label_band1">पहला बैंड</string>
+    <string name="resistor_color_label_band2">दूसरा बैंड</string>
+    <string name="resistor_color_label_band3">तीसरा बैंड</string>
+    <string name="resistor_color_label_multiplier">गुणक</string>
+    <string name="resistor_color_label_tolerance">टॉलरेंस</string>
+    <string name="resistor_color_label_temp_coeff">तापमान गुणांक</string>
+    <string name="resistor_color_result_title">प्रतिरोध</string>
+    <string name="resistor_color_label_min">न्यूनतम</string>
+    <string name="resistor_color_label_max">अधिकतम</string>
+    <string name="resistor_color_formula_explanation">रेजिस्टर कलर कोड एक मानक का उपयोग करते हैं जहां प्रत्येक रंग एक अंक या गुणक का प्रतिनिधित्व करता है। पहले बैंड महत्वपूर्ण अंक होते हैं, फिर गुणक, फिर टॉलरेंस। गुणक और टॉलरेंस बैंड के बीच एक बड़ा अंतर पढ़ने की दिशा को इंगित करता है। 6-बैंड रेजिस्टर में तापमान गुणांक बैंड जोड़ा जाता है।</string>
+
+    <!-- Resistor Color Names (User-Visible Labels) -->
+    <string name="color_none">कोई नहीं</string>
+    <string name="color_pink">गुलाबी</string>
+    <string name="color_silver">सिल्वर</string>
+    <string name="color_gold">गोल्ड</string>
+    <string name="color_black">काला</string>
+    <string name="color_brown">भूरा</string>
+    <string name="color_red">लाल</string>
+    <string name="color_orange">नारंगी</string>
+    <string name="color_yellow">पीला</string>
+    <string name="color_green">हरा</string>
+    <string name="color_blue">नीला</string>
+    <string name="color_violet">बैंगनी</string>
+    <string name="color_grey">स्लेटी</string>
+    <string name="color_white">सफेद</string>
+
+    <!-- Unit Converter Specific -->
+    <string name="unit_converter_header_select_units">श्रेणी और इकाइयाँ चुनें</string>
+    <string name="unit_converter_label_value">मान</string>
+    <string name="unit_converter_msg_enter_value">रूपांतरित करने के लिए मान दर्ज करें</string>
+    <string name="unit_converter_result_title">रूपांतरण परिणाम</string>
+
+    <!-- Dynamic Formatters: Ohm's Law -->
+    <string name="ohms_result_format_rp">R: %1$s Ω  •  P: %2$s W</string>
+    <string name="ohms_result_format_ip">I: %1$s A  •  P: %2$s W</string>
+    <string name="ohms_result_format_vp">V: %1$s V  •  P: %2$s W</string>
+
+    <!-- Dynamic Formatters: Voltage Drop -->
+    <string name="voltage_drop_formula_step">Vd = %1$s × %2$s × %3$s × %4$s ÷ %5$s = %6$s V</string>
+    <string name="voltage_drop_result_val">%1$s V (%2$s%%)</string>
+    <string name="voltage_drop_reason_pass">✓ NEC 210.19(A) सूचनात्मक नोट: Vd %1$s%% ≤3%% लक्ष्य। Vd = %2$s V पर %3$s V, %4$s mm² %5$s %6$s 75°C पर।</string>
+    <string name="voltage_drop_reason_warn">⚠️ Vd %1$s%% 3%% (फ़ीडर) से अधिक है लेकिन 5%% (फ़ीडर+ब्रांच) के भीतर है। NEC 210.19(A) सूचनात्मक नोट।</string>
+    <string name="voltage_drop_reason_err">⚠️ Vd %1$s%% 5%% कुल अनुशंसा से अधिक है। कंडक्टर बढ़ाएं या लंबाई घटाएं।</string>
+
+    <!-- Dynamic Formatters: Power -->
+    <string name="power_result_w">%1$s W</string>
+    <string name="power_result_a">%1$s A</string>
+    <string name="power_result_v">%1$s V</string>
+    <string name="power_reason_format">यूनिटी पावर फैक्टर पर %1$s के लिए पावर फॉर्मूला। रिएक्टिव लोड के लिए, PF से गुणा करें।</string>
+    <string name="power_ref_usage_format">आपका इनपुट: %1$s W प्रतिदिन 1 घंटा चलना = %2$s kWh/दिन, %3$s kWh/महीना।</string>
+
+    <!-- Dynamic Formatters: Wire Size -->
+    <string name="wire_size_result_min">न्यूनतम आवश्यक: %1$s mm²</string>
+    <string name="wire_size_result_rec">अनुशंसित: %1$s mm² %2$s · अनु. ड्रॉप: %3$s V (%4$s%%)</string>
+    <string name="wire_size_formula_step">A = k × ρ × I × L ÷ Vd\nA = %1$s × %2$s × %3$s × %4$s ÷ %5$s = %6$s mm²</string>
+    <string name="wire_size_reason_nec">NEC 310.16 75°C: %1$s mm² %2$s = %3$s A\n</string>
+    <string name="wire_size_reason_cont">निरंतर लोड (125%%): %1$s A। 30°C पर डिरेटेड: %2$s A।\n</string>
+    <string name="wire_size_reason_overloaded">⚠️ लोड एम्पेसिटी से अधिक है! कंडक्टर आकार बढ़ाएं।\n</string>
+    <string name="wire_size_reason_sf">✓ एम्पेसिटी पर्याप्त है (सुरक्षा गुणक: %1$s×)।\n</string>
+    <string name="wire_size_reason_vd">NEC 210.19(A) सूचनात्मक नोट: Vd लक्ष्य ≤%1$s%%। वास्तविक: %2$s%%。</string>
+    <string name="wire_size_reason_larger"> बड़े कंडक्टर पर विचार करें।</string>
+
+    <!-- Dynamic Formatters: Motor FLA -->
+    <string name="motor_result_flc_val">FLC: %1$s A\n%2$s kW / %3$s HP</string>
+    <string name="motor_reason_format">%1$s मोटर के लिए फुल-लोड करंट। NEC टेबल 430.248 (1φ) / 430.250 (3φ) मानक FLC मान प्रदान करती है। NEC 430.22 के अनुसार हमेशा FLC के 125%% पर ब्रांच चालकों का आकार तय करें।</string>
+
+    <!-- Dynamic Formatters: EV Charger -->
+    <string name="ev_charger_result_kw">%1$s kW</string>
+    <string name="ev_charger_detail_kwh">%1$s kWh/सत्र</string>
+    <string name="ev_charger_detail_hrs">पूर्ण होने में %1$s घंटे</string>
+    <string name="ev_charger_detail_breaker">ब्रेकर: %1$s A (125%%)</string>
+    <string name="ev_charger_reason_breaker">NEC 625.42: EVSE एक निरंतर लोड है। ब्रांच सर्किट = %1$s A (%2$s A का 125%%)। मानक ब्रेकर: अगला बड़ा आकार %3$s A।</string>
+
+    <!-- Dynamic Formatters: Solar PV -->
+    <string name="solar_pv_result_kw">%1$s kW</string>
+    <string name="solar_pv_nec6908_min">NEC 690.8 न्यूनतम कंडक्टर: %1$s A @ 125%%</string>
+    <string name="solar_pv_detail_voc">अधिकतम Voc: %1$s V</string>
+    <string name="solar_pv_reason_voc">NEC 690.7: अधिकतम Voc = %1$s V। </string>
+    <string name="solar_pv_reason_exceeds_600">⚠️ सामान्य 600V सीमा से अधिक है।</string>
+    <string name="solar_pv_reason_within_600">✓ 600V सीमा के भीतर है।</string>
+
+    <!-- Dynamic Formatters: Cable Tray -->
+    <string name="cable_tray_result_fill">%1$s%% फिल</string>
+    <string name="cable_tray_detail_carea">केबल क्षेत्रफल: %1$s cm²</string>
+    <string name="cable_tray_detail_tarea">ट्रे क्षेत्रफल: %1$s cm²</string>
+
+    <!-- Dynamic Formatters: Conduit Fill -->
+    <string name="conduit_fill_reason_nec">NEC Ch. 9 टेबल 1: %1$s। वायर क्षेत्रफल: %2$s in², कंड्यूट: %3$s in²।</string>
+    <string name="conduit_fill_result_val">%1$s%%</string>
+    <string name="conduit_fill_limit_val">सीमा: %1$s%%</string>
+
+    <!-- Dynamic Formatters: Transformer Sizing -->
+    <string name="transformer_result_val">Pri: %1$s A  /  Sec: %2$s A</string>
+    <string name="transformer_detail_val">Sec: %1$s A  •  SC: %2$s A @ %3$s%% Z</string>
+    <string name="transformer_step_ipri">I_pri = kVA × 1000 ÷ (V_pri × k)\nI_pri = %1$s × 1000 ÷ (%2$s × %3$s) = %4$s A</string>
+
+    <!-- Dynamic Formatters: Grounding &amp; Bonding -->
+    <string name="grounding_result_gec">GEC आकार: %1$s</string>
+    <string name="grounding_note_service">सर्विस एंट्रेंस आकार (%1$s A) पर आधारित</string>
+    <string name="grounding_result_egc">EGC आकार: %1$s</string>
+    <string name="grounding_note_ocpd">मुख्य OCPD रेटिंग (%1$s A) पर आधारित</string>
+
+    <!-- Dynamic Formatters: Short-Circuit Current -->
+    <string name="short_circuit_xfmr_val">%1$s A</string>
+    <string name="short_circuit_sec_flc_note">सेकेंडरी FLC: %1$s A @ %2$s%% Z</string>
+    <string name="short_circuit_panel_val">%1$s A</string>
+    <string name="short_circuit_feeder_dist_note">फ़ीडर दूरी: %1$s ft</string>
+    <string name="short_circuit_step_xfmr">I_sc_xfmr = %1$s A</string>
+    <string name="short_circuit_step_panel">I_sc_panel = %1$s A</string>
+
+    <!-- Dynamic Formatters: Dwelling Service Load -->
+    <string name="service_load_result_val">%1$s kVA / %2$s</string>
+    <string name="service_load_detail_val">सामान्य: %1$s VA  •  रेंज: %2$s VA  •  ड्रायर: %3$s VA  •  HVAC: %4$s VA</string>
+
+    <!-- Dynamic Formatters: Power Factor Correction (PFC) -->
+    <string name="pfc_result_val">%1$s kVAR</string>
+    <string name="pfc_detail_bank">मानक बैंक: %1$s kVAR</string>
+    <string name="pfc_detail_flc">नया FLC: %1$s A</string>
+    <string name="pfc_detail_pf">PF: %1$s → %2$s</string>
+    <string name="pfc_step_qc">Qc = P × (tan(φ₁) - tan(φ₂))\nQc = %1$s × (tan(%2$s) - tan(%3$s)) = %4$s kVAR</string>
+    <string name="pfc_reason_nec">NEC 460: PF सुधार के लिए कैपेसिटर का आकार। आवश्यक: %1$s kVAR। मानक बैंक: %2$s kVAR (निकटतम मानक आकार)। PF %3$s से सुधारकर %4$s किया गया। स्थापना से पहले हार्मोनिक सामग्री की जांच करें — यदि THD &gt; 5%% हो तो डिट्यूनिंग रिएक्टर्स जोड़ें।</string>
+
+    <!-- Dynamic Formatters: Capacitance &amp; Reactance -->
+    <string name="capacitor_result_xc_val">%1$s Ω</string>
+    <string name="capacitor_note_detail">C1 = %1$s  •  C2 = %2$s</string>
+    <string name="capacitor_var_xc_val">कैपेसिटिव रिएक्टेंस (%1$s)</string>
+    <string name="capacitor_var_f_val">फ़्रीक्वेंसी (%1$s Hz)</string>
+    <string name="capacitor_var_c_val">कैपेसिटेंस (%1$s)</string>
+    <string name="capacitor_step_xc_1">Xc = 1 / (2 × π × %1$s × %2$s)</string>
+    <string name="capacitor_step_xc_2">Xc = 1 / %1$s</string>
+    <string name="capacitor_var_ca_val">कैपेसिटर A (%1$s)</string>
+    <string name="capacitor_var_cb_val">कैपेसिटर B (%1$s)</string>
+    <string name="capacitor_var_ceq_val">समतुल्य कैपेसिटेंस (%1$s)</string>
+    <string name="capacitor_step_ceq_1">Ceq = (%1$s × %2$s) / (%3$s + %4$s)</string>
+    <string name="capacitor_step_ceq_2">Ceq = %1$s / %2$s</string>
+    <string name="capacitor_step_par_1">Ceq = %1$s + %2$s</string>
+
+    <!-- Dynamic Formatters: Fuse Rating -->
+    <string name="fuse_result_recommended_val">%1$s A</string>
+    <string name="fuse_note_recommended">%1$s  •  न्यूनतम आवश्यक: %2$s A</string>
+    <string name="fuse_result_next_higher_val">%1$s A</string>
+    <string name="fuse_result_safety_margin_val">%1$s%%</string>
+    <string name="fuse_note_safety_margin">फ्यूज रेटिंग वास्तविक लोड करंट की %1$s%% है</string>
+    <string name="fuse_var_load_val">लोड करंट (%1$s A)</string>
+    <string name="fuse_var_factor_val">%1$s फ़ैक्टर: %2$s</string>
+    <string name="fuse_var_selected_val">चयनित मानक फ्यूज (%1$s A)</string>
+    <string name="fuse_step_min_amps">%1$s × %2$s = %3$s A</string>
+    <string name="fuse_step_select_std">मानक फ्यूज चुनें ≥ %1$s A</string>
+    <string name="fuse_step_recommended">अनुशंसित: %1$s A</string>
+    <string name="fuse_step_alternative">वैकल्पिक: %1$s A</string>
+
+    <!-- Dynamic Formatters: LED Resistor -->
+    <string name="led_resistor_step_calc">R = (%1$s − %2$s×%3$s) ÷ %4$s</string>
+    <string name="led_resistor_step_res">R = %1$s ÷ %2$s = %3$s Ω</string>
+    <string name="led_resistor_step_curr">I = %1$s ÷ %2$s = %3$s A</string>
+    <string name="led_resistor_step_power">P = %1$s² × %2$s = %3$s W</string>
+    <string name="led_resistor_result_r_val">%1$s Ω</string>
+    <string name="led_resistor_note_e12">निकटतम E12: %1$s</string>
+    <string name="led_resistor_result_p_val">%1$s W</string>
+    <string name="led_resistor_note_wattage">अनुशंसित रेटिंग: %1$s W</string>
+    <string name="led_resistor_result_eff_val">%1$s%%</string>
+    <string name="led_resistor_result_vr_val">%1$s V</string>
+    <string name="led_resistor_result_vleds_val">%1$s V</string>
+    <string name="led_resistor_var_vs_val">सप्लाई वोल्टेज (%1$s V)</string>
+    <string name="led_resistor_var_vf_val">LED फ़ॉरवर्ड वोल्टेज (%1$s V)</string>
+    <string name="led_resistor_var_n_val">श्रेणी में LEDs (%1$d)</string>
+    <string name="led_resistor_var_i_val">लक्ष्य करंट (%1$s A)</string>
+    <string name="led_resistor_canvas_supply">%1$sV</string>
+    <string name="led_resistor_canvas_vf">%1$sV  ×%2$d</string>
+    <string name="led_resistor_canvas_current">%1$s →</string>
+
+    <!-- Dynamic Formatters: Resistor Color Decoder -->
+    <string name="resistor_color_notation">%1$s ±%2$s%%</string>
+    <string name="resistor_color_band_digit">%1$s(%2$d)</string>
+    <string name="resistor_color_step_digits">अंक बैंड: %1$s</string>
+    <string name="resistor_color_step_mult">गुणक: %1$s (×10^%2$d)</string>
+    <string name="resistor_color_step_tol">टॉलरेंस: ±%1$s%% (%2$s)</string>
+    <string name="resistor_color_step_calc">Resistance = %1$s × 10^%2$d = %3$s Ω</string>
+    <string name="resistor_color_step_rounded">पूर्णांकित मान: %1$s</string>
+    <string name="resistor_color_step_range">रेंज: %1$s – %2$s</string>
+    <string name="resistor_color_step_tc">तापमान गुणांक: %1$d ppm/K (%2$s)</string>
+    <string name="resistor_color_note_detail">टॉलरेंस: ±%1$s%%  •  रेंज: %2$s – %3$s</string>
+    <string name="resistor_color_reason_notation">मानक अंकन: %1$s</string>
+    <string name="resistor_color_card_tol">±%1$s%%</string>
+    <string name="resistor_color_card_tc">तापमान गुणांक: %1$d ppm/K</string>
+    <string name="resistor_color_var_d1">पहला अंक (%1$s = %2$d)</string>
+    <string name="resistor_color_var_d2">दूसरा अंक (%1$s = %2$d)</string>
+    <string name="resistor_color_var_d3">तीसरा अंक (%1$s = %2$d)</string>
+    <string name="resistor_color_var_m">गुणक (%1$s = 10^%2$d)</string>
+    <string name="resistor_color_var_t">टॉलरेंस (±%1$s%%)</string>
+
+    <!-- Dynamic Formatters: Unit Converter -->
+    <string name="unit_converter_result_val">%1$s %2$s = %3$s %4$s</string>
+
+    <!-- Central Plurals (PLU-1 to PLU-7) -->
+    <plurals name="plurals_resistor_band_count">
+        <item quantity="one">%1$d बैंड</item>
+        <item quantity="other">%1$d बैंड</item>
+    </plurals>
+
+    <plurals name="plurals_led_count">
+        <item quantity="one">%1$d LED</item>
+        <item quantity="other">%1$d LEDs</item>
+    </plurals>
+
+    <plurals name="plurals_solar_panel_count">
+        <item quantity="one">%1$d पैनल</item>
+        <item quantity="other">%1$d पैनल</item>
+    </plurals>
+
+    <plurals name="plurals_solar_string_count">
+        <item quantity="one">%1$d स्ट्रिंग</item>
+        <item quantity="other">%1$d स्ट्रिंग्स</item>
+    </plurals>
+
+    <plurals name="plurals_cable_count">
+        <item quantity="one">%1$d केबल</item>
+        <item quantity="other">%1$d केबल</item>
+    </plurals>
+
+    <plurals name="plurals_conductor_count">
+        <item quantity="one">%1$d कंडक्टर</item>
+        <item quantity="other">%1$d कंडक्टर</item>
+    </plurals>
+
+    <plurals name="plurals_search_results">
+        <item quantity="one">%1$d परिणाम</item>
+        <item quantity="other">%1$d परिणाम</item>
+    </plurals>
+
+    <!-- Dynamic Accessibility Descriptors (ACC-01 to ACC-12) -->
+    <string name="cd_gauge_arc_val">%1$s %2$s</string>
+    <string name="cd_fill_bar_val">%2$s में से %1$s</string>
+    <string name="cd_chart_axis_val">%1$s प्रतिशत</string>
+
+    <string name="cd_ohms_result">ओम नियम परिणाम: %1$s</string>
+    <string name="cd_vd_result">वोल्टेज ड्रॉप परिणाम: %1$s वोल्ट, %2$s प्रतिशत</string>
+    <string name="cd_power_result">पावर परिणाम: %1$s</string>
+    <string name="cd_wire_size_result">वायर साइज परिणाम: %1$s</string>
+    <string name="cd_motor_result">मोटर FLC परिणाम: %1$s</string>
+    <string name="cd_ev_result">EV चार्जर पावर परिणाम: %1$s</string>
+    <string name="cd_solar_result">सोलर एरे पावर परिणाम: %1$s</string>
+    <string name="cd_tray_result">केबल ट्रे फिल परिणाम: %1$s</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_slide1_title">आपका इलेक्ट्रिकल टूलकिट</string>
+    <string name="onboarding_slide1_subtitle">पेशेवर इलेक्ट्रिकल गणनाएं, आपकी उंगलियों पर।</string>
+    <string name="onboarding_slide2_title">आत्मविश्वास के साथ गणना करें</string>
+    <string name="onboarding_slide2_subtitle">वोल्टेज ड्रॉप, वायर साइज, पावर, मोटर और अन्य इलेक्ट्रिकल गणनाओं को जल्दी से हल करें।</string>
+    <string name="onboarding_slide3_title">सब कुछ एक ही स्थान पर</string>
+    <string name="onboarding_slide3_subtitle">एक साधारण कार्यक्षेत्र से आवश्यक टूल, डिस्ट्रिब्यूशन, लोड और टूल्स देखें।</string>
+    <string name="onboarding_slide4_title">शुरू करने के लिए तैयार हैं?</string>
+    <string name="onboarding_slide4_subtitle">दैनिक गणनाओं के लिए डिज़ाइन किए गए शक्तिशाली इलेक्ट्रिकल टूल देखें।</string>
+    <string name="action_skip">छोड़ें</string>
+    <string name="action_next">आगे</string>
+    <string name="action_get_started">शुरू करें</string>
+    <string name="onboarding_page_indicator">%2$d का पृष्ठ %1$d</string>
+</resources>
