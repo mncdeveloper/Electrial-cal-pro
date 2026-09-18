@@ -3,6 +3,7 @@ package com.mncdev.electricalcalculatorpro
 import androidx.annotation.StringRes
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -1723,11 +1724,16 @@ fun SettingsScreen(themeManager: ThemeManager? = null, prefs: UserPreferences? =
     }
 
     if (showLanguageDialog) {
+        val dialogMaxHeight = (LocalConfiguration.current.screenHeightDp * 0.82f).dp
         AlertDialog(
+            modifier = Modifier.heightIn(max = dialogMaxHeight),
             onDismissRequest = { showLanguageDialog = false },
             title = { Text(stringResource(R.string.settings_language), fontWeight = FontWeight.Bold) },
             text = {
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Column(
+                    modifier = Modifier.verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
                     languageOptions.forEach { (tag, name) ->
                         val isSelected = (tag == currentLanguageTag)
                         Row(
@@ -1953,12 +1959,17 @@ private fun openWebsite(context: android.content.Context) {
 @Composable
 private fun AboutDialog(onDismiss: () -> Unit) {
     val context = LocalContext.current
+    val dialogMaxHeight = (LocalConfiguration.current.screenHeightDp * 0.85f).dp
     AlertDialog(
+        modifier = Modifier.heightIn(max = dialogMaxHeight),
         onDismissRequest = onDismiss,
-        icon = { Icon(painterResource(R.drawable.ic_logo), stringResource(R.string.cd_logo), modifier = Modifier.size(48.dp), tint = Color.Unspecified) },
+        icon = { Icon(painterResource(R.drawable.ic_logo), stringResource(R.string.cd_logo), modifier = Modifier.size(40.dp), tint = Color.Unspecified) },
         title = { Text(stringResource(R.string.app_name), fontWeight = FontWeight.Bold) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
                 Text(stringResource(R.string.app_developer), fontWeight = FontWeight.SemiBold)
                 Text(stringResource(R.string.app_description), style = MaterialTheme.typography.bodyMedium)
                 Text(stringResource(R.string.app_version), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

@@ -407,7 +407,7 @@ private fun VoltCalcNavHost(
                 title = {
                     Text(
                         if (isRoot) stringResource(R.string.app_name) else currentLabel,
-                        style = if (screenInfo.isCompact && screenInfo.isLandscape) PremiumTheme.typography.title.copy(fontSize = 15.sp) else PremiumTheme.typography.title,
+                        style = if (screenInfo.isLandscape) PremiumTheme.typography.title.copy(fontSize = 16.sp) else PremiumTheme.typography.title,
                         fontWeight = FontWeight.Bold,
                         color = PremiumTheme.colors.primaryText
                     )
@@ -416,20 +416,20 @@ private fun VoltCalcNavHost(
                     if (!isRoot) {
                         IconButton(
                             onClick = { navController.popBackStack() },
-                            modifier = Modifier.size(if (screenInfo.isCompact && screenInfo.isLandscape) 32.dp else 36.dp)
+                            modifier = Modifier.size(if (screenInfo.isLandscape) 32.dp else 36.dp)
                         ) {
                             Surface(
                                 color = PremiumTheme.colors.softBlueSurface,
                                 shape = CircleShape,
                                 border = androidx.compose.foundation.BorderStroke(1.dp, PremiumTheme.colors.border),
-                                modifier = Modifier.size(if (screenInfo.isCompact && screenInfo.isLandscape) 32.dp else 36.dp)
+                                modifier = Modifier.size(if (screenInfo.isLandscape) 32.dp else 36.dp)
                             ) {
                                 Box(contentAlignment = Alignment.Center) {
                                     Icon(
                                         Icons.AutoMirrored.Filled.ArrowBack,
                                         stringResource(R.string.cd_back),
                                         tint = PremiumBrandColors.ElectricalBlue,
-                                        modifier = Modifier.size(if (screenInfo.isCompact && screenInfo.isLandscape) 18.dp else 20.dp)
+                                        modifier = Modifier.size(if (screenInfo.isLandscape) 18.dp else 20.dp)
                                     )
                                 }
                             }
@@ -440,7 +440,7 @@ private fun VoltCalcNavHost(
                             contentAlignment = Alignment.Center
                         ) {
                             HeaderLottieLogo(
-                                modifier = Modifier.size(if (screenInfo.isCompact && screenInfo.isLandscape) 28.dp else 32.dp)
+                                modifier = Modifier.size(if (screenInfo.isLandscape) 28.dp else 32.dp)
                             )
                         }
                     }
@@ -449,8 +449,8 @@ private fun VoltCalcNavHost(
                     containerColor = PremiumTheme.colors.surface,
                     titleContentColor = PremiumTheme.colors.primaryText
                 ),
-                modifier = if (screenInfo.isCompact && screenInfo.isLandscape) Modifier.height(44.dp) else Modifier,
-                windowInsets = if (screenInfo.isCompact && screenInfo.isLandscape) WindowInsets(0, 0, 0, 0) else WindowInsets.statusBars
+                modifier = if (screenInfo.isLandscape) Modifier.height(48.dp) else Modifier,
+                windowInsets = WindowInsets.statusBars
             )
         }
     ) { padding ->
