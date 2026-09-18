@@ -1,7 +1,9 @@
 package com.mncdev.electricalcalculatorpro
 
 import android.os.Bundle
+import android.app.Activity
 import android.content.ActivityNotFoundException
+import android.content.ContextWrapper
 import android.content.Intent
 import android.net.Uri
 import androidx.activity.ComponentActivity
@@ -293,17 +295,45 @@ private fun PremiumSplash() {
     }
 }
 
-private fun openPlayStoreReview(context: Context) {
-    val appId = context.packageName
-    val marketIntent = Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$appId")).apply {
-        addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY or Intent.FLAG_ACTIVITY_NEW_DOCUMENT or Intent.FLAG_ACTIVITY_MULTIPLE_TASK)
+private fun Context.findActivity(): Activity? {
+    var ctx = this
+    while (ctx is ContextWrapper) {
+        if (ctx is Activity) return ctx
+        ctx = ctx.baseContext
     }
+    return null
+}
+
+private fun openPlayStoreReview(context: Context) {
+    val appId = "com.mncdev.electricalcalculatorpro"
+    val activity = context.findActivity()
+    val marketUri = Uri.parse("market://details?id=$appId")
+    val webUri = Uri.parse("https://play.google.com/store/apps/details?id=$appId")
+
+    val marketIntent = Intent(Intent.ACTION_VIEW, marketUri).apply {
+        if (activity == null) {
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+    }
+
     try {
-        context.startActivity(marketIntent)
-    } catch (e: ActivityNotFoundException) {
-        val webIntent = Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=$appId"))
+        if (activity != null) {
+            activity.startActivity(marketIntent)
+        } else {
+            context.startActivity(marketIntent)
+        }
+    } catch (_: Exception) {
+        val webIntent = Intent(Intent.ACTION_VIEW, webUri).apply {
+            if (activity == null) {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+        }
         try {
-            context.startActivity(webIntent)
+            if (activity != null) {
+                activity.startActivity(webIntent)
+            } else {
+                context.startActivity(webIntent)
+            }
         } catch (_: Exception) {}
     }
 }
@@ -378,8 +408,8 @@ private fun VoltCalcNavHost(
                 showRateUsDialog = false
                 scope.launch {
                     rateUsPreferences.setCompleted(true)
-                    openPlayStoreReview(context)
                 }
+                openPlayStoreReview(context)
             },
             onMaybeLater = {
                 showRateUsDialog = false
