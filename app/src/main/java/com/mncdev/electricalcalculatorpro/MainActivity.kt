@@ -6,6 +6,10 @@ import android.content.ActivityNotFoundException
 import android.content.ContextWrapper
 import android.content.Intent
 import android.net.Uri
+import androidx.core.view.WindowCompat
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.SideEffect
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.Lifecycle
@@ -171,6 +175,22 @@ class MainActivity : ComponentActivity() {
                 LocalConfiguration provides localizedConfiguration
             ) {
                 ElectricalCalculatorTheme(themeMode) {
+                    val view = LocalView.current
+                    val systemInDark = isSystemInDarkTheme()
+                    val isDarkMode = when (themeMode) {
+                        ThemeMode.LIGHT -> false
+                        ThemeMode.DARK -> true
+                        ThemeMode.SYSTEM -> systemInDark
+                    }
+
+                    SideEffect {
+                        val window = (view.context as? Activity)?.window
+                        if (window != null) {
+                            val insetsController = WindowCompat.getInsetsController(window, view)
+                            insetsController.isAppearanceLightStatusBars = !isDarkMode
+                        }
+                    }
+
                     val scope = rememberCoroutineScope()
                     val vm: CalculatorViewModel = viewModel()
                     var showSplash by remember { mutableStateOf(true) }
@@ -479,7 +499,6 @@ private fun VoltCalcNavHost(
                     containerColor = PremiumTheme.colors.surface,
                     titleContentColor = PremiumTheme.colors.primaryText
                 ),
-                modifier = if (screenInfo.isLandscape) Modifier.height(48.dp) else Modifier,
                 windowInsets = WindowInsets.statusBars
             )
         }

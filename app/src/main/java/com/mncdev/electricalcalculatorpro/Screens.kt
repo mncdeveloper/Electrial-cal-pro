@@ -1,6 +1,12 @@
 package com.mncdev.electricalcalculatorpro
 
 import androidx.annotation.StringRes
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.background
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalConfiguration
@@ -1725,43 +1731,75 @@ fun SettingsScreen(themeManager: ThemeManager? = null, prefs: UserPreferences? =
 
     if (showLanguageDialog) {
         val dialogMaxHeight = (LocalConfiguration.current.screenHeightDp * 0.82f).dp
+        val scrollState = rememberScrollState()
         AlertDialog(
             modifier = Modifier.heightIn(max = dialogMaxHeight),
             onDismissRequest = { showLanguageDialog = false },
             title = { Text(stringResource(R.string.settings_language), fontWeight = FontWeight.Bold) },
             text = {
-                Column(
-                    modifier = Modifier.verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-                    languageOptions.forEach { (tag, name) ->
-                        val isSelected = (tag == currentLanguageTag)
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable {
-                                    scope.launch {
-                                        prefs?.setLanguage(tag)
-                                        setAppLanguage(context, tag)
-                                        showLanguageDialog = false
+                Box(modifier = Modifier.fillMaxWidth()) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .verticalScroll(scrollState),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        languageOptions.forEach { (tag, name) ->
+                            val isSelected = (tag == currentLanguageTag)
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clickable {
+                                        scope.launch {
+                                            prefs?.setLanguage(tag)
+                                            setAppLanguage(context, tag)
+                                            showLanguageDialog = false
+                                        }
                                     }
+                                    .padding(vertical = 12.dp, horizontal = 8.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                Text(
+                                    text = name,
+                                    style = PremiumTheme.typography.body,
+                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
+                                    color = if (isSelected) PremiumBrandColors.ElectricalBlue else PremiumTheme.colors.primaryText
+                                )
+                                if (isSelected) {
+                                    Icon(
+                                        imageVector = Icons.Filled.Check,
+                                        contentDescription = null,
+                                        tint = PremiumBrandColors.ElectricalBlue,
+                                        modifier = Modifier.size(20.dp)
+                                    )
                                 }
-                                .padding(vertical = 12.dp, horizontal = 8.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween
+                            }
+                        }
+                    }
+
+                    // Minimal floating circular scroll indicator (visible only when more content exists below)
+                    AnimatedVisibility(
+                        visible = scrollState.canScrollForward,
+                        enter = fadeIn(),
+                        exit = fadeOut(),
+                        modifier = Modifier
+                            .align(Alignment.BottomCenter)
+                            .padding(bottom = 2.dp)
+                    ) {
+                        Surface(
+                            shape = CircleShape,
+                            color = PremiumTheme.colors.softBlueSurface.copy(alpha = 0.95f),
+                            border = BorderStroke(1.dp, PremiumTheme.colors.border),
+                            shadowElevation = PremiumElevation.Level2,
+                            modifier = Modifier.size(28.dp)
                         ) {
-                            Text(
-                                text = name,
-                                style = PremiumTheme.typography.body,
-                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-                                color = if (isSelected) PremiumBrandColors.ElectricalBlue else PremiumTheme.colors.primaryText
-                            )
-                            if (isSelected) {
+                            Box(contentAlignment = Alignment.Center) {
                                 Icon(
-                                    imageVector = Icons.Filled.Check,
+                                    imageVector = Icons.Default.KeyboardArrowDown,
                                     contentDescription = null,
                                     tint = PremiumBrandColors.ElectricalBlue,
-                                    modifier = Modifier.size(20.dp)
+                                    modifier = Modifier.size(18.dp)
                                 )
                             }
                         }
