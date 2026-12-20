@@ -4,6 +4,8 @@
 
 Developed by **MNC Developer** — an offline-first, precision electrical calculator built for electricians, technicians, engineers, and students who need fast, reliable NEC-compliant calculations in the field or on the job site.
 
+**Google Play (Electrical Calculator Pro):**
+[View the Android app on Google Play](https://play.google.com/store/apps/details?id=com.mncdev.electricalcalculatorpro)
 ---
 
 ## Why We Built This
