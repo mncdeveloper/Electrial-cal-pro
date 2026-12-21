@@ -188,3 +188,21 @@ This project is proprietary software. Unauthorized copying, distribution, modifi
 ---
 
 *Built with &hearts; for the electrical community.*
+
+## License & Intellectual Property
+
+**Proprietary Software — All Rights Reserved**
+
+Copyright © 2026 **MNCDeveloper**.
+
+This application is independently designed, developed, and owned by MNCDeveloper.
+
+This repository is publicly available for informational, reference, and portfolio demonstration purposes only. This project is not open-source software.
+
+Unauthorized copying, modification, redistribution, commercial exploitation, and publication of proprietary materials are prohibited, except as permitted by applicable law or GitHub's Terms of Service.
+
+All original intellectual property and commercial rights are exclusively reserved by MNCDeveloper.
+
+For licensing inquiries or usage permissions, please contact MNCDeveloper.
+
+For complete licensing terms, refer to the [LICENSE](LICENSE) file.
